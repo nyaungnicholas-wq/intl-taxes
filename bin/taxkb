@@ -1,0 +1,140 @@
+#!/usr/bin/env python3
+"""taxkb — search the local international-tax knowledge base (private SQLite).
+
+  taxkb search "<query>" [--source S] [--country ISO] [-n 10]
+  taxkb rates [--country ISO] [--type CIT]
+  taxkb stats --indicator CODE [--country ISO] [--year YYYY] [-n 20]
+  taxkb get <page_id>
+  taxkb sources
+  taxkb info
+"""
+import os, sys, sqlite3, argparse
+
+ROOT = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))  # realpath → works when symlinked onto PATH
+DB = os.environ.get("TAXKB_DB") or os.path.join(ROOT, "db", "taxkb.db")
+
+def db():
+    if not os.path.exists(DB):
+        sys.exit("No DB yet. Run: python3 scripts/build_db.py")
+    return sqlite3.connect(DB)
+
+def cmd_search(a):
+    c = db()
+    q = a.query
+    where, params = ["pages_fts MATCH ?"], [q]
+    if a.source: where.append("source_slug=?"); params.append(a.source)
+    if a.country: where.append("country=?"); params.append(a.country)
+    sql = ("SELECT page_id, source_slug, country, section, "
+           "snippet(pages_fts,1,'\033[1m','\033[0m','…',12) "
+           "FROM pages_fts WHERE " + " AND ".join(where) +
+           " ORDER BY bm25(pages_fts) LIMIT ?")
+    params.append(a.n)
+    rows = c.execute(sql, params).fetchall()
+    if not rows: print("no matches."); return
+    for pid, src, country, section, snip in rows:
+        loc = " · ".join(x for x in (country, section) if x)
+        print(f"\033[36m#{pid}\033[0m [{src}] {loc}")
+        print(f"   {snip.strip()}\n")
+    print(f"{len(rows)} hit(s). Full text: taxkb get <#id>")
+
+def cmd_rates(a):
+    c = db()
+    where, params = [], []
+    if a.country: where.append("iso=?"); params.append(a.country)
+    if a.type: where.append("tax_type LIKE ?"); params.append("%"+a.type+"%")
+    sql = "SELECT country,tax_type,rate_pct,tax_year,note FROM tax_rates"
+    if where: sql += " WHERE " + " AND ".join(where)
+    sql += " ORDER BY country,tax_type"
+    for country, tt, rate, yr, note in c.execute(sql, params):
+        print(f"{country:22} {tt:16} {str(rate):>6}  ({yr})  {note[:70]}")
+
+def cmd_stats(a):
+    c = db()
+    where, params = [], []
+    if a.indicator: where.append("indicator LIKE ?"); params.append("%"+a.indicator+"%")
+    if a.country: where.append("iso=?"); params.append(a.country)
+    if a.year: where.append("year=?"); params.append(a.year)
+    sql = "SELECT source_slug,indicator,country,year,value,unit FROM stats"
+    if where: sql += " WHERE " + " AND ".join(where)
+    sql += " ORDER BY indicator,country,year DESC LIMIT ?"; params.append(a.n)
+    rows = c.execute(sql, params).fetchall()
+    if not rows: print("no stats (run staging ingest first)."); return
+    for src, ind, country, yr, val, unit in rows:
+        print(f"{(country or ''):24} {str(yr or ''):>6}  {('' if val is None else round(val,3)):>10}  {(unit or '')[:6]}  {ind}  [{src}]")
+
+def cmd_get(a):
+    c = db()
+    r = c.execute("SELECT source_slug,country,section,url,title,fetched,markdown FROM pages WHERE id=?",(a.page_id,)).fetchone()
+    if not r: sys.exit("no such page id")
+    src,country,section,url,title,fetched,md = r
+    print(f"# {title}\n[{src}] {country or ''} {section or ''}\nURL: {url}\nfetched: {fetched}\n{'-'*60}\n{md}")
+
+def cmd_sources(a):
+    c = db()
+    for slug,name,url,access in c.execute("SELECT slug,name,url,access_model FROM sources ORDER BY slug"):
+        n = c.execute("SELECT COUNT(*) FROM pages WHERE source_slug=?",(slug,)).fetchone()[0]
+        print(f"{slug:20} {access:16} {n:4} pages  {name}")
+
+def cmd_info(a):
+    c = db()
+    for t in ("sources","pages","tax_rates","country_refs","stats"):
+        print(f"{t:14} {c.execute('SELECT COUNT(*) FROM '+t).fetchone()[0]}")
+
+def cmd_users(a):
+    import datetime
+    c = db()
+    c.execute("CREATE TABLE IF NOT EXISTS users(email TEXT PRIMARY KEY, role TEXT NOT NULL DEFAULT 'dev', added_at TEXT, added_by TEXT)")
+    ORG = {"example.com","example.org","example.net","example.co.uk","example.com.au"}
+    if a.action == "add":
+        email = (a.email or "").strip().lower()
+        role = a.role or "dev"
+        if "@" not in email or email.rsplit("@",1)[-1] not in ORG:
+            sys.exit(f"'{email}' is not an ORG email (allowed: {', '.join(sorted(ORG))})")
+        if role not in ("admin","dev"): sys.exit("role must be admin or dev")
+        c.execute("INSERT INTO users(email,role,added_at,added_by) VALUES(?,?,?,'cli') "
+                  "ON CONFLICT(email) DO UPDATE SET role=excluded.role",
+                  (email, role, datetime.date.today().isoformat())); c.commit()
+        print(f"✓ {email} → {role}")
+    elif a.action == "remove":
+        c.execute("DELETE FROM users WHERE email=?", ((a.email or '').strip().lower(),))
+        c.execute("DELETE FROM sessions WHERE email=?", ((a.email or '').strip().lower(),)); c.commit()
+        print(f"removed {a.email}")
+    else:  # list
+        for r in c.execute("SELECT email,role,added_at FROM users ORDER BY role,email"):
+            print(f"{r[1]:6} {r[0]:32} (added {r[2] or '?'})")
+
+def cmd_config(a):
+    c = db()
+    c.execute("CREATE TABLE IF NOT EXISTS settings(key TEXT PRIMARY KEY, value TEXT)")
+    if a.action == "set":
+        if not a.key or a.value is None: sys.exit("usage: taxkb config set KEY VALUE")
+        # Secrets must NOT be stored in the DB (plaintext-at-rest in an 82MB file that's
+        # easy to copy). They live only in web/backend/.env — config.get_setting() falls
+        # back to env. Non-secret config (e.g. GEMINI_MODEL) is still fine to store here.
+        if any(a.key.upper().endswith(s) for s in ("KEY", "PASSWORD", "SECRET", "TOKEN")):
+            sys.exit(f"refusing to store secret '{a.key}' in the DB (plaintext-at-rest).\n"
+                     f"  put it in web/backend/.env instead — e.g.  cd web && ./set-gemini-key.sh"
+                     + ("  --smtp" if a.key.upper().endswith("PASSWORD") else ""))
+        c.execute("INSERT INTO settings(key,value) VALUES(?,?) "
+                  "ON CONFLICT(key) DO UPDATE SET value=excluded.value", (a.key, a.value))
+        c.commit(); print(f"set {a.key}")
+    elif a.action == "get":
+        r = c.execute("SELECT value FROM settings WHERE key=?", (a.key,)).fetchone()
+        print(r[0] if r else "(unset)")
+    else:  # list — mask secrets
+        for k, v in c.execute("SELECT key,value FROM settings ORDER BY key"):
+            secret = any(k.endswith(s) for s in ("KEY", "PASSWORD", "SECRET", "TOKEN"))
+            disp = (v[:4] + "…" + v[-2:]) if (secret and v and len(v) > 8) else v
+            print(f"{k} = {disp}")
+
+p = argparse.ArgumentParser(prog="taxkb")
+sub = p.add_subparsers(dest="cmd", required=True)
+s = sub.add_parser("search"); s.add_argument("query"); s.add_argument("--source"); s.add_argument("--country"); s.add_argument("-n",type=int,default=10); s.set_defaults(f=cmd_search)
+s = sub.add_parser("rates"); s.add_argument("--country"); s.add_argument("--type"); s.set_defaults(f=cmd_rates)
+s = sub.add_parser("stats"); s.add_argument("--indicator"); s.add_argument("--country"); s.add_argument("--year",type=int); s.add_argument("-n",type=int,default=20); s.set_defaults(f=cmd_stats)
+s = sub.add_parser("get"); s.add_argument("page_id",type=int); s.set_defaults(f=cmd_get)
+s = sub.add_parser("sources"); s.set_defaults(f=cmd_sources)
+s = sub.add_parser("info"); s.set_defaults(f=cmd_info)
+s = sub.add_parser("config"); s.add_argument("action", choices=["set","get","list"]); s.add_argument("key", nargs="?"); s.add_argument("value", nargs="?"); s.set_defaults(f=cmd_config)
+s = sub.add_parser("users"); s.add_argument("action", choices=["add","remove","list"]); s.add_argument("email", nargs="?"); s.add_argument("--role", choices=["admin","dev"]); s.set_defaults(f=cmd_users)
+a = p.parse_args(); a.f(a)

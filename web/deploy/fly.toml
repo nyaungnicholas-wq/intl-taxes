@@ -1,0 +1,31 @@
+# TaxLens on Fly.io — one machine, one persistent volume, auto-HTTPS.
+# Edit `app` to your unique name, then: fly launch --no-deploy ; fly deploy
+app = "taxlens"
+primary_region = "iad"   # change to your nearest: lhr, fra, sjc, syd…
+
+[build]
+  # Paths are relative to the build context = intl-taxes ROOT (run `fly deploy` from root).
+  dockerfile = "web/deploy/Dockerfile.allinone"
+
+[env]
+  PORT = "8080"
+  TAXKB_DB = "/data/taxkb.db"
+  TAXLENS_FRONTEND_DIST = "/app/frontend/dist"
+  TAXLENS_COOKIE_SECURE = "1"
+  # Set the rest as SECRETS (never here): NVIDIA_API_KEY, TAXLENS_KEY_SECRET,
+  # SMTP_USER, SMTP_APP_PASSWORD, TAXLENS_CORS_ORIGINS   (see SHIP_TOMORROW.md)
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0     # scales to zero when idle (free-friendly)
+
+[[mounts]]
+  source = "taxlens_data"
+  destination = "/data"        # taxkb.db + .key_secret persist here
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "1gb"

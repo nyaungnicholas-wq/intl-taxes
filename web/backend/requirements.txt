@@ -1,0 +1,6 @@
+fastapi>=0.110
+uvicorn[standard]>=0.27
+pydantic>=2.6
+# Gemini is called via stdlib urllib (no SDK dep); SQLite via stdlib sqlite3.
+cryptography>=42.0,<46   # Fernet encryption-at-rest for per-user BYOK LLM API keys (>=46 has no prebuilt x86_64 macOS/py3.9 wheel)
+defusedxml>=0.7          # hardened XML parsing for the RSS/Atom news feed (entity-expansion DoS defense)

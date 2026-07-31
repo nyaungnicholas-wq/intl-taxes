@@ -1,0 +1,20 @@
+# --- SECRETS: never ship the live key or dev-auth flags ---
+web/backend/.env
+
+# --- heavy / build artifacts ---
+**/.venv
+**/node_modules
+web/frontend/dist
+
+# --- non-shipping data ---
+db/staging
+db/*.bak*
+sources
+research
+
+# --- vcs / python cruft ---
+.git
+*.pyc
+__pycache__
+
+# NOTE: db/taxkb.db IS intentionally shipped (seed KB) — do not ignore it.

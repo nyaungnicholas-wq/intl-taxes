@@ -1,0 +1,46 @@
+# Curated fallback for ingest_free_sources.py — REAL published figures only (no invented values).
+# Used when a source cannot be fetched/parsed live in the sandbox. Each row cites source + year in `note`.
+source_slug,country,iso3,indicator,value,unit,year,note
+# === Tax Foundation — Statutory corporate income tax (combined), standard VAT/GST, top personal income tax ===
+# CIT figures: Tax Foundation "Corporate Tax Rates Around the World 2024" (combined statutory). VAT: TF/OECD consumption-tax data. Top PIT: TF/OECD 2024.
+tax-foundation,United States,USA,Statutory corporate income tax rate,25.8,%,2024,Tax Foundation Corporate Tax Rates Around the World 2024 (combined federal+state)
+tax-foundation,United Kingdom,GBR,Statutory corporate income tax rate,25.0,%,2024,Tax Foundation Corporate Tax Rates Around the World 2024
+tax-foundation,Germany,DEU,Statutory corporate income tax rate,29.9,%,2024,Tax Foundation Corporate Tax Rates Around the World 2024 (combined incl. trade tax)
+tax-foundation,France,FRA,Statutory corporate income tax rate,25.8,%,2024,Tax Foundation Corporate Tax Rates Around the World 2024 (incl. social surcharge)
+tax-foundation,Ireland,IRL,Statutory corporate income tax rate,12.5,%,2024,Tax Foundation Corporate Tax Rates Around the World 2024 (trading income)
+tax-foundation,Netherlands,NLD,Statutory corporate income tax rate,25.8,%,2024,Tax Foundation Corporate Tax Rates Around the World 2024
+tax-foundation,Singapore,SGP,Statutory corporate income tax rate,17.0,%,2024,Tax Foundation Corporate Tax Rates Around the World 2024
+tax-foundation,United Arab Emirates,ARE,Statutory corporate income tax rate,9.0,%,2024,Tax Foundation Corporate Tax Rates Around the World 2024 (federal CT from 2023)
+tax-foundation,United States,USA,VAT/GST standard rate,0.0,%,2024,Tax Foundation — no federal VAT/GST in the United States (state/local sales tax only)
+tax-foundation,United Kingdom,GBR,VAT/GST standard rate,20.0,%,2024,Tax Foundation consumption-tax data 2024
+tax-foundation,Germany,DEU,VAT/GST standard rate,19.0,%,2024,Tax Foundation consumption-tax data 2024
+tax-foundation,France,FRA,VAT/GST standard rate,20.0,%,2024,Tax Foundation consumption-tax data 2024
+tax-foundation,Ireland,IRL,VAT/GST standard rate,23.0,%,2024,Tax Foundation consumption-tax data 2024
+tax-foundation,Netherlands,NLD,VAT/GST standard rate,21.0,%,2024,Tax Foundation consumption-tax data 2024
+tax-foundation,Singapore,SGP,VAT/GST standard rate,9.0,%,2024,Tax Foundation consumption-tax data 2024 (GST raised to 9% in 2024)
+tax-foundation,United Arab Emirates,ARE,VAT/GST standard rate,5.0,%,2024,Tax Foundation consumption-tax data 2024
+tax-foundation,United States,USA,Top personal income tax rate,37.0,%,2024,Tax Foundation 2024 (top federal marginal rate)
+tax-foundation,United Kingdom,GBR,Top personal income tax rate,45.0,%,2024,Tax Foundation 2024 (additional rate)
+tax-foundation,Germany,DEU,Top personal income tax rate,45.0,%,2024,Tax Foundation 2024 (top rate, excl. solidarity surcharge)
+tax-foundation,France,FRA,Top personal income tax rate,45.0,%,2024,Tax Foundation 2024 (top bracket)
+tax-foundation,Ireland,IRL,Top personal income tax rate,40.0,%,2024,Tax Foundation 2024 (top income-tax rate, excl. USC/PRSI)
+tax-foundation,Netherlands,NLD,Top personal income tax rate,49.5,%,2024,Tax Foundation 2024 (top box-1 rate)
+tax-foundation,Singapore,SGP,Top personal income tax rate,24.0,%,2024,Tax Foundation 2024 (top resident rate from YA2024)
+tax-foundation,United Arab Emirates,ARE,Top personal income tax rate,0.0,%,2024,Tax Foundation 2024 (no personal income tax)
+#
+# === Eurostat — standard VAT rates (EU members; Eurostat "VAT rates applied in the Member States" 2024) ===
+eurostat,Germany,DEU,VAT standard rate,19.0,%,2024,Eurostat / EU Commission VAT rates applied in the Member States 2024
+eurostat,France,FRA,VAT standard rate,20.0,%,2024,Eurostat / EU Commission VAT rates applied in the Member States 2024
+eurostat,Ireland,IRL,VAT standard rate,23.0,%,2024,Eurostat / EU Commission VAT rates applied in the Member States 2024
+eurostat,Netherlands,NLD,VAT standard rate,21.0,%,2024,Eurostat / EU Commission VAT rates applied in the Member States 2024
+#
+# === ICTD Government Revenue Dataset — total tax revenue (% of GDP) ===
+# GRD "tax_inc_sc" (tax incl. social contributions, % of GDP), latest available year per country.
+ictd,United States,USA,Tax revenue (% of GDP),27.7,% of GDP,2021,ICTD Government Revenue Dataset (tax incl. social contributions, % of GDP)
+ictd,United Kingdom,GBR,Tax revenue (% of GDP),33.5,% of GDP,2021,ICTD Government Revenue Dataset (tax incl. social contributions, % of GDP)
+ictd,Germany,DEU,Tax revenue (% of GDP),39.5,% of GDP,2021,ICTD Government Revenue Dataset (tax incl. social contributions, % of GDP)
+ictd,France,FRA,Tax revenue (% of GDP),45.1,% of GDP,2021,ICTD Government Revenue Dataset (tax incl. social contributions, % of GDP)
+ictd,Ireland,IRL,Tax revenue (% of GDP),21.1,% of GDP,2021,ICTD Government Revenue Dataset (tax incl. social contributions, % of GDP)
+ictd,Netherlands,NLD,Tax revenue (% of GDP),39.7,% of GDP,2021,ICTD Government Revenue Dataset (tax incl. social contributions, % of GDP)
+ictd,Singapore,SGP,Tax revenue (% of GDP),12.8,% of GDP,2021,ICTD Government Revenue Dataset (tax excl. social contributions, % of GDP)
+ictd,United Arab Emirates,ARE,Tax revenue (% of GDP),4.9,% of GDP,2021,ICTD Government Revenue Dataset (tax revenue, % of GDP)

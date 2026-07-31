@@ -1,0 +1,148 @@
+pwc_slug,iso2,iso3,name
+albania,AL,ALB,Albania
+algeria,DZ,DZA,Algeria
+angola,AO,AGO,Angola
+argentina,AR,ARG,Argentina
+armenia,AM,ARM,Armenia
+australia,AU,AUS,Australia
+austria,AT,AUT,Austria
+azerbaijan,AZ,AZE,Azerbaijan
+bahrain,BH,BHR,Bahrain
+bangladesh,BD,BGD,Bangladesh
+barbados,BB,BRB,Barbados
+belgium,BE,BEL,Belgium
+bermuda,BM,BMU,Bermuda
+bosnia-and-herzegovina,BA,BIH,Bosnia and Herzegovina
+botswana,BW,BWA,Botswana
+brazil,BR,BRA,Brazil
+brunei-darussalam,BN,BRN,Brunei Darussalam
+bulgaria,BG,BGR,Bulgaria
+cabo-verde,CV,CPV,Cabo Verde
+cambodia,KH,KHM,Cambodia
+canada,CA,CAN,Canada
+cayman-islands,KY,CYM,Cayman Islands
+chad,TD,TCD,Chad
+chile,CL,CHL,Chile
+colombia,CO,COL,Colombia
+costa-rica,CR,CRI,Costa Rica
+croatia,HR,HRV,Croatia
+cyprus,CY,CYP,Cyprus
+czech-republic,CZ,CZE,Czech Republic
+democratic-republic-of-the-congo,CD,COD,Democratic Republic of the Congo
+denmark,DK,DNK,Denmark
+dominican-republic,DO,DOM,Dominican Republic
+ecuador,EC,ECU,Ecuador
+egypt,EG,EGY,Egypt
+el-salvador,SV,SLV,El Salvador
+equatorial-guinea,GQ,GNQ,Equatorial Guinea
+estonia,EE,EST,Estonia
+eswatini,SZ,SWZ,Eswatini
+ethiopia,ET,ETH,Ethiopia
+finland,FI,FIN,Finland
+france,FR,FRA,France
+gabon,GA,GAB,Gabon
+georgia,GE,GEO,Georgia
+germany,DE,DEU,Germany
+ghana,GH,GHA,Ghana
+gibraltar,GI,GIB,Gibraltar
+greece,GR,GRC,Greece
+greenland,GL,GRL,Greenland
+guatemala,GT,GTM,Guatemala
+guernsey,GG,GGY,Guernsey
+guyana,GY,GUY,Guyana
+honduras,HN,HND,Honduras
+hong-kong-sar,HK,HKG,Hong Kong
+hungary,HU,HUN,Hungary
+iceland,IS,ISL,Iceland
+india,IN,IND,India
+indonesia,ID,IDN,Indonesia
+iraq,IQ,IRQ,Iraq
+ireland,IE,IRL,Ireland
+isle-of-man,IM,IMN,Isle of Man
+israel,IL,ISR,Israel
+italy,IT,ITA,Italy
+ivory-coast,CI,CIV,Ivory Coast
+jamaica,JM,JAM,Jamaica
+japan,JP,JPN,Japan
+jersey,JE,JEY,Jersey
+jordan,JO,JOR,Jordan
+kazakhstan,KZ,KAZ,Kazakhstan
+kenya,KE,KEN,Kenya
+kosovo,XK,XKX,Kosovo
+kuwait,KW,KWT,Kuwait
+lao-pdr,LA,LAO,Lao PDR
+latvia,LV,LVA,Latvia
+lebanon,LB,LBN,Lebanon
+libya,LY,LBY,Libya
+liechtenstein,LI,LIE,Liechtenstein
+lithuania,LT,LTU,Lithuania
+luxembourg,LU,LUX,Luxembourg
+macau-sar,MO,MAC,Macau
+madagascar,MG,MDG,Madagascar
+malaysia,MY,MYS,Malaysia
+malta,MT,MLT,Malta
+mauritania,MR,MRT,Mauritania
+mauritius,MU,MUS,Mauritius
+mexico,MX,MEX,Mexico
+moldova,MD,MDA,Moldova
+mongolia,MN,MNG,Mongolia
+montenegro,ME,MNE,Montenegro
+morocco,MA,MAR,Morocco
+mozambique,MZ,MOZ,Mozambique
+myanmar,MM,MMR,Myanmar
+netherlands,NL,NLD,Netherlands
+new-caledonia,NC,NCL,New Caledonia
+new-zealand,NZ,NZL,New Zealand
+nicaragua,NI,NIC,Nicaragua
+nigeria,NG,NGA,Nigeria
+north-macedonia,MK,MKD,North Macedonia
+norway,NO,NOR,Norway
+oman,OM,OMN,Oman
+pakistan,PK,PAK,Pakistan
+palestinian-territories,PS,PSE,Palestinian Territories
+panama,PA,PAN,Panama
+papua-new-guinea,PG,PNG,Papua New Guinea
+paraguay,PY,PRY,Paraguay
+peoples-republic-of-china,CN,CHN,China
+peru,PE,PER,Peru
+philippines,PH,PHL,Philippines
+poland,PL,POL,Poland
+portugal,PT,PRT,Portugal
+puerto-rico,PR,PRI,Puerto Rico
+qatar,QA,QAT,Qatar
+republic-of-cameroon,CM,CMR,Cameroon
+republic-of-congo,CG,COG,Republic of the Congo
+republic-of-korea,KR,KOR,South Korea
+republic-of-liberia,LR,LBR,Liberia
+republic-of-namibia,NAM,NAM,Namibia
+republic-of-uzbekistan,UZ,UZB,Uzbekistan
+romania,RO,ROU,Romania
+rwanda,RW,RWA,Rwanda
+saint-lucia,LC,LCA,Saint Lucia
+saudi-arabia,SA,SAU,Saudi Arabia
+senegal,SN,SEN,Senegal
+serbia,RS,SRB,Serbia
+singapore,SG,SGP,Singapore
+slovak-republic,SK,SVK,Slovak Republic
+slovenia,SI,SVN,Slovenia
+south-africa,ZA,ZAF,South Africa
+spain,ES,ESP,Spain
+sweden,SE,SWE,Sweden
+switzerland,CH,CHE,Switzerland
+taiwan,TW,TWN,Taiwan
+tanzania,TZ,TZA,Tanzania
+thailand,TH,THA,Thailand
+the-bahamas,BS,BHS,Bahamas
+timor-leste,TL,TLS,Timor Leste
+trinidad-and-tobago,TT,TTO,Trinidad and Tobago
+tunisia,TN,TUN,Tunisia
+turkey,TR,TUR,Turkey
+uganda,UG,UGA,Uganda
+ukraine,UA,UKR,Ukraine
+united-arab-emirates,AE,ARE,United Arab Emirates
+united-kingdom,GB,GBR,United Kingdom
+united-states,US,USA,United States
+uruguay,UY,URY,Uruguay
+venezuela,VE,VEN,Venezuela
+vietnam,VN,VNM,Vietnam
+zambia,ZM,ZMB,Zambia

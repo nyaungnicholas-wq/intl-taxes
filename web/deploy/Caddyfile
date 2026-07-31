@@ -1,0 +1,25 @@
+# TaxLens — Caddy reverse proxy with automatic HTTPS (Let's Encrypt).
+# Same-origin design: the SPA is served from /, the API is proxied under /api —
+# no CORS headaches, and the httpOnly session cookie stays first-party.
+{$DOMAIN} {
+	encode gzip zstd
+
+	# API → FastAPI container
+	handle /api/* {
+		reverse_proxy api:8077
+	}
+
+	# SPA static files (client-side routing → index.html fallback)
+	handle {
+		root * /srv/www
+		try_files {path} /index.html
+		file_server
+	}
+
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "strict-origin-when-cross-origin"
+	}
+}

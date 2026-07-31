@@ -1,0 +1,49 @@
+[
+  {"id": "us-gb-roy", "desc": "US pays royalties to UK — treaty zeroes the 30% statutory",
+   "flows": [{"from_iso": "US", "to_iso": "GB", "type": "royalties", "amount": 1000000}],
+   "expect": [{"applicable": 0, "basis": "treaty", "primary": true, "tax": 0}]},
+
+  {"id": "us-gb-div", "desc": "US pays dividends to UK — treaty 15%",
+   "flows": [{"from_iso": "US", "to_iso": "GB", "type": "dividends", "amount": 1000000}],
+   "expect": [{"applicable": 15, "basis": "treaty", "primary": true, "tax": 150000}]},
+
+  {"id": "us-ie-roy", "desc": "US pays royalties to Ireland — treaty 0%",
+   "flows": [{"from_iso": "US", "to_iso": "IE", "type": "royalties", "amount": 500000}],
+   "expect": [{"applicable": 0, "basis": "treaty", "primary": true, "tax": 0}]},
+
+  {"id": "us-jp-int", "desc": "US pays interest to Japan — treaty 10% (JP is the exception, not 0)",
+   "flows": [{"from_iso": "US", "to_iso": "JP", "type": "interest", "amount": 1000000}],
+   "expect": [{"applicable": 10, "basis": "treaty", "primary": true, "tax": 100000}]},
+
+  {"id": "us-de-div", "desc": "US pays dividends to Germany — treaty 15%",
+   "flows": [{"from_iso": "US", "to_iso": "DE", "type": "dividends", "amount": 200000}],
+   "expect": [{"applicable": 15, "basis": "treaty", "primary": true, "tax": 30000}]},
+
+  {"id": "nl-ie-div-secondary", "desc": "NL pays dividends to Ireland — PwC corridor (EU Parent-Sub) treaty 0%, secondary",
+   "flows": [{"from_iso": "NL", "to_iso": "IE", "type": "dividends", "amount": 1000000}],
+   "expect": [{"applicable": 0, "basis": "treaty", "primary": false, "tax": 0}]},
+
+  {"id": "ie-de-div-secondary", "desc": "IE pays dividends to Germany — PwC corridor treaty (qualifying) 5%, secondary",
+   "flows": [{"from_iso": "IE", "to_iso": "DE", "type": "dividends", "amount": 1000000}],
+   "expect": [{"applicable": 5, "basis": "treaty", "primary": false, "tax": 50000}]},
+
+  {"id": "gb-us-roy-nostat", "desc": "UK pays royalties to US — no primary for GB-payer → statutory GB 20%",
+   "flows": [{"from_iso": "GB", "to_iso": "US", "type": "royalties", "amount": 1000000}],
+   "expect": [{"applicable": 20, "basis": "statutory", "primary": false, "tax": 200000}]},
+
+  {"id": "chain-us-nl-ie-div", "desc": "US OpCo → NL HoldCo → IE Parent dividends — primary then secondary treaty; conduit; cascades",
+   "flows": [{"from_iso": "US", "to_iso": "NL", "type": "dividends", "amount": 1000000},
+             {"from_iso": "NL", "to_iso": "IE", "type": "dividends"}],
+   "expect": [{"applicable": 15, "basis": "treaty", "primary": true, "tax": 150000},
+              {"applicable": 0, "basis": "treaty", "primary": false, "tax": 0}],
+   "expect_total_tax": 150000, "expect_effective": 15.0, "expect_conduit": true},
+
+  {"id": "chain-us-gb-clean", "desc": "US → UK royalties then UK → US royalties (no conduit on same leg dir)",
+   "flows": [{"from_iso": "US", "to_iso": "GB", "type": "royalties", "amount": 1000000}],
+   "expect": [{"applicable": 0, "basis": "treaty", "primary": true, "tax": 0}],
+   "expect_conduit": false},
+
+  {"id": "unknown-payer", "desc": "Payer not in KB → leg unresolved, never guessed",
+   "flows": [{"from_iso": "XX", "to_iso": "US", "type": "dividends", "amount": 1000}],
+   "expect": [{"applicable": null, "basis": "unknown", "primary": false}]}
+]

@@ -1,0 +1,53 @@
+iso,country,present,verified,CIT,PIT_top,VAT_GST,CGT,SSC,WHT_dividends,WHT_interest,WHT_royalties,TAX_WEDGE,GLOBE_IIR,GLOBE_QDMTT,TP_PROFILE,TREATY_NETWORK
+DE,Germany,13,6,verified,verified,verified,single,single,verified,verified,verified,single,single,single,single,single
+IE,Ireland,13,6,verified,verified,verified,single,single,verified,verified,verified,single,single,single,single,single
+GB,United Kingdom,13,6,verified,verified,verified,single,single,verified,verified,verified,single,single,single,single,single
+FR,France,12,6,verified,verified,verified,single,single,verified,verified,verified,single,single,single,single,missing
+NL,Netherlands,12,6,verified,verified,verified,single,missing,verified,verified,verified,single,single,single,single,single
+SG,Singapore,11,6,verified,verified,verified,missing,single,verified,verified,verified,missing,single,single,single,single
+US,United States,11,6,verified,verified,verified,single,single,verified,verified,verified,single,missing,missing,single,single
+AE,United Arab Emirates,11,3,verified,verified,verified,single,single,single,single,single,missing,missing,single,single,single
+AU,Australia,11,2,verified,single,verified,single,missing,single,single,single,single,single,single,single,missing
+DK,Denmark,11,2,verified,single,verified,single,missing,single,single,single,single,single,single,single,missing
+FI,Finland,11,2,verified,single,verified,single,missing,single,single,single,single,single,single,single,missing
+GR,Greece,11,2,verified,single,verified,single,missing,single,single,single,single,single,single,single,missing
+IT,Italy,11,2,verified,single,verified,single,missing,single,single,single,single,single,single,single,missing
+JP,Japan,11,2,verified,single,verified,single,missing,single,single,single,single,single,single,single,missing
+LU,Luxembourg,11,2,verified,single,verified,single,missing,single,single,single,single,single,single,single,missing
+NO,Norway,11,2,verified,single,verified,single,missing,single,single,single,single,single,single,single,missing
+ES,Spain,11,2,verified,single,verified,single,missing,single,single,single,single,single,single,single,missing
+CA,Canada,11,1,verified,single,single,single,missing,single,single,single,single,single,single,single,missing
+PT,Portugal,11,1,single,single,verified,single,missing,single,single,single,single,single,single,single,missing
+AT,Austria,10,2,verified,single,verified,single,missing,single,missing,single,single,single,single,single,missing
+CZ,Czechia,10,2,verified,missing,verified,single,missing,single,single,single,single,single,single,single,missing
+NZ,New Zealand,10,2,verified,single,verified,single,missing,single,single,single,single,single,missing,single,missing
+PL,Poland,10,2,verified,missing,verified,single,missing,single,single,single,single,single,single,single,missing
+SE,Sweden,10,2,verified,missing,verified,single,missing,single,single,single,single,single,single,single,missing
+MY,Malaysia,10,1,verified,single,single,single,missing,single,single,single,missing,single,single,single,missing
+ZA,South Africa,10,1,verified,single,single,single,missing,single,single,single,missing,single,single,single,missing
+TH,Thailand,10,1,verified,single,single,single,missing,single,single,single,missing,single,single,single,missing
+BE,Belgium,9,2,verified,single,verified,missing,missing,single,single,missing,single,single,single,single,missing
+IL,Israel,9,2,verified,single,verified,single,missing,single,single,single,single,missing,missing,single,missing
+MX,Mexico,9,2,verified,single,verified,single,missing,single,single,single,single,missing,missing,single,missing
+CH,Switzerland,9,2,verified,missing,verified,missing,missing,single,single,single,single,single,single,single,missing
+ID,Indonesia,9,1,verified,single,single,missing,missing,single,single,single,missing,single,single,single,missing
+RO,Romania,9,1,verified,missing,single,single,missing,single,single,single,missing,single,single,single,missing
+KR,South Korea,9,1,verified,single,single,single,missing,single,missing,single,single,single,missing,single,missing
+HU,Hungary,8,2,verified,missing,verified,single,missing,missing,missing,single,single,single,single,single,missing
+AR,Argentina,8,1,verified,single,single,single,missing,single,single,single,missing,missing,missing,single,missing
+BR,Brazil,8,1,verified,single,missing,single,missing,single,single,single,missing,missing,single,single,missing
+CN,China,8,1,verified,single,single,single,missing,single,single,single,missing,missing,missing,single,missing
+EE,Estonia,8,1,single,missing,verified,single,missing,single,single,single,single,missing,missing,single,missing
+VN,Vietnam,8,1,verified,missing,single,single,missing,single,single,single,missing,single,single,missing,missing
+NG,Nigeria,8,0,single,single,single,single,missing,single,single,single,missing,missing,missing,single,missing
+SA,Saudi Arabia,8,0,single,single,single,single,missing,single,single,single,missing,missing,missing,single,missing
+HK,Hong Kong,7,1,verified,single,missing,single,missing,single,single,missing,missing,single,single,missing,missing
+IN,India,7,0,single,single,missing,single,missing,single,single,single,missing,missing,missing,single,missing
+KY,Cayman Islands,6,1,verified,single,missing,single,missing,single,single,single,missing,missing,missing,missing,missing
+EG,Egypt,6,1,verified,missing,single,missing,missing,single,single,single,missing,missing,missing,single,missing
+CY,Cyprus,6,0,single,missing,single,single,missing,single,single,single,missing,missing,missing,missing,missing
+TR,Turkey,6,0,single,missing,single,missing,missing,missing,missing,missing,single,single,single,single,missing
+MT,Malta,5,1,verified,single,single,single,missing,missing,missing,missing,missing,missing,missing,single,missing
+QA,Qatar,5,1,verified,single,missing,single,missing,missing,missing,missing,missing,single,single,missing,missing
+BM,Bermuda,3,1,verified,single,missing,single,missing,missing,missing,missing,missing,missing,missing,missing,missing
+PH,Philippines,3,0,single,single,single,missing,missing,missing,missing,missing,missing,missing,missing,missing,missing

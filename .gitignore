@@ -1,0 +1,20 @@
+web/backend/.env
+.env
+**/.env
+**/.venv
+**/node_modules
+web/frontend/dist
+db/staging
+db/*.bak*
+sources
+research
+__pycache__
+**/__pycache__
+*.pyc
+.DS_Store
+
+# added by health-check repair 2026-07-30
+db/.key_secret
+**/.key_secret
+db/*.db
+db/*.sqlite*

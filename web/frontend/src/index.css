@@ -1,0 +1,301 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------------------------------------------------------------------------
+   Design tokens — Bold v2 (DESIGN_BOLD.md).
+   Dark is the star; light is supported. The <html> element carries the
+   `light` / `dark` class (see ThemeToggle + the inline script in index.html).
+
+   NOTE: var NAMES are kept stable on purpose — every page restyles by token,
+   not by rewrite. Only the VALUES move to the bold, near-OLED palette.
+--------------------------------------------------------------------------- */
+:root {
+  /* Light mode — ORG brand: navy #171C54 for ink/depth, ORG Light Blue #2871AD for accents */
+  --bg: #f4f7fb;
+  --bg-2: #e9eff8;
+  --surface: #ffffff;
+  --surface-2: #f1f5fb;
+  --text: #131a33;      /* navy-tinted near-black */
+  --muted: #4c5878;
+  --faint: #808daa;
+  --border: #dce4f0;
+  --hairline: #e8eef7;
+
+  /* Accents (shared across modes) */
+  --primary: #2871ad;   /* ORG Light Blue — interactive brand */
+  --primary-2: #4a90c8;
+  --accent: #f59e0b;
+  --verified: #16a34a; /* slightly deeper for AA on light surfaces */
+  --warn: #b45309;
+  --danger: #dc2626;
+  /* Amber text ON a bg-accent/15 chip. The raw --accent (#f59e0b) only clears
+     ~1.9:1 on the pale amber-tinted chip in light mode; this deepened amber
+     clears AA (≈5.7:1) while reading unmistakably as the same accent hue.
+     Mirrors how --verified is deepened for light surfaces. */
+  --chip-accent-text: #8a5200;
+
+  color-scheme: light;
+}
+
+.dark {
+  /* Dark mode — deep ORG navy (#171C54 family), near-OLED */
+  --bg: #060a16;
+  --bg-2: #0a1020;
+  --surface: #0e1628;
+  --surface-2: #131d33;
+  --text: #eaf0fb;
+  --muted: #8a97b1;
+  --faint: #5a678a;
+  --border: #1c2740;
+  --hairline: #243049;
+
+  /* Accents — ORG Light Blue brightened for AA on the deep navy-black */
+  --primary: #4f9bd6;
+  --primary-2: #7bb6e6;
+  --accent: #f59e0b;
+  --verified: #22c55e;
+  --warn: #f59e0b;
+  --danger: #ef4444;
+  /* On the deep darks the bright amber already clears AA (≈6.7:1) on the
+     bg-accent/15 chip, so it stays vivid. Kept as a token so the chip text
+     restyles by mode, like every other accent. */
+  --chip-accent-text: #f59e0b;
+
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    /* Readable base scale (§2). Body copy reads at a comfortable 17px; the
+       plain-English reading mode nudges this up (see [data-reading] below).
+       Kept as a token-free size bump — colors stay on the existing --* vars. */
+    font-size: 17px;
+    /* Smooth, reduced-motion-respecting transition between reading modes. */
+    transition: font-size 220ms ease;
+  }
+
+  body {
+    @apply font-sans;
+    margin: 0;
+    background-color: var(--bg);
+    color: var(--text);
+    /* Comfortable default line-height for long-form tax prose. */
+    line-height: 1.6;
+    transition: background-color 220ms ease, color 220ms ease;
+    /* Subtle editorial wash so the deep dark never reads as flat. */
+    background-image:
+      radial-gradient(60rem 40rem at 78% -10%, rgba(40, 113, 173, 0.07), transparent 60%),
+      radial-gradient(48rem 36rem at 6% 0%, rgba(74, 144, 200, 0.05), transparent 55%);
+    background-attachment: fixed;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-serif;
+    color: var(--text);
+    letter-spacing: -0.01em;
+    /* Comfortable heading rhythm — a touch tighter than body leading. */
+    line-height: 1.25;
+  }
+
+  a {
+    color: var(--primary-2);
+    text-decoration: none;
+  }
+  a:hover {
+    text-decoration: underline;
+  }
+
+  ::selection {
+    background: rgba(40, 113, 173, 0.32);
+    color: #fff;
+  }
+
+  /* Consistent, visible focus ring for keyboard users (WCAG-AA). */
+  :focus-visible {
+    outline: 2px solid var(--primary-2);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  /* --- Plain-English reading mode (§2) -------------------------------- */
+  /* A genuinely larger, calmer register. The <html> element carries
+     data-reading="plain" (set by ReadingProvider); default ("pro") keeps the
+     professional 17px scale above. Colors are untouched — only size/leading. */
+  html[data-reading="plain"] {
+    font-size: 18px;
+    line-height: 1.75;
+  }
+  html[data-reading="plain"] body {
+    line-height: 1.75;
+  }
+  html[data-reading="plain"] .prose-tax {
+    font-size: 19px;
+    line-height: 1.75;
+  }
+
+  /* Respect reduced-motion: kill non-essential animation. */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer utilities {
+  /* --- Theme-bound surface / text helpers (names kept stable) --------- */
+  .bg-surface {
+    background-color: var(--surface);
+  }
+  .bg-surface-2 {
+    background-color: var(--surface-2);
+  }
+  .bg-app {
+    background-color: var(--bg);
+  }
+  .bg-app-2 {
+    background-color: var(--bg-2);
+  }
+  .text-app {
+    color: var(--text);
+  }
+  .text-muted {
+    color: var(--muted);
+  }
+  .text-faint {
+    color: var(--faint);
+  }
+  /* Accessible amber for text on a bg-accent/15 "Demo"/"Heuristic" chip.
+     Use INSTEAD of text-accent there so the always-on mode chip clears AA. */
+  .text-chip-accent {
+    color: var(--chip-accent-text);
+  }
+  .border-app {
+    border-color: var(--border);
+  }
+  .border-hairline {
+    border-color: var(--hairline);
+  }
+
+  /* --- Type helpers --------------------------------------------------- */
+  .font-mono {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  }
+  .font-display {
+    font-family: "Fraunces", "EB Garamond", Georgia, serif;
+  }
+  /* Big mono figures (rates/values) — tabular for clean column alignment. */
+  .tnum {
+    font-feature-settings: "tnum" 1, "lnum" 1;
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+
+  /* --- Readability (§2, additive) ------------------------------------- */
+  /* Cap line length so long-form tax prose stays comfortable to read. */
+  .measure {
+    max-width: 68ch;
+  }
+  /* Relaxed leading + a hair of tracking for body/answer copy. */
+  .text-readable {
+    line-height: 1.7;
+    letter-spacing: 0.003em;
+  }
+  /* Answer / prose region: measure + readable leading at 18px, with
+     comfortable paragraph rhythm. In plain reading mode this steps up to
+     19px / 1.75 (see html[data-reading="plain"] above). */
+  .prose-tax {
+    font-size: 18px;
+    line-height: 1.7;
+    letter-spacing: 0.003em;
+    max-width: 70ch;
+  }
+  .prose-tax > * + * {
+    margin-top: 0.9em;
+  }
+  /* Slightly airier space above headings inside prose regions. */
+  .prose-tax > :is(h1, h2, h3, h4, h5, h6) + * {
+    margin-top: 0.6em;
+  }
+  .prose-tax :is(h2, h3, h4) {
+    margin-top: 1.4em;
+  }
+
+  /* --- Glow (verified hero ONLY, per spec) ---------------------------- */
+  .glow-verified {
+    box-shadow:
+      0 0 0 1px rgba(34, 197, 94, 0.35),
+      0 0 30px -6px rgba(34, 197, 94, 0.5),
+      inset 0 0 40px -28px rgba(34, 197, 94, 0.6);
+  }
+  .glow-verified-text {
+    text-shadow: 0 0 22px rgba(34, 197, 94, 0.45);
+  }
+  /* Soft primary glow for the brand mark / login hero. */
+  .glow-primary {
+    box-shadow:
+      0 0 0 1px rgba(40, 113, 173, 0.35),
+      0 0 34px -8px rgba(40, 113, 173, 0.55);
+  }
+
+  /* --- Editorial helpers --------------------------------------------- */
+  /* Left accent rule for the "verdict" answer treatment. */
+  .rule-verdict {
+    border-left: 3px solid var(--primary);
+  }
+
+  /* --- Motion --------------------------------------------------------- */
+  .animate-rise {
+    animation: tl-rise 260ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  }
+  .animate-fade {
+    animation: tl-fade 220ms ease-out both;
+  }
+}
+
+@keyframes tl-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes tl-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Gentle pulse for the verified shield glow (respects reduced-motion above). */
+@keyframes tl-pulse-glow {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 1px rgba(34, 197, 94, 0.35),
+      0 0 26px -8px rgba(34, 197, 94, 0.45);
+  }
+  50% {
+    box-shadow:
+      0 0 0 1px rgba(34, 197, 94, 0.45),
+      0 0 38px -6px rgba(34, 197, 94, 0.6);
+  }
+}

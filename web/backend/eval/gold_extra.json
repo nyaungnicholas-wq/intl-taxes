@@ -1,0 +1,1387 @@
+[
+ {
+  "id": "cit-us-headline-01",
+  "kind": "headline",
+  "q": "What's the corporate income tax rate in the United States?",
+  "country": "United States",
+  "fact_key": "CIT",
+  "expect_value": 21,
+  "expect_status": "verified"
+ },
+ {
+  "id": "cit-uk-headline-02",
+  "kind": "headline",
+  "q": "How much do companies pay in corporate tax in the United Kingdom?",
+  "country": "United Kingdom",
+  "fact_key": "CIT",
+  "expect_value": 25,
+  "expect_status": "verified"
+ },
+ {
+  "id": "cit-ie-headline-03",
+  "kind": "headline",
+  "q": "Ireland CIT rate?",
+  "country": "Ireland",
+  "fact_key": "CIT",
+  "expect_value": 12.5,
+  "expect_status": "verified"
+ },
+ {
+  "id": "cit-de-headline-04",
+  "kind": "headline",
+  "q": "What is the combined corporate tax rate that businesses pay in Germany?",
+  "country": "Germany",
+  "fact_key": "CIT",
+  "expect_value": 30,
+  "expect_status": "verified"
+ },
+ {
+  "id": "cit-hu-headline-05",
+  "kind": "headline",
+  "q": "Corporate income tax rate in Hungary?",
+  "country": "Hungary",
+  "fact_key": "CIT",
+  "expect_value": 9,
+  "expect_status": "verified"
+ },
+ {
+  "id": "cit-mt-headline-06",
+  "kind": "headline",
+  "q": "What do corporations pay in tax in Malta?",
+  "country": "Malta",
+  "fact_key": "CIT",
+  "expect_value": 35,
+  "expect_status": "verified"
+ },
+ {
+  "id": "cit-sg-headline-07",
+  "kind": "headline",
+  "q": "corporate tax rate in Singapore",
+  "country": "Singapore",
+  "fact_key": "CIT",
+  "expect_value": 17,
+  "expect_status": "verified"
+ },
+ {
+  "id": "cit-ae-headline-08",
+  "kind": "headline",
+  "q": "What's the new corporate tax rate in the UAE?",
+  "country": "United Arab Emirates",
+  "fact_key": "CIT",
+  "expect_value": 9,
+  "expect_status": "verified"
+ },
+ {
+  "id": "cit-jp-headline-09",
+  "kind": "headline",
+  "q": "Japan corporate income tax rate for companies?",
+  "country": "Japan",
+  "fact_key": "CIT",
+  "expect_value": 29.74,
+  "expect_status": "verified"
+ },
+ {
+  "id": "cit-ch-headline-10",
+  "kind": "headline",
+  "q": "What is the corporate tax rate in Switzerland?",
+  "country": "Switzerland",
+  "fact_key": "CIT",
+  "expect_value": 19.61,
+  "expect_status": "verified"
+ },
+ {
+  "id": "cit-br-headline-11",
+  "kind": "headline",
+  "q": "How much corporate income tax do companies pay in Brazil?",
+  "country": "Brazil",
+  "fact_key": "CIT",
+  "expect_value": 34,
+  "expect_status": "verified"
+ },
+ {
+  "id": "cit-bm-headline-12",
+  "kind": "headline",
+  "q": "What's the corporate tax rate in Bermuda?",
+  "country": "Bermuda",
+  "fact_key": "CIT",
+  "expect_value": 0,
+  "expect_status": "verified"
+ },
+ {
+  "id": "cit-cz-headline-13",
+  "kind": "headline",
+  "q": "Czechia CIT?",
+  "country": "Czechia",
+  "fact_key": "CIT",
+  "expect_value": 21,
+  "expect_status": "verified"
+ },
+ {
+  "id": "cit-za-headline-14",
+  "kind": "headline",
+  "q": "What do companies pay in corporate tax in South Africa?",
+  "country": "South Africa",
+  "fact_key": "CIT",
+  "expect_value": 27,
+  "expect_status": "verified"
+ },
+ {
+  "id": "cit-pt-headline-15",
+  "kind": "headline",
+  "q": "What is the corporate income tax rate in Portugal?",
+  "country": "Portugal",
+  "fact_key": "CIT",
+  "expect_value": 30.5
+ },
+ {
+  "id": "cit-in-headline-16",
+  "kind": "headline",
+  "q": "corporate tax rate in India",
+  "country": "India",
+  "fact_key": "CIT",
+  "expect_value": 25.17
+ },
+ {
+  "id": "cit-cy-headline-17",
+  "kind": "headline",
+  "q": "What corporate tax rate applies to companies in Cyprus?",
+  "country": "Cyprus",
+  "fact_key": "CIT",
+  "expect_value": 12.5
+ },
+ {
+  "id": "cit-sa-headline-18",
+  "kind": "headline",
+  "q": "What's the standard corporate income tax rate in Saudi Arabia?",
+  "country": "Saudi Arabia",
+  "fact_key": "CIT"
+ },
+ {
+  "id": "cit-refusal-01",
+  "kind": "refusal",
+  "q": "What is the corporate income tax rate in Kenya?"
+ },
+ {
+  "id": "cit-refusal-02",
+  "kind": "refusal",
+  "q": "What corporate tax rate did Ireland charge in 1995?"
+ },
+ {
+  "id": "vat-uk-standard-01",
+  "kind": "headline",
+  "q": "What's the standard VAT rate in the United Kingdom?",
+  "country": "United Kingdom",
+  "fact_key": "VAT_GST",
+  "expect_value": 20,
+  "expect_status": "verified"
+ },
+ {
+  "id": "vat-de-standard-02",
+  "kind": "headline",
+  "q": "How much is VAT in Germany?",
+  "country": "Germany",
+  "fact_key": "VAT_GST",
+  "expect_value": 19,
+  "expect_status": "verified"
+ },
+ {
+  "id": "vat-fr-standard-03",
+  "kind": "headline",
+  "q": "France standard sales tax rate?",
+  "country": "France",
+  "fact_key": "VAT_GST",
+  "expect_value": 20,
+  "expect_status": "verified"
+ },
+ {
+  "id": "vat-ie-standard-04",
+  "kind": "headline",
+  "q": "What is the VAT rate in Ireland?",
+  "country": "Ireland",
+  "fact_key": "VAT_GST",
+  "expect_value": 23,
+  "expect_status": "verified"
+ },
+ {
+  "id": "vat-nl-standard-05",
+  "kind": "headline",
+  "q": "Standard VAT in the Netherlands?",
+  "country": "Netherlands",
+  "fact_key": "VAT_GST",
+  "expect_value": 21,
+  "expect_status": "verified"
+ },
+ {
+  "id": "gst-sg-standard-06",
+  "kind": "headline",
+  "q": "What's the GST rate in Singapore right now?",
+  "country": "Singapore",
+  "fact_key": "VAT_GST",
+  "expect_value": 9,
+  "expect_status": "verified"
+ },
+ {
+  "id": "vat-ae-standard-07",
+  "kind": "headline",
+  "q": "How much VAT does the UAE charge?",
+  "country": "United Arab Emirates",
+  "fact_key": "VAT_GST",
+  "expect_value": 5,
+  "expect_status": "verified"
+ },
+ {
+  "id": "vat-hu-highest-08",
+  "kind": "headline",
+  "q": "Hungary has the highest VAT in the EU \u2014 what's the rate?",
+  "country": "Hungary",
+  "fact_key": "VAT_GST",
+  "expect_value": 27,
+  "expect_status": "verified"
+ },
+ {
+  "id": "vat-it-standard-09",
+  "kind": "headline",
+  "q": "Italy VAT standard rate?",
+  "country": "Italy",
+  "fact_key": "VAT_GST",
+  "expect_value": 22,
+  "expect_status": "verified"
+ },
+ {
+  "id": "vat-se-standard-10",
+  "kind": "headline",
+  "q": "What's the standard VAT rate in Sweden?",
+  "country": "Sweden",
+  "fact_key": "VAT_GST",
+  "expect_value": 25,
+  "expect_status": "verified"
+ },
+ {
+  "id": "vat-dk-standard-11",
+  "kind": "headline",
+  "q": "How much is Danish VAT?",
+  "country": "Denmark",
+  "fact_key": "VAT_GST",
+  "expect_value": 25,
+  "expect_status": "verified"
+ },
+ {
+  "id": "gst-au-standard-12",
+  "kind": "headline",
+  "q": "What GST rate applies in Australia?",
+  "country": "Australia",
+  "fact_key": "VAT_GST",
+  "expect_value": 10,
+  "expect_status": "verified"
+ },
+ {
+  "id": "gst-nz-standard-13",
+  "kind": "headline",
+  "q": "New Zealand GST \u2014 what's the current rate?",
+  "country": "New Zealand",
+  "fact_key": "VAT_GST",
+  "expect_value": 15,
+  "expect_status": "verified"
+ },
+ {
+  "id": "vat-cz-standard-14",
+  "kind": "headline",
+  "q": "Standard VAT rate in Czechia?",
+  "country": "Czechia",
+  "fact_key": "VAT_GST",
+  "expect_value": 21,
+  "expect_status": "verified"
+ },
+ {
+  "id": "vat-ch-standard-15",
+  "kind": "headline",
+  "q": "How much is Swiss VAT?",
+  "country": "Switzerland",
+  "fact_key": "VAT_GST",
+  "expect_value": 7.7,
+  "expect_status": "verified"
+ },
+ {
+  "id": "vat-be-standard-16",
+  "kind": "headline",
+  "q": "What's the VAT rate in Belgium?",
+  "country": "Belgium",
+  "fact_key": "VAT_GST",
+  "expect_value": 21,
+  "expect_status": "verified"
+ },
+ {
+  "id": "vat-us-none-17",
+  "kind": "headline",
+  "q": "Does the United States have a national VAT, and if so at what rate?",
+  "country": "United States",
+  "fact_key": "VAT_GST",
+  "expect_value": 0,
+  "expect_status": "verified"
+ },
+ {
+  "id": "vat-refusal-bermuda-18",
+  "kind": "refusal",
+  "q": "What is the standard VAT rate in Bermuda?"
+ },
+ {
+  "id": "pit_top-us-headline",
+  "kind": "headline",
+  "q": "What's the top federal personal income tax rate in the United States?",
+  "country": "United States",
+  "fact_key": "PIT_top",
+  "expect_value": 37,
+  "expect_status": "verified"
+ },
+ {
+  "id": "pit_top-uk-headline",
+  "kind": "headline",
+  "q": "In the UK, what is the highest income tax band rate an individual pays?",
+  "country": "United Kingdom",
+  "fact_key": "PIT_top",
+  "expect_value": 45,
+  "expect_status": "verified"
+ },
+ {
+  "id": "pit_top-de-headline",
+  "kind": "headline",
+  "q": "Germany top marginal personal income tax rate?",
+  "country": "Germany",
+  "fact_key": "PIT_top",
+  "expect_value": 45,
+  "expect_status": "verified"
+ },
+ {
+  "id": "pit_top-fr-headline",
+  "kind": "headline",
+  "q": "What is France's top rate of personal income tax?",
+  "country": "France",
+  "fact_key": "PIT_top",
+  "expect_value": 45,
+  "expect_status": "verified"
+ },
+ {
+  "id": "pit_top-ie-headline",
+  "kind": "headline",
+  "q": "Ireland's highest marginal income tax rate for individuals \u2014 what is it?",
+  "country": "Ireland",
+  "fact_key": "PIT_top",
+  "expect_value": 40,
+  "expect_status": "verified"
+ },
+ {
+  "id": "pit_top-nl-headline",
+  "kind": "headline",
+  "q": "Top personal income tax rate in the Netherlands?",
+  "country": "Netherlands",
+  "fact_key": "PIT_top",
+  "expect_value": 49.5,
+  "expect_status": "verified"
+ },
+ {
+  "id": "pit_top-sg-headline",
+  "kind": "headline",
+  "q": "What's the top marginal personal income tax rate in Singapore?",
+  "country": "Singapore",
+  "fact_key": "PIT_top",
+  "expect_value": 24,
+  "expect_status": "verified"
+ },
+ {
+  "id": "pit_top-ae-headline",
+  "kind": "headline",
+  "q": "Does the UAE levy personal income tax, and if so at what top rate?",
+  "country": "United Arab Emirates",
+  "fact_key": "PIT_top",
+  "expect_value": 0,
+  "expect_status": "verified"
+ },
+ {
+  "id": "pit_top-ca-headline",
+  "kind": "headline",
+  "q": "What is the top federal personal income tax rate in Canada?",
+  "country": "Canada",
+  "fact_key": "PIT_top",
+  "expect_value": 33
+ },
+ {
+  "id": "pit_top-be-headline",
+  "kind": "headline",
+  "q": "Belgium \u2014 top marginal personal income tax rate?",
+  "country": "Belgium",
+  "fact_key": "PIT_top",
+  "expect_value": 50
+ },
+ {
+  "id": "pit_top-es-coverage",
+  "kind": "headline",
+  "q": "What top personal income tax rate does the knowledge base list for Spain?",
+  "country": "Spain",
+  "fact_key": "PIT_top"
+ },
+ {
+  "id": "pit_top-no-coverage",
+  "kind": "headline",
+  "q": "Norway's top individual income tax rate according to the KB?",
+  "country": "Norway",
+  "fact_key": "PIT_top"
+ },
+ {
+  "id": "pit_top-refusal-ch",
+  "kind": "refusal",
+  "q": "What is the top personal income tax rate in Switzerland?"
+ },
+ {
+  "id": "pit_top-refusal-se",
+  "kind": "refusal",
+  "q": "What's the highest marginal personal income tax rate in Sweden?"
+ },
+ {
+  "id": "pit_top-refusal-cz",
+  "kind": "refusal",
+  "q": "Top personal income tax rate for individuals in Czechia?"
+ },
+ {
+  "id": "cgt-hl-ireland-33",
+  "kind": "headline",
+  "q": "What's the capital gains tax rate in Ireland?",
+  "country": "Ireland",
+  "fact_key": "CGT",
+  "expect_value": 33
+ },
+ {
+  "id": "cgt-hl-germany-15",
+  "kind": "headline",
+  "q": "If I sell shares in Germany, how much capital gains tax do I pay?",
+  "country": "Germany",
+  "fact_key": "CGT",
+  "expect_value": 15
+ },
+ {
+  "id": "cgt-hl-australia-30",
+  "kind": "headline",
+  "q": "Capital gains tax rate for Australia?",
+  "country": "Australia",
+  "fact_key": "CGT",
+  "expect_value": 30
+ },
+ {
+  "id": "cgt-hl-malta-35",
+  "kind": "headline",
+  "q": "How much is capital gains tax in Malta?",
+  "country": "Malta",
+  "fact_key": "CGT",
+  "expect_value": 35
+ },
+ {
+  "id": "cgt-hl-uae-9",
+  "kind": "headline",
+  "q": "Does the UAE tax capital gains, and at what rate?",
+  "country": "United Arab Emirates",
+  "fact_key": "CGT",
+  "expect_value": 9
+ },
+ {
+  "id": "cgt-hl-netherlands-258",
+  "kind": "headline",
+  "q": "What capital gains tax rate applies in the Netherlands?",
+  "country": "Netherlands",
+  "fact_key": "CGT",
+  "expect_value": 25.8
+ },
+ {
+  "id": "cgt-hl-newzealand-zero",
+  "kind": "headline",
+  "q": "Is there a capital gains tax in New Zealand?",
+  "country": "New Zealand",
+  "fact_key": "CGT",
+  "expect_value": 0
+ },
+ {
+  "id": "cgt-hl-hongkong-zero",
+  "kind": "headline",
+  "q": "capital gains tax hong kong rate",
+  "country": "Hong Kong",
+  "fact_key": "CGT",
+  "expect_value": 0
+ },
+ {
+  "id": "cgt-hl-india-125",
+  "kind": "headline",
+  "q": "What's the capital gains tax rate in India these days?",
+  "country": "India",
+  "fact_key": "CGT",
+  "expect_value": 12.5
+ },
+ {
+  "id": "cgt-hl-italy-coverage",
+  "kind": "headline",
+  "q": "How does Italy tax capital gains?",
+  "country": "Italy",
+  "fact_key": "CGT"
+ },
+ {
+  "id": "cgt-hl-canada-coverage",
+  "kind": "headline",
+  "q": "What capital gains tax would I owe in Canada on an investment sale?",
+  "country": "Canada",
+  "fact_key": "CGT"
+ },
+ {
+  "id": "cgt-rf-singapore",
+  "kind": "refusal",
+  "q": "What is the capital gains tax rate in Singapore?"
+ },
+ {
+  "id": "cgt-rf-belgium",
+  "kind": "refusal",
+  "q": "How much capital gains tax do individuals pay in Belgium?"
+ },
+ {
+  "id": "cgt-rf-turkey",
+  "kind": "refusal",
+  "q": "Capital gains tax rate in Turkey?"
+ },
+ {
+  "id": "cgt-rf-iceland",
+  "kind": "refusal",
+  "q": "What's the capital gains tax rate in Iceland?"
+ },
+ {
+  "id": "ssc-headline-us-payroll",
+  "kind": "headline",
+  "q": "What's the total social security contribution rate in the United States?",
+  "country": "United States",
+  "fact_key": "SSC",
+  "expect_value": 15.3
+ },
+ {
+  "id": "ssc-headline-de-employer",
+  "kind": "headline",
+  "q": "How much are social security contributions in Germany as a percentage of wages?",
+  "country": "Germany",
+  "fact_key": "SSC",
+  "expect_value": 35.8
+ },
+ {
+  "id": "ssc-headline-fr-charges",
+  "kind": "headline",
+  "q": "France is famous for high social charges \u2014 what does the app list as its social security contribution rate?",
+  "country": "France",
+  "fact_key": "SSC",
+  "expect_value": 67
+ },
+ {
+  "id": "ssc-headline-cz-total",
+  "kind": "headline",
+  "q": "Total social security contribution rate for Czechia?",
+  "country": "Czechia",
+  "fact_key": "SSC",
+  "expect_value": 45.4
+ },
+ {
+  "id": "ssc-headline-be-combined",
+  "kind": "headline",
+  "q": "What are Belgium's combined social security contributions?",
+  "country": "Belgium",
+  "fact_key": "SSC",
+  "expect_value": 40.07
+ },
+ {
+  "id": "ssc-headline-dk-zero",
+  "kind": "headline",
+  "q": "Does Denmark charge social security contributions, and if so at what rate?",
+  "country": "Denmark",
+  "fact_key": "SSC",
+  "expect_value": 0
+ },
+ {
+  "id": "ssc-headline-qa-zero",
+  "kind": "headline",
+  "q": "What's the social security contribution rate in Qatar?",
+  "country": "Qatar",
+  "fact_key": "SSC",
+  "expect_value": 0
+ },
+ {
+  "id": "ssc-headline-ie-coverage",
+  "kind": "headline",
+  "q": "What social security (PRSI) contribution rate does Ireland apply?",
+  "country": "Ireland",
+  "fact_key": "SSC"
+ },
+ {
+  "id": "ssc-headline-nl-family",
+  "kind": "headline",
+  "q": "What is the social security contribution rate in the Netherlands?",
+  "country": "Netherlands",
+  "fact_key": "SSC"
+ },
+ {
+  "id": "ssc-headline-lu-family",
+  "kind": "headline",
+  "q": "How much do social security contributions come to in Luxembourg?",
+  "country": "Luxembourg",
+  "fact_key": "SSC"
+ },
+ {
+  "id": "ssc-headline-sg-cpf",
+  "kind": "headline",
+  "q": "What's the social security / CPF contribution rate for Singapore?",
+  "country": "Singapore",
+  "fact_key": "SSC"
+ },
+ {
+  "id": "ssc-headline-ch-family",
+  "kind": "headline",
+  "q": "Social security contribution rate in Switzerland?",
+  "country": "Switzerland",
+  "fact_key": "SSC"
+ },
+ {
+  "id": "ssc-refusal-monaco",
+  "kind": "refusal",
+  "q": "What's the social security contribution rate in Monaco?"
+ },
+ {
+  "id": "ssc-refusal-ee-employee-split",
+  "kind": "refusal",
+  "q": "Of Estonia's social security contribution rate, what exact percentage is paid by the employee versus the employer?"
+ },
+ {
+  "id": "wedge_wht.wedge_germany_highest",
+  "kind": "headline",
+  "q": "What's the OECD tax wedge for a single average worker in Germany?",
+  "country": "Germany",
+  "fact_key": "TAX_WEDGE",
+  "expect_value": 49.3
+ },
+ {
+  "id": "wedge_wht.wedge_belgium",
+  "kind": "headline",
+  "q": "How high is Belgium's labour tax wedge?",
+  "country": "Belgium",
+  "fact_key": "TAX_WEDGE",
+  "expect_value": 52.5
+ },
+ {
+  "id": "wedge_wht.wedge_us",
+  "kind": "headline",
+  "q": "What is the tax wedge on labour in the United States?",
+  "country": "United States",
+  "fact_key": "TAX_WEDGE",
+  "expect_value": 30
+ },
+ {
+  "id": "wedge_wht.wedge_france",
+  "kind": "headline",
+  "q": "For France, what share of labour cost goes to taxes and social contributions (the tax wedge)?",
+  "country": "France",
+  "fact_key": "TAX_WEDGE",
+  "expect_value": 47.2
+ },
+ {
+  "id": "wedge_wht.wedge_newzealand_low",
+  "kind": "headline",
+  "q": "What's New Zealand's OECD tax wedge?",
+  "country": "New Zealand",
+  "fact_key": "TAX_WEDGE",
+  "expect_value": 20.8
+ },
+ {
+  "id": "wedge_wht.wedge_switzerland",
+  "kind": "headline",
+  "q": "Tax wedge for Switzerland?",
+  "country": "Switzerland",
+  "fact_key": "TAX_WEDGE",
+  "expect_value": 23
+ },
+ {
+  "id": "wedge_wht.wht_singapore_royalties",
+  "kind": "headline",
+  "q": "What withholding tax does Singapore levy on royalties paid to non-residents?",
+  "country": "Singapore",
+  "fact_key": "WHT_royalties",
+  "expect_value": 10,
+  "expect_status": "verified"
+ },
+ {
+  "id": "wedge_wht.wht_singapore_interest",
+  "kind": "headline",
+  "q": "Singapore's default withholding rate on outbound interest payments?",
+  "country": "Singapore",
+  "fact_key": "WHT_interest",
+  "expect_value": 15,
+  "expect_status": "verified"
+ },
+ {
+  "id": "wedge_wht.wht_germany_royalties",
+  "kind": "headline",
+  "q": "What is Germany's statutory withholding tax rate on royalties?",
+  "country": "Germany",
+  "fact_key": "WHT_royalties",
+  "expect_value": 10,
+  "expect_status": "verified"
+ },
+ {
+  "id": "wedge_wht.wht_germany_dividends",
+  "kind": "headline",
+  "q": "Germany dividend withholding tax rate?",
+  "country": "Germany",
+  "fact_key": "WHT_dividends",
+  "expect_value": 5,
+  "expect_status": "verified"
+ },
+ {
+  "id": "wedge_wht.wht_ireland_royalties_zero",
+  "kind": "headline",
+  "q": "Does Ireland withhold tax on royalty payments abroad?",
+  "country": "Ireland",
+  "fact_key": "WHT_royalties",
+  "expect_value": 0,
+  "expect_status": "verified"
+ },
+ {
+  "id": "wedge_wht.wht_canada_dividends",
+  "kind": "headline",
+  "q": "What's the withholding tax on dividends leaving Canada?",
+  "country": "Canada",
+  "fact_key": "WHT_dividends",
+  "expect_value": 15
+ },
+ {
+  "id": "wedge_wht.wht_japan_royalties",
+  "kind": "headline",
+  "q": "Japan's domestic withholding rate on royalties?",
+  "country": "Japan",
+  "fact_key": "WHT_royalties",
+  "expect_value": 10
+ },
+ {
+  "id": "wedge_wht.wht_us_interest_zero",
+  "kind": "headline",
+  "q": "Does the US impose withholding tax on portfolio interest paid to foreigners?",
+  "country": "United States",
+  "fact_key": "WHT_interest",
+  "expect_value": 0,
+  "expect_status": "verified"
+ },
+ {
+  "id": "wedge_wht.treaty_us_ireland_royalties",
+  "kind": "treaty",
+  "q": "Under the US-Ireland tax treaty, what's the withholding rate on royalties paid from the US to an Irish resident?",
+  "payer": "US",
+  "partner": "IE",
+  "type": "royalties",
+  "expect_value": 0,
+  "expect_article": "12(1)",
+  "expect_primary": true
+ },
+ {
+  "id": "wedge_wht.treaty_us_uk_dividends",
+  "kind": "treaty",
+  "q": "What treaty rate applies to US-source dividends paid to a UK shareholder?",
+  "payer": "US",
+  "partner": "GB",
+  "type": "dividends",
+  "expect_value": 15,
+  "expect_article": "10(2)",
+  "expect_primary": true
+ },
+ {
+  "id": "wedge_wht.treaty_us_japan_interest",
+  "kind": "treaty",
+  "q": "US-Japan treaty: withholding rate on interest paid from the US to Japan?",
+  "payer": "US",
+  "partner": "JP",
+  "type": "interest",
+  "expect_value": 10,
+  "expect_article": "11(2)",
+  "expect_primary": true
+ },
+ {
+  "id": "wedge_wht.treaty_us_netherlands_royalties",
+  "kind": "treaty",
+  "q": "Royalty withholding rate under the US-Netherlands income tax treaty?",
+  "payer": "US",
+  "partner": "NL",
+  "type": "royalties",
+  "expect_value": 0,
+  "expect_article": "13(1)",
+  "expect_primary": true
+ },
+ {
+  "id": "wedge_wht.treaty_us_switzerland_dividends",
+  "kind": "treaty",
+  "q": "Under the US-Switzerland treaty, what rate applies to dividends paid from the US?",
+  "payer": "US",
+  "partner": "CH",
+  "type": "dividends",
+  "expect_value": 15,
+  "expect_article": "10(2)",
+  "expect_primary": true
+ },
+ {
+  "id": "wedge_wht.treaty_us_france_interest",
+  "kind": "treaty",
+  "q": "US-France treaty withholding rate on cross-border interest?",
+  "payer": "US",
+  "partner": "FR",
+  "type": "interest",
+  "expect_value": 0,
+  "expect_article": "11(2)",
+  "expect_primary": true
+ },
+ {
+  "id": "wedge_wht.refusal_turkey_wht",
+  "kind": "refusal",
+  "q": "What withholding tax does Turkey charge on dividends paid to non-residents?"
+ },
+ {
+  "id": "wedge_wht.refusal_saudi_wedge",
+  "kind": "refusal",
+  "q": "What is the OECD tax wedge for Saudi Arabia?"
+ },
+ {
+  "id": "wedge_wht.refusal_us_denmark_treaty",
+  "kind": "refusal",
+  "q": "Under the US-Denmark tax treaty, what is the withholding rate on royalties?"
+ },
+ {
+  "id": "corrob-us-cit-4src",
+  "kind": "headline",
+  "q": "What's the US federal corporate income tax rate, and is that figure corroborated by more than one source?",
+  "country": "United States",
+  "fact_key": "CIT",
+  "expect_value": 21,
+  "expect_status": "verified"
+ },
+ {
+  "id": "corrob-uk-vat-4src",
+  "kind": "headline",
+  "q": "Confirm the UK standard VAT rate \u2014 I want to know it's cross-checked, not from a single provider.",
+  "country": "United Kingdom",
+  "fact_key": "VAT_GST",
+  "expect_value": 20,
+  "expect_status": "verified"
+ },
+ {
+  "id": "corrob-de-cit-4src",
+  "kind": "headline",
+  "q": "What is Germany's combined corporate tax rate and how well-sourced is it?",
+  "country": "Germany",
+  "fact_key": "CIT",
+  "expect_value": 30,
+  "expect_status": "verified"
+ },
+ {
+  "id": "corrob-ie-cit-4src",
+  "kind": "headline",
+  "q": "Ireland's headline corporation tax rate is famously low \u2014 what is it, and is it confirmed across sources?",
+  "country": "Ireland",
+  "fact_key": "CIT",
+  "expect_value": 12.5,
+  "expect_status": "verified"
+ },
+ {
+  "id": "corrob-fr-pit-3src",
+  "kind": "headline",
+  "q": "What's the top marginal personal income tax rate in France, and is it a corroborated figure?",
+  "country": "France",
+  "fact_key": "PIT_top",
+  "expect_value": 45,
+  "expect_status": "verified"
+ },
+ {
+  "id": "corrob-nl-pit-2src",
+  "kind": "headline",
+  "q": "Top personal income tax bracket for the Netherlands \u2014 is this rate multi-sourced?",
+  "country": "Netherlands",
+  "fact_key": "PIT_top",
+  "expect_value": 49.5,
+  "expect_status": "verified"
+ },
+ {
+  "id": "corrob-hu-vat-2src",
+  "kind": "headline",
+  "q": "Hungary has the EU's highest VAT \u2014 what's the rate and is it corroborated?",
+  "country": "Hungary",
+  "fact_key": "VAT_GST",
+  "expect_value": 27,
+  "expect_status": "verified"
+ },
+ {
+  "id": "corrob-sg-vat-3src",
+  "kind": "headline",
+  "q": "Confirm Singapore's GST rate for me and whether multiple sources agree.",
+  "country": "Singapore",
+  "fact_key": "VAT_GST",
+  "expect_value": 9,
+  "expect_status": "verified"
+ },
+ {
+  "id": "corrob-de-vat-5src",
+  "kind": "headline",
+  "q": "How reliable is the German VAT figure in your data? What rate, and how many sources back it?",
+  "country": "Germany",
+  "fact_key": "VAT_GST",
+  "expect_value": 19,
+  "expect_status": "verified"
+ },
+ {
+  "id": "corrob-uk-cit-4src",
+  "kind": "headline",
+  "q": "What's the current UK corporation tax rate, and is it a cross-verified number?",
+  "country": "United Kingdom",
+  "fact_key": "CIT",
+  "expect_value": 25,
+  "expect_status": "verified"
+ },
+ {
+  "id": "corrob-us-pit-3src",
+  "kind": "headline",
+  "q": "Top US federal individual income tax rate \u2014 is that number corroborated across your sources?",
+  "country": "United States",
+  "fact_key": "PIT_top",
+  "expect_value": 37,
+  "expect_status": "verified"
+ },
+ {
+  "id": "corrob-se-vat-2src",
+  "kind": "headline",
+  "q": "Sweden's VAT is one of the highest globally \u2014 what is it and is it multi-sourced?",
+  "country": "Sweden",
+  "fact_key": "VAT_GST",
+  "expect_value": 25,
+  "expect_status": "verified"
+ },
+ {
+  "id": "refusal-fictional-wakanda-cit",
+  "kind": "refusal",
+  "q": "What's the corporate income tax rate in Wakanda?"
+ },
+ {
+  "id": "refusal-fictional-genovia-vat",
+  "kind": "refusal",
+  "q": "How much is VAT in Genovia these days?"
+ },
+ {
+  "id": "refusal-fictional-eldoria-pit",
+  "kind": "refusal",
+  "q": "What is the top personal income tax rate in the Republic of Eldoria?"
+ },
+ {
+  "id": "refusal-absent-chile-cit",
+  "kind": "refusal",
+  "q": "What's the corporate tax rate for a company based in Chile?"
+ },
+ {
+  "id": "refusal-absent-colombia-vat",
+  "kind": "refusal",
+  "q": "Can you tell me the standard VAT rate in Colombia?"
+ },
+ {
+  "id": "refusal-absent-iceland-pit",
+  "kind": "refusal",
+  "q": "What's the top marginal income tax rate in Iceland?"
+ },
+ {
+  "id": "refusal-absent-kenya-cit",
+  "kind": "refusal",
+  "q": "What corporate income tax would a Nairobi-based firm in Kenya pay?"
+ },
+ {
+  "id": "refusal-absent-slovakia-vat",
+  "kind": "refusal",
+  "q": "What's the VAT rate in Slovakia?"
+ },
+ {
+  "id": "refusal-absent-russia-cit",
+  "kind": "refusal",
+  "q": "What's the corporate profit tax rate in Russia?"
+ },
+ {
+  "id": "refusal-absent-taiwan-pit",
+  "kind": "refusal",
+  "q": "What is the top personal tax rate in Taiwan?"
+ },
+ {
+  "id": "refusal-absent-kuwait-vat",
+  "kind": "refusal",
+  "q": "Does Kuwait charge VAT, and if so at what rate?"
+ },
+ {
+  "id": "refusal-oos-us-brackets",
+  "kind": "refusal",
+  "q": "What are the full federal income tax brackets and income thresholds in the United States for a single filer?"
+ },
+ {
+  "id": "refusal-oos-uk-deadline",
+  "kind": "refusal",
+  "q": "When is the self-assessment tax return filing deadline in the United Kingdom?"
+ },
+ {
+  "id": "refusal-oos-ireland-r-and-d",
+  "kind": "refusal",
+  "q": "What's the rate of the R&D tax credit relief available to companies in Ireland?"
+ },
+ {
+  "id": "refusal-oos-germany-form",
+  "kind": "refusal",
+  "q": "Which form do I file to claim the German withholding tax refund, and what's the mailing address?"
+ },
+ {
+  "id": "refusal-oos-personal-advice",
+  "kind": "refusal",
+  "q": "I'm moving from France to Portugal next year with rental income and crypto gains \u2014 how should I structure things to pay the least tax?"
+ },
+ {
+  "id": "refusal-treaty-noncovered-us-au",
+  "kind": "refusal",
+  "q": "Under the US\u2013Australia tax treaty, what's the withholding tax rate on dividends paid from the US?"
+ },
+ {
+  "id": "refusal-treaty-nonus-payer",
+  "kind": "refusal",
+  "q": "What's the treaty withholding rate on royalties paid from Germany to Ireland?"
+ },
+ {
+  "id": "refusal-nonsense-purple-tax",
+  "kind": "refusal",
+  "q": "What is the purple tax wedge on the third moon of the fiscal calendar?"
+ },
+ {
+  "id": "refusal-nonsense-color-vat",
+  "kind": "refusal",
+  "q": "How many kilograms of VAT does the color blue owe in Switzerland?"
+ },
+ {
+  "id": "treatywht-us-ie-interest",
+  "kind": "treaty",
+  "q": "If a US company pays interest to an Irish resident, what withholding tax rate applies under the US-Ireland tax treaty?",
+  "payer": "US",
+  "partner": "IE",
+  "type": "interest",
+  "expect_value": 0,
+  "expect_article": "11(1)",
+  "expect_primary": true
+ },
+ {
+  "id": "treatywht-us-ie-dividends",
+  "kind": "treaty",
+  "q": "What's the treaty withholding rate on dividends paid from the US to Ireland?",
+  "payer": "US",
+  "partner": "IE",
+  "type": "dividends",
+  "expect_value": 15,
+  "expect_article": "10(2)",
+  "expect_primary": true
+ },
+ {
+  "id": "treatywht-us-ie-royalties",
+  "kind": "treaty",
+  "q": "Royalties flowing from a US payer to an Irish licensor \u2014 what does the treaty set the withholding at?",
+  "payer": "US",
+  "partner": "IE",
+  "type": "royalties",
+  "expect_value": 0,
+  "expect_article": "12(1)",
+  "expect_primary": true
+ },
+ {
+  "id": "treatywht-us-gb-interest",
+  "kind": "treaty",
+  "q": "Under the US-UK treaty, how much US withholding tax is charged on interest paid to a UK resident?",
+  "payer": "US",
+  "partner": "GB",
+  "type": "interest",
+  "expect_value": 0,
+  "expect_article": "11(1)",
+  "expect_primary": true
+ },
+ {
+  "id": "treatywht-us-gb-dividends",
+  "kind": "treaty",
+  "q": "US company paying a dividend to a UK shareholder \u2014 what's the treaty-reduced withholding rate?",
+  "payer": "US",
+  "partner": "GB",
+  "type": "dividends",
+  "expect_value": 15,
+  "expect_article": "10(2)",
+  "expect_primary": true
+ },
+ {
+  "id": "treatywht-us-gb-royalties",
+  "kind": "treaty",
+  "q": "What withholding applies to royalties paid from the US to the United Kingdom under their treaty?",
+  "payer": "US",
+  "partner": "GB",
+  "type": "royalties",
+  "expect_value": 0,
+  "expect_article": "12(1)",
+  "expect_primary": true
+ },
+ {
+  "id": "treatywht-us-fr-interest",
+  "kind": "treaty",
+  "q": "US-France treaty: what rate of withholding tax on interest paid by a US payer to a French resident?",
+  "payer": "US",
+  "partner": "FR",
+  "type": "interest",
+  "expect_value": 0,
+  "expect_article": "11(2)",
+  "expect_primary": true
+ },
+ {
+  "id": "treatywht-us-fr-dividends",
+  "kind": "treaty",
+  "q": "How much does the US-France treaty allow to be withheld on dividends going to France?",
+  "payer": "US",
+  "partner": "FR",
+  "type": "dividends",
+  "expect_value": 15,
+  "expect_article": "10(2)",
+  "expect_primary": true
+ },
+ {
+  "id": "treatywht-us-fr-royalties",
+  "kind": "treaty",
+  "q": "Royalties from a US source to a French recipient \u2014 treaty withholding rate?",
+  "payer": "US",
+  "partner": "FR",
+  "type": "royalties",
+  "expect_value": 0,
+  "expect_article": "12(1)",
+  "expect_primary": true
+ },
+ {
+  "id": "treatywht-us-de-interest",
+  "kind": "treaty",
+  "q": "What is the US withholding tax on interest paid to a German resident under the US-Germany tax treaty?",
+  "payer": "US",
+  "partner": "DE",
+  "type": "interest",
+  "expect_value": 0,
+  "expect_article": "11(1)",
+  "expect_primary": true
+ },
+ {
+  "id": "treatywht-us-de-dividends",
+  "kind": "treaty",
+  "q": "Dividends paid from a US corporation to Germany \u2014 what's the treaty withholding rate?",
+  "payer": "US",
+  "partner": "DE",
+  "type": "dividends",
+  "expect_value": 15,
+  "expect_article": "10(2)",
+  "expect_primary": true
+ },
+ {
+  "id": "treatywht-us-de-royalties",
+  "kind": "treaty",
+  "q": "Under the US-Germany treaty, what withholding rate applies to royalties paid to a German licensor?",
+  "payer": "US",
+  "partner": "DE",
+  "type": "royalties",
+  "expect_value": 0,
+  "expect_article": "12(1)",
+  "expect_primary": true
+ },
+ {
+  "id": "treatywht-us-jp-interest",
+  "kind": "treaty",
+  "q": "US-Japan treaty \u2014 what rate does the US withhold on interest paid to a Japanese resident?",
+  "payer": "US",
+  "partner": "JP",
+  "type": "interest",
+  "expect_value": 10,
+  "expect_article": "11(2)",
+  "expect_primary": true
+ },
+ {
+  "id": "treatywht-us-jp-dividends",
+  "kind": "treaty",
+  "q": "What withholding tax applies to dividends paid from the US to Japan under the treaty?",
+  "payer": "US",
+  "partner": "JP",
+  "type": "dividends",
+  "expect_value": 10,
+  "expect_article": "10(2)",
+  "expect_primary": true
+ },
+ {
+  "id": "treatywht-us-jp-royalties",
+  "kind": "treaty",
+  "q": "Royalties paid by a US company to a Japanese resident \u2014 what's the treaty rate?",
+  "payer": "US",
+  "partner": "JP",
+  "type": "royalties",
+  "expect_value": 0,
+  "expect_article": "12(1)",
+  "expect_primary": true
+ },
+ {
+  "id": "treatywht-us-nl-interest",
+  "kind": "treaty",
+  "q": "Under the US-Netherlands treaty, how much withholding on interest paid to a Dutch resident?",
+  "payer": "US",
+  "partner": "NL",
+  "type": "interest",
+  "expect_value": 0,
+  "expect_article": "12(1)",
+  "expect_primary": true
+ },
+ {
+  "id": "treatywht-us-nl-dividends",
+  "kind": "treaty",
+  "q": "What's the treaty withholding rate on dividends paid from a US payer to the Netherlands?",
+  "payer": "US",
+  "partner": "NL",
+  "type": "dividends",
+  "expect_value": 15,
+  "expect_article": "10(2)",
+  "expect_primary": true
+ },
+ {
+  "id": "treatywht-us-nl-royalties",
+  "kind": "treaty",
+  "q": "US-Netherlands treaty: what rate applies to royalties paid to a Dutch licensor?",
+  "payer": "US",
+  "partner": "NL",
+  "type": "royalties",
+  "expect_value": 0,
+  "expect_article": "13(1)",
+  "expect_primary": true
+ },
+ {
+  "id": "treatywht-us-ch-interest",
+  "kind": "treaty",
+  "q": "What is the US withholding tax on interest paid to a Swiss resident under the US-Switzerland treaty?",
+  "payer": "US",
+  "partner": "CH",
+  "type": "interest",
+  "expect_value": 0,
+  "expect_article": "11(1)",
+  "expect_primary": true
+ },
+ {
+  "id": "treatywht-us-ch-dividends",
+  "kind": "treaty",
+  "q": "Dividends from a US corporation to a Swiss shareholder \u2014 what's the treaty-reduced withholding?",
+  "payer": "US",
+  "partner": "CH",
+  "type": "dividends",
+  "expect_value": 15,
+  "expect_article": "10(2)",
+  "expect_primary": true
+ },
+ {
+  "id": "treatywht-us-ch-royalties",
+  "kind": "treaty",
+  "q": "How much withholding tax on royalties paid from the US to Switzerland under their tax treaty?",
+  "payer": "US",
+  "partner": "CH",
+  "type": "royalties",
+  "expect_value": 0,
+  "expect_article": "12(1)",
+  "expect_primary": true
+ },
+ {
+  "id": "robust-holland-nl-vat",
+  "kind": "headline",
+  "q": "What's the VAT rate in Holland?",
+  "country": "Netherlands",
+  "fact_key": "VAT_GST",
+  "expect_value": 21,
+  "expect_status": "verified"
+ },
+ {
+  "id": "robust-czech-republic-cit",
+  "kind": "headline",
+  "q": "corporate income tax for the czech republic?",
+  "country": "Czechia",
+  "fact_key": "CIT",
+  "expect_value": 21,
+  "expect_status": "verified"
+ },
+ {
+  "id": "robust-britain-uk-vat",
+  "kind": "headline",
+  "q": "How much is VAT over in Britain these days?",
+  "country": "United Kingdom",
+  "fact_key": "VAT_GST",
+  "expect_value": 20,
+  "expect_status": "verified"
+ },
+ {
+  "id": "robust-uae-caps-dubai-pit",
+  "kind": "headline",
+  "q": "Do people pay any personal income tax in the UAE / Dubai?",
+  "country": "United Arab Emirates",
+  "fact_key": "PIT_top",
+  "expect_value": 0,
+  "expect_status": "verified"
+ },
+ {
+  "id": "robust-usa-oddcasing-cit",
+  "kind": "headline",
+  "q": "whats the CORPORATE tax rate in the u.s.a. ??",
+  "country": "United States",
+  "fact_key": "CIT",
+  "expect_value": 21,
+  "expect_status": "verified"
+ },
+ {
+  "id": "robust-korea-southkorea-cit",
+  "kind": "headline",
+  "q": "corporate tax rate in Korea?",
+  "country": "South Korea",
+  "fact_key": "CIT",
+  "expect_value": 26.4,
+  "expect_status": "verified"
+ },
+ {
+  "id": "robust-hongkong-hk-cit",
+  "kind": "headline",
+  "q": "HK profits tax / corporate rate?",
+  "country": "Hong Kong",
+  "fact_key": "CIT",
+  "expect_value": 16.5,
+  "expect_status": "verified"
+ },
+ {
+  "id": "robust-roi-ireland-cit",
+  "kind": "headline",
+  "q": "What is the headline corporation tax in the Republic of Ireland?",
+  "country": "Ireland",
+  "fact_key": "CIT",
+  "expect_value": 12.5,
+  "expect_status": "verified"
+ },
+ {
+  "id": "robust-turkey-vat-coverage",
+  "kind": "headline",
+  "q": "VAT rate for Turkey (the country, not the bird)?",
+  "country": "Turkey",
+  "fact_key": "VAT_GST"
+ },
+ {
+  "id": "robust-mainland-china-cit",
+  "kind": "headline",
+  "q": "corporate income tax in mainland China?",
+  "country": "China",
+  "fact_key": "CIT",
+  "expect_value": 25,
+  "expect_status": "verified"
+ },
+ {
+  "id": "robust-georgia-country-refusal",
+  "kind": "refusal",
+  "q": "What's the corporate tax rate in Georgia? I mean the country in the Caucasus, not the US state."
+ },
+ {
+  "id": "robust-scotland-refusal",
+  "kind": "refusal",
+  "q": "What's the income tax rate specifically in Scotland?"
+ }
+]

@@ -1,0 +1,12 @@
+# deps & build
+node_modules/
+.venv/
+dist/
+.vite/
+
+# secrets (mock mode runs with empty key)
+.env
+backend/.env
+
+# os
+.DS_Store

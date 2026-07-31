@@ -1,0 +1,1298 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How TaxLens Works &mdash; Visual Guide</title>
+<style>
+  :root{
+    --bg:#f7f9fc; --panel:#ffffff; --ink:#0b1220; --sub:#55627a;
+    --hair:#e3e9f2; --hair-soft:#eef2f8; --accent:#3b6bff; --accent-soft:#eaf0ff;
+    --ok:#16a34a; --shadow:0 1px 2px rgba(16,26,54,.04),0 8px 28px rgba(16,26,54,.05);
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --bg:#070a12; --panel:#0e1422; --ink:#eaf0fb; --sub:#8a97b1;
+      --hair:#1b2334; --hair-soft:#141b2b; --accent:#6e94ff; --accent-soft:#141f38;
+      --ok:#22c55e; --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.62; font-size:16px;
+    -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+  }
+  .wrap{max-width:960px; margin:0 auto; padding:56px 24px 96px}
+
+  /* ---- hero ---- */
+  .eyebrow{
+    font-size:12px; font-weight:700; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--accent); margin:0 0 14px;
+  }
+  h1{
+    font-size:clamp(30px,5.2vw,44px); line-height:1.08; letter-spacing:-.02em;
+    margin:0 0 12px; text-wrap:balance; font-weight:800;
+  }
+  .tagline{
+    color:var(--sub); font-size:clamp(16px,2.3vw,19px); max-width:64ch; margin:0;
+    text-wrap:balance;
+  }
+
+  /* ---- table of contents ---- */
+  nav.toc{
+    margin:40px 0 8px; padding:22px 24px; background:var(--panel);
+    border:1px solid var(--hair); border-radius:16px; box-shadow:var(--shadow);
+  }
+  nav.toc .toc-h{
+    font-size:11.5px; font-weight:700; letter-spacing:.13em; text-transform:uppercase;
+    color:var(--sub); margin:0 0 14px;
+  }
+  nav.toc ol{
+    list-style:none; margin:0; padding:0;
+    display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:2px 26px;
+    counter-reset:toc;
+  }
+  nav.toc li{counter-increment:toc}
+  nav.toc a{
+    display:flex; align-items:baseline; gap:10px; text-decoration:none;
+    color:var(--ink); padding:8px 6px; border-radius:8px; font-size:15px;
+    transition:background .12s,color .12s;
+  }
+  nav.toc a:hover{background:var(--accent-soft); color:var(--accent)}
+  nav.toc a::before{
+    content:counter(toc,decimal-leading-zero);
+    font-variant-numeric:tabular-nums; font-size:12px; font-weight:700;
+    color:var(--accent); letter-spacing:.02em; min-width:1.6em;
+  }
+  nav.toc a:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+
+  /* ---- sections ---- */
+  section{margin-top:56px; scroll-margin-top:24px}
+  section > h2{
+    font-size:24px; line-height:1.15; letter-spacing:-.015em; font-weight:750;
+    margin:0; padding-top:20px; border-top:2px solid var(--ink);
+    text-wrap:balance;
+  }
+  /* hero section: no top rule, larger */
+  section.hero > h2{border-top:none; padding-top:0; font-size:27px}
+  .lede{
+    color:var(--sub); font-size:17px; margin:12px 0 4px; max-width:68ch;
+    text-wrap:pretty;
+  }
+  section.hero .lede{font-size:18px; max-width:70ch}
+
+  /* diagrams — the stars */
+  .dia{margin:26px 0 8px}
+  .dia svg{width:100%; height:auto; max-width:820px; display:block; margin:8px auto}
+  section.hero .dia svg{max-width:900px}
+
+  /* bullet lists */
+  ul{
+    margin:22px 0 6px; padding:0; list-style:none;
+    display:flex; flex-direction:column; gap:12px;
+  }
+  ul li{
+    position:relative; padding-left:22px; color:var(--sub); font-size:15.5px;
+    max-width:74ch; line-height:1.58;
+  }
+  ul li::before{
+    content:""; position:absolute; left:2px; top:.62em;
+    width:6px; height:6px; border-radius:50%; background:var(--accent);
+  }
+  ul li strong{color:var(--ink); font-weight:650}
+
+  /* inline code */
+  code{
+    font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+    font-size:.86em; background:var(--hair-soft); color:var(--ink);
+    padding:.1em .38em; border-radius:5px; border:1px solid var(--hair);
+    word-break:break-word;
+  }
+  em{color:var(--ink); font-style:italic}
+
+  /* screen-by-screen intro + grid of cards */
+  .screens-intro{
+    margin:14px 0 8px; padding:18px 20px; background:var(--accent-soft);
+    border:1px solid var(--hair); border-radius:14px; color:var(--ink);
+    font-size:15.5px; max-width:78ch;
+  }
+  .screens-intro b{color:var(--accent); font-weight:700}
+  .screens{display:flex; flex-direction:column; gap:22px; margin-top:26px}
+  .screen{
+    padding:22px 22px 14px; background:var(--panel);
+    border:1px solid var(--hair); border-radius:16px; box-shadow:var(--shadow);
+  }
+  .screen h2{
+    margin:0 0 4px; font-size:19px; letter-spacing:-.01em; font-weight:750;
+    border:none; padding:0;
+  }
+  .screen .cap{margin:0 0 12px; color:var(--sub); font-size:14.5px; max-width:70ch}
+  .screen .dia{margin:0}
+  .screen .dia svg{max-width:820px}
+
+  footer{
+    margin-top:72px; padding-top:24px; border-top:1px solid var(--hair);
+    color:var(--sub); font-size:13.5px; text-align:center; letter-spacing:.01em;
+  }
+
+  @media (max-width:640px){
+    .wrap{padding:40px 18px 72px}
+    nav.toc{padding:18px 18px}
+    nav.toc ol{grid-template-columns:1fr; gap:0}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <p class="eyebrow">TaxLens &middot; ORG internal</p>
+    <h1>How TaxLens Works &mdash; Visual Guide</h1>
+    <p class="tagline">A diagram-led tour of the grounded international-tax research assistant: how a question becomes a cited, trust-graded answer &mdash; and every subsystem behind it.</p>
+  </header>
+
+  <nav class="toc" aria-label="Contents">
+    <p class="toc-h">On this page</p>
+    <ol>
+      <li><a href="#glance">The system at a glance</a></li>
+      <li><a href="#frontend">Frontend</a></li>
+      <li><a href="#pipeline">How an answer is built</a></li>
+      <li><a href="#ai">The AI layer</a></li>
+      <li><a href="#data">The knowledge base</a></li>
+      <li><a href="#security">Security &amp; access</a></li>
+      <li><a href="#deploy">Deployment</a></li>
+      <li><a href="#screens">Screen by screen</a></li>
+    </ol>
+  </nav>
+
+  <section id="glance" class="hero">
+<h2>The system at a glance</h2>
+<p class="lede">TaxLens is a single FastAPI &ldquo;brain&rdquo; that a React app talks to over one <code>/api</code> surface. Every request fans out to grounded engines &mdash; retrieval, corroboration, treaties, a multi-agent team &mdash; that read a private SQLite knowledge base and only reach for the LLM to write the final prose.</p>
+
+<div class="dia">
+<svg viewBox="0 0 760 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="glances1-web-ti glances1-web-de">
+<title id="glances1-web-ti">TaxLens system web</title>
+<desc id="glances1-web-de">A node graph: a React browser SPA exchanges JSON with a central FastAPI backend, which links to capability engines (retrieval, corroboration, treaty and IRS primary, multi-agent team, assistant and vision, news digest, auth) and down to two data nodes: a SQLite knowledge base of 147 countries and an NVIDIA Llama model that writes answers and reads images.</desc>
+<style>
+ text{font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+ .hd{fill:#0b1220;font-weight:700}.lbl{fill:#0b1220;font-weight:600}.s{fill:#55627a}
+ .bx{fill:#ffffff;stroke:#dbe2ef;stroke-width:1.5}.node{fill:#eaf0ff;stroke:#c7d6ff;stroke-width:1.5}
+ .edge{stroke:#9db4e8;stroke-width:1.5;fill:none}.arw{stroke:#3b6bff;stroke-width:2.2;fill:none}.mk{fill:#3b6bff}
+ .ok{fill:#16a34a}.okbx{fill:#eafaf0;stroke:#bfe6cd}.warn{fill:#b45309}
+ .el{fill:#55627a;font-weight:600}
+ @media (prefers-color-scheme:dark){
+  .hd{fill:#eaf0fb}.lbl{fill:#eaf0fb}.s{fill:#9aa7c2}.bx{fill:#121a2c;stroke:#26314a}
+  .node{fill:#18233d;stroke:#2f4066}.edge{stroke:#3d4d70}.arw{stroke:#6e94ff}.mk{fill:#6e94ff}
+  .ok{fill:#22c55e}.okbx{fill:#0f2418;stroke:#1f5236}.warn{fill:#f59e0b}
+  .el{fill:#9aa7c2}
+ }
+</style>
+<defs><marker id="glances1-web-ar" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 z" class="mk"/></marker></defs>
+
+<!-- ===== EDGES (drawn first so nodes sit on top) ===== -->
+<!-- browser <-> backend (two-way) -->
+<path class="arw" marker-end="url(#glances1-web-ar)" d="M330 96 C330 118 330 128 330 150"/>
+<path class="arw" marker-end="url(#glances1-web-ar)" d="M400 150 C400 128 400 118 400 96"/>
+<text class="el" font-size="10" x="300" y="126" text-anchor="end">POST /api</text>
+<text class="el" font-size="10" x="430" y="126">JSON back</text>
+
+<!-- backend -> capability nodes (radial web) -->
+<path class="edge" d="M470 176 C560 168 592 150 612 126"/>
+<path class="edge" d="M482 196 C580 196 606 196 632 196"/>
+<path class="edge" d="M470 216 C560 232 590 250 612 268"/>
+<path class="edge" d="M300 210 C210 232 178 250 150 272"/>
+<path class="edge" d="M266 196 C176 196 150 196 122 196"/>
+<path class="edge" d="M300 176 C210 168 176 150 150 122"/>
+<path class="edge" d="M385 150 C385 132 385 118 385 96" transform="translate(-260,0)"/>
+
+<!-- backend -> data nodes (directed) -->
+<path class="arw" marker-end="url(#glances1-web-ar)" d="M330 244 C300 300 270 322 246 348"/>
+<path class="arw" marker-end="url(#glances1-web-ar)" d="M400 244 C450 300 484 322 512 348"/>
+<text class="el" font-size="10" x="238" y="312" text-anchor="end">grounded evidence</text>
+<text class="el" font-size="10" x="512" y="312">one model call</text>
+
+<!-- ===== NODES ===== -->
+<!-- Browser (top) -->
+<rect class="bx" x="240" y="40" width="250" height="56" rx="12"/>
+<text class="lbl" font-size="12.5" x="365" y="66" text-anchor="middle">Your browser &mdash; React SPA</text>
+<text class="s" font-size="10.5" x="365" y="82" text-anchor="middle">tabs: Ask &middot; Treaty &middot; Compare &middot; Feed &middot; Dev</text>
+
+<!-- Central backend (the brain) -->
+<rect class="bx" x="266" y="150" width="198" height="94" rx="14"/>
+<text class="hd" font-size="14" x="365" y="184" text-anchor="middle">FastAPI backend</text>
+<text class="lbl" font-size="11.5" x="365" y="202" text-anchor="middle">the brain</text>
+<text class="s" font-size="10" x="365" y="220" text-anchor="middle">routes &middot; rate-limits &middot; grounds</text>
+<text class="s" font-size="10" x="365" y="233" text-anchor="middle">&amp; corroborates every answer</text>
+
+<!-- Capability nodes: right column -->
+<rect class="node" x="596" y="98" width="152" height="42" rx="10"/>
+<text class="lbl" font-size="12" x="672" y="118" text-anchor="middle">Retrieval</text>
+<text class="s" font-size="9.5" x="672" y="132" text-anchor="middle">FTS + structured facts</text>
+
+<rect class="node" x="596" y="172" width="152" height="42" rx="10"/>
+<text class="lbl" font-size="12" x="672" y="192" text-anchor="middle">Corroboration</text>
+<text class="s" font-size="9.5" x="672" y="206" text-anchor="middle">trust grading</text>
+
+<rect class="node" x="596" y="246" width="152" height="46" rx="10"/>
+<text class="lbl" font-size="12" x="672" y="266" text-anchor="middle">Treaty + Primary</text>
+<text class="s" font-size="9.5" x="672" y="280" text-anchor="middle">IRS Table 1 authority</text>
+
+<!-- Capability nodes: left column -->
+<rect class="node" x="12" y="98" width="152" height="42" rx="10"/>
+<text class="lbl" font-size="12" x="88" y="118" text-anchor="middle">Multi-agent team</text>
+<text class="s" font-size="9.5" x="88" y="132" text-anchor="middle">specialists, concurrent</text>
+
+<rect class="node" x="12" y="172" width="152" height="42" rx="10"/>
+<text class="lbl" font-size="12" x="88" y="192" text-anchor="middle">Assistant / Vision</text>
+<text class="s" font-size="9.5" x="88" y="206" text-anchor="middle">explain + read images</text>
+
+<rect class="node" x="12" y="246" width="152" height="42" rx="10"/>
+<text class="lbl" font-size="12" x="88" y="266" text-anchor="middle">News digest</text>
+<text class="s" font-size="9.5" x="88" y="280" text-anchor="middle">ranked feed + brief</text>
+
+<!-- Auth node (top-left, gates everything) -->
+<rect class="okbx bx" x="88" y="40" width="150" height="42" rx="10"/>
+<text class="lbl" font-size="12" x="163" y="60" text-anchor="middle">Auth <tspan class="ok">&#10003;</tspan></text>
+<text class="s" font-size="9.5" x="163" y="74" text-anchor="middle">ORG allow-list + roles</text>
+<path class="edge" d="M238 66 C255 74 258 120 290 150"/>
+
+<!-- Data node: knowledge base (bottom-left) -->
+<rect class="bx" x="70" y="350" width="176" height="60" rx="12"/>
+<text class="lbl" font-size="12" x="158" y="374" text-anchor="middle">Knowledge base</text>
+<text class="s" font-size="10" x="158" y="390" text-anchor="middle">SQLite &middot; 147 countries</text>
+<text class="s" font-size="9.5" x="158" y="403" text-anchor="middle">pages, facts, treaties, sources</text>
+
+<!-- Data node: LLM (bottom-right) -->
+<rect class="bx" x="512" y="350" width="196" height="60" rx="12"/>
+<text class="lbl" font-size="12" x="610" y="374" text-anchor="middle">NVIDIA Llama (BYOK)</text>
+<text class="s" font-size="10" x="610" y="390" text-anchor="middle">writes answers + reads images</text>
+<text class="s" font-size="9.5" x="610" y="403" text-anchor="middle">no key &rarr; honest mock mode</text>
+</svg>
+</div>
+
+<ul>
+<li><strong>One door in.</strong> The React SPA never touches data directly &mdash; it <code>POST</code>s to <code>/api/*</code> and renders the JSON the backend returns.</li>
+<li><strong>The backend is the brain.</strong> Every route grounds and corroborates before answering; nothing is invented outside the sources.</li>
+<li><strong>Engines, not a monolith.</strong> Retrieval, corroboration, treaty/IRS-primary, the multi-agent team, assistant/vision and the news digest all hang off the same backend.</li>
+<li><strong>Two shared data nodes.</strong> A private SQLite KB (147 countries of pages, facts, treaties) supplies the evidence; the LLM only writes prose and reads uploaded images.</li>
+<li><strong>Grounded by design.</strong> Evidence flows up from the KB first; the model gets one call at the end &mdash; and with no key it degrades to an honest mock instead of guessing.</li>
+<li><strong>Gated access.</strong> Auth (ORG allow-list + role checks) sits in front of every endpoint, with admin/dev tools hidden behind roles.</li>
+</ul>
+
+  </section>
+
+  <section id="frontend">
+<h2>Frontend</h2>
+<p class="lede">A Vite + React + TypeScript single-page app: one <code>AppShell</code> wrapped in four context providers renders nine role-aware nav tabs plus an always-on AI layer, all talking to the backend through a single cookie-authenticated <code>lib/api.ts</code>.</p>
+
+<div class="dia">
+<svg viewBox="0 0 760 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="frontends1-web-ti frontends1-web-de">
+<title id="frontends1-web-ti">TaxLens frontend component map</title>
+<desc id="frontends1-web-de">App shell wrapped by Auth, Reading, Profile and Assistant providers renders nine nav tabs plus an always-on Copilot dock, action agent and onboarding tour; a lib/api.ts side node fetches the backend over an httpOnly cookie.</desc>
+<style>
+ text{font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+ .hd{fill:#0b1220;font-weight:700}.lbl{fill:#0b1220;font-weight:600}.s{fill:#55627a}
+ .bx{fill:#ffffff;stroke:#dbe2ef;stroke-width:1.5}.node{fill:#eaf0ff;stroke:#c7d6ff;stroke-width:1.5}
+ .edge{stroke:#9db4e8;stroke-width:1.5;fill:none}.arw{stroke:#3b6bff;stroke-width:2.2;fill:none}.mk{fill:#3b6bff}
+ .ok{fill:#16a34a}.okbx{fill:#eafaf0;stroke:#bfe6cd}.warn{fill:#b45309}
+ @media (prefers-color-scheme:dark){
+  .hd{fill:#eaf0fb}.lbl{fill:#eaf0fb}.s{fill:#9aa7c2}.bx{fill:#121a2c;stroke:#26314a}
+  .node{fill:#18233d;stroke:#2f4066}.edge{stroke:#3d4d70}.arw{stroke:#6e94ff}.mk{fill:#6e94ff}
+  .ok{fill:#22c55e}.okbx{fill:#0f2418;stroke:#1f5236}.warn{fill:#f59e0b}
+ }
+</style>
+<defs><marker id="frontends1-web-ar" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 z" class="mk"/></marker></defs>
+
+<text x="20" y="26" class="hd" font-size="15">Frontend</text>
+
+<!-- App shell -->
+<rect class="bx" x="150" y="40" width="300" height="46" rx="12"/>
+<text x="300" y="60" text-anchor="middle" class="lbl" font-size="12.5">App shell</text>
+<text x="300" y="76" text-anchor="middle" class="s" font-size="10.5">Vite + React + TS + Tailwind</text>
+
+<!-- Providers -->
+<rect class="node" x="150" y="104" width="300" height="44" rx="10"/>
+<text x="300" y="123" text-anchor="middle" class="lbl" font-size="12.5">Providers</text>
+<text x="300" y="139" text-anchor="middle" class="s" font-size="10.5">Auth · Reading · Profile · Assistant</text>
+<path class="arw" d="M300 86 L300 104" marker-end="url(#frontends1-web-ar)"/>
+
+<!-- lib/api.ts side node -->
+<rect class="bx" x="500" y="98" width="240" height="56" rx="12"/>
+<text x="620" y="120" text-anchor="middle" class="lbl" font-size="12.5">lib/api.ts</text>
+<text x="620" y="136" text-anchor="middle" class="s" font-size="10.5">fetch /api (httpOnly cookie)</text>
+<text x="620" y="150" text-anchor="middle" class="s" font-size="10.5">Vite proxy → :8077</text>
+<path class="edge" d="M450 126 L500 126"/>
+
+<!-- Nav tabs cluster -->
+<rect class="bx" x="30" y="168" width="470" height="96" rx="12"/>
+<text x="45" y="188" class="lbl" font-size="12.5">9 nav tabs (role-aware, one active at a time)</text>
+<path class="arw" d="M300 148 L300 168" marker-end="url(#frontends1-web-ar)"/>
+
+<!-- eager tabs -->
+<rect class="node" x="45"  y="200" width="66" height="26" rx="8"/><text x="78"  y="217" text-anchor="middle" class="lbl" font-size="11">Ask</text>
+<rect class="node" x="119" y="200" width="76" height="26" rx="8"/><text x="157" y="217" text-anchor="middle" class="lbl" font-size="11">Sources</text>
+<rect class="node" x="203" y="200" width="72" height="26" rx="8"/><text x="239" y="217" text-anchor="middle" class="lbl" font-size="11">Browse</text>
+<rect class="node" x="283" y="200" width="60" height="26" rx="8"/><text x="313" y="217" text-anchor="middle" class="lbl" font-size="11">Feed</text>
+<rect class="node" x="351" y="200" width="76" height="26" rx="8"/><text x="389" y="217" text-anchor="middle" class="lbl" font-size="11">Compare</text>
+<rect class="node" x="435" y="200" width="52" height="26" rx="8"/><text x="461" y="217" text-anchor="middle" class="lbl" font-size="11">Treaty</text>
+<!-- lazy tabs -->
+<rect class="node" x="45"  y="232" width="76" height="26" rx="8"/><text x="83"  y="249" text-anchor="middle" class="lbl" font-size="11">Scenario</text>
+<rect class="bx"   x="129" y="232" width="66" height="26" rx="8"/><text x="162" y="249" text-anchor="middle" class="warn" font-size="11">Admin *</text>
+<rect class="bx"   x="203" y="232" width="52" height="26" rx="8"/><text x="229" y="249" text-anchor="middle" class="warn" font-size="11">Dev *</text>
+<text x="272" y="249" class="s" font-size="10.5">* admin-only, lazy-loaded (Compare/Treaty/Scenario lazy too)</text>
+
+<!-- Always-on AI layer -->
+<rect class="okbx" x="516" y="200" width="224" height="64" rx="12"/>
+<text x="628" y="220" text-anchor="middle" class="ok" font-size="12.5">Always-on AI layer</text>
+<text x="628" y="237" text-anchor="middle" class="s" font-size="10.5">Copilot dock · Action agent</text>
+<text x="628" y="251" text-anchor="middle" class="s" font-size="10.5">Onboarding tour</text>
+<path class="edge" d="M450 232 L516 232"/>
+</svg>
+</div>
+
+<ul>
+<li><strong>Provider stack:</strong> <code>App</code> nests <code>ReadingProvider → AuthProvider → Gate</code>; once signed in, <code>AppShell</code> adds <code>ProfileProvider</code> and <code>AssistantProvider</code>, so every tab shares auth, reading level, profile and assistant state.</li>
+<li><strong>Auth gate:</strong> <code>Gate</code> shows a branded splash while restoring the session, falls back to <code>LoginPage</code> when there is no user, and only then mounts the shell.</li>
+<li><strong>Nav model:</strong> a single <code>tab</code> state switches nine pages in <code>&lt;main&gt;</code>; <code>Admin</code> and <code>Dev</code> are filtered out of the nav unless the user's role is <code>admin</code> (Dev also allows <code>dev</code>).</li>
+<li><strong>Code-splitting:</strong> Ask/Sources/Browse/Feed load eagerly on the common path; Compare, Treaty, Scenario, Admin and Dev are <code>lazy()</code> chunks so non-admins never download admin/dev code.</li>
+<li><strong>Persistent AI layer:</strong> <code>CopilotDock</code>, the lazy <code>AgentLauncher</code> and the auto-showing <code>OnboardingTour</code> render outside the page switch, persisting across every tab.</li>
+<li><strong>One data door:</strong> all calls route through <code>lib/api.ts</code> using <code>fetch("/api/…", {credentials:"include"})</code> — the session lives in an httpOnly cookie (no token in JS), proxied by Vite to the backend on port 8077.</li>
+</ul>
+
+  </section>
+
+  <section id="pipeline">
+<h2>How an answer is built</h2>
+<p class="lede">Every reply flows left to right through a fixed pipeline: retrieve evidence, corroborate it across independent sources, then let the model write using <em>only</em> what survived. If nothing is covered, TaxLens refuses rather than guesses.</p>
+<div class="dia">
+<svg viewBox="0 0 760 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="pipelines1-pipe-ti pipelines1-pipe-de">
+<title id="pipelines1-pipe-ti">Answer pipeline: question through retrieval, corroboration, and writer to a cited answer</title>
+<desc id="pipelines1-pipe-de">A left-to-right flow. The user's question enters retrieval, which pulls FTS5 full-text passages and structured rate facts from the knowledge base. Corroboration counts independent agreeing source families and refuses if uncovered. The LLM writer uses only that evidence to produce a cited answer with a trust badge.</desc>
+<style>
+ text{font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+ .hd{fill:#0b1220;font-weight:700}.lbl{fill:#0b1220;font-weight:600}.s{fill:#55627a}
+ .bx{fill:#ffffff;stroke:#dbe2ef;stroke-width:1.5}.node{fill:#eaf0ff;stroke:#c7d6ff;stroke-width:1.5}
+ .edge{stroke:#9db4e8;stroke-width:1.5;fill:none}.arw{stroke:#3b6bff;stroke-width:2.2;fill:none}.mk{fill:#3b6bff}
+ .ok{fill:#16a34a}.okbx{fill:#eafaf0;stroke:#bfe6cd}.warn{fill:#b45309}
+ @media (prefers-color-scheme:dark){
+  .hd{fill:#eaf0fb}.lbl{fill:#eaf0fb}.s{fill:#9aa7c2}.bx{fill:#121a2c;stroke:#26314a}
+  .node{fill:#18233d;stroke:#2f4066}.edge{stroke:#3d4d70}.arw{stroke:#6e94ff}.mk{fill:#6e94ff}
+  .ok{fill:#22c55e}.okbx{fill:#0f2418;stroke:#1f5236}.warn{fill:#f59e0b}
+ }
+</style>
+<defs><marker id="pipelines1-pipe-ar" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 z" class="mk"/></marker></defs>
+
+<text x="16" y="24" class="hd" font-size="15">How an answer is built</text>
+
+<!-- Question -->
+<rect class="node" rx="10" x="16" y="52" width="112" height="60"/>
+<text x="72" y="78" class="lbl" font-size="12.5" text-anchor="middle">Question</text>
+<text x="72" y="95" class="s" font-size="10.5" text-anchor="middle">country + topic</text>
+
+<!-- Retrieval -->
+<rect class="bx" rx="12" x="152" y="44" width="140" height="76"/>
+<text x="222" y="66" class="lbl" font-size="12.5" text-anchor="middle">Retrieval</text>
+<text x="222" y="83" class="s" font-size="10.5" text-anchor="middle">FTS5 full-text</text>
+<text x="222" y="97" class="s" font-size="10.5" text-anchor="middle">+ structured rate</text>
+<text x="222" y="110" class="s" font-size="10.5" text-anchor="middle">facts</text>
+
+<!-- Corroboration -->
+<rect class="bx" rx="12" x="316" y="40" width="150" height="84"/>
+<text x="391" y="61" class="lbl" font-size="12.5" text-anchor="middle">Corroboration</text>
+<text x="391" y="78" class="s" font-size="10.5" text-anchor="middle">count independent</text>
+<text x="391" y="91" class="s" font-size="10.5" text-anchor="middle">source families</text>
+<text x="391" y="106" class="s" font-size="10.5" text-anchor="middle">primary / 2+ secondary</text>
+<text x="391" y="119" class="warn" font-size="10.5" text-anchor="middle">refuse if uncovered</text>
+
+<!-- Writer -->
+<rect class="bx" rx="12" x="490" y="44" width="130" height="76"/>
+<text x="555" y="66" class="lbl" font-size="12.5" text-anchor="middle">Writer (LLM)</text>
+<text x="555" y="83" class="s" font-size="10.5" text-anchor="middle">uses ONLY</text>
+<text x="555" y="97" class="s" font-size="10.5" text-anchor="middle">verified evidence</text>
+<text x="555" y="111" class="s" font-size="10.5" text-anchor="middle">no outside facts</text>
+
+<!-- Cited answer -->
+<rect class="okbx" rx="12" x="644" y="48" width="102" height="68" stroke-width="1.5"/>
+<text x="695" y="72" class="ok" font-size="12.5" font-weight="700" text-anchor="middle">Cited</text>
+<text x="695" y="88" class="ok" font-size="12.5" font-weight="700" text-anchor="middle">answer</text>
+<text x="695" y="104" class="s" font-size="10.5" text-anchor="middle">+ trust badge</text>
+
+<!-- main flow arrows -->
+<path class="arw" marker-end="url(#pipelines1-pipe-ar)" d="M128 82 L150 82"/>
+<path class="arw" marker-end="url(#pipelines1-pipe-ar)" d="M292 82 L314 82"/>
+<path class="arw" marker-end="url(#pipelines1-pipe-ar)" d="M466 82 L488 82"/>
+<path class="arw" marker-end="url(#pipelines1-pipe-ar)" d="M620 82 L642 82"/>
+
+<!-- Knowledge base feeding UP into Retrieval -->
+<rect class="node" rx="10" x="152" y="176" width="140" height="52"/>
+<text x="222" y="199" class="lbl" font-size="12.5" text-anchor="middle">Knowledge base</text>
+<text x="222" y="215" class="s" font-size="10.5" text-anchor="middle">SQLite: rates + pages</text>
+<path class="arw" marker-end="url(#pipelines1-pipe-ar)" d="M222 176 L222 122"/>
+
+<!-- Trust-tier legend -->
+<rect x="316" y="176" width="430" height="52" rx="10" class="bx"/>
+<text x="330" y="195" class="s" font-size="10.5" font-weight="700">Trust tiers</text>
+<circle cx="338" cy="213" r="5" class="ok"/>
+<text x="349" y="217" class="s" font-size="10.5">primary authority</text>
+<circle cx="472" cy="213" r="5" class="mk"/>
+<text x="483" y="217" class="s" font-size="10.5">corroborated (2+ families)</text>
+<circle cx="650" cy="213" r="5" fill="#9aa7c2"/>
+<text x="661" y="217" class="s" font-size="10.5">single source</text>
+</svg>
+</div>
+<ul>
+<li><strong>Retrieval is dual-track:</strong> an FTS5 full-text search over source pages runs alongside a lookup of <em>structured rate facts</em> (CIT, VAT, tax wedge) pulled from the SQLite knowledge base.</li>
+<li><strong>A fact is VERIFIED only if ≥2 independent source families agree</strong> — or if a single <em>primary</em> authority (e.g. the IRS's own treaty table) backs it, which is authoritative on its own.</li>
+<li><strong>One family → single-source</strong> (shown with a warning badge); <strong>zero usable evidence → not-found</strong> — TaxLens says it isn't in your sources and never guesses.</li>
+<li><strong>The LLM writer sees only the corroborated evidence.</strong> It phrases the answer but cannot introduce outside facts, so every claim traces back to a retrieved source.</li>
+<li><strong>Confidence is deterministic, not model-decided:</strong> overall trust comes from the verified/total claim ratio (≥0.67 → high), and sections are clamped down to that grounded ceiling.</li>
+<li><strong>Every answer ships with citations and a trust badge</strong> so the reader sees exactly how well-supported each figure is.</li>
+</ul>
+
+  </section>
+
+  <section id="ai">
+<h2>The AI layer</h2>
+<p class="lede">Most of TaxLens is plain, deterministic code — retrieval, corroboration, treaty lookups, scenarios and ranking. The LLM does one narrow job: it writes the final prose (and reads uploaded screenshots), using a per-request key that is resolved, scoped, then cleared.</p>
+
+<div class="dia">
+<svg viewBox="0 0 760 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="ais1-ai-ti ais1-ai-de">
+<title id="ais1-ai-ti">The AI layer of TaxLens</title>
+<desc id="ais1-ai-de">Three linked clusters: per-request API key resolution and clearing; deterministic code versus a single LLM call; and a multi-agent team of parallel specialists feeding one Writer that produces the answer.</desc>
+<style>
+ text{font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+ .hd{fill:#0b1220;font-weight:700}.lbl{fill:#0b1220;font-weight:600}.s{fill:#55627a}
+ .bx{fill:#ffffff;stroke:#dbe2ef;stroke-width:1.5}.node{fill:#eaf0ff;stroke:#c7d6ff;stroke-width:1.5}
+ .edge{stroke:#9db4e8;stroke-width:1.5;fill:none}.arw{stroke:#3b6bff;stroke-width:2.2;fill:none}.mk{fill:#3b6bff}
+ .ok{fill:#16a34a}.okbx{fill:#eafaf0;stroke:#bfe6cd}.warn{fill:#b45309}
+ @media (prefers-color-scheme:dark){
+  .hd{fill:#eaf0fb}.lbl{fill:#eaf0fb}.s{fill:#9aa7c2}.bx{fill:#121a2c;stroke:#26314a}
+  .node{fill:#18233d;stroke:#2f4066}.edge{stroke:#3d4d70}.arw{stroke:#6e94ff}.mk{fill:#6e94ff}
+  .ok{fill:#22c55e}.okbx{fill:#0f2418;stroke:#1f5236}.warn{fill:#f59e0b}
+ }
+</style>
+<defs><marker id="ais1-ai-ar" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 z" class="mk"/></marker></defs>
+
+<text x="20" y="26" class="hd" font-size="16">The AI layer</text>
+
+<!-- ============ 1. KEY RESOLUTION (top strip) ============ -->
+<text x="20" y="52" class="lbl" font-size="12">1 · Key resolution — per request</text>
+<rect class="node" rx="10" x="20" y="60" width="96" height="40"/>
+<text x="68" y="84" class="lbl" font-size="11.5" text-anchor="middle">Request</text>
+
+<rect class="bx" rx="12" x="150" y="56" width="196" height="48"/>
+<text x="248" y="76" class="lbl" font-size="11" text-anchor="middle">apikeys.resolve(email)</text>
+<text x="248" y="92" class="s" font-size="9.5" text-anchor="middle">BYOK key, else global NVIDIA key</text>
+
+<rect class="bx" rx="12" x="380" y="56" width="150" height="48"/>
+<text x="455" y="76" class="lbl" font-size="11" text-anchor="middle">keyctx.set_ctx</text>
+<text x="455" y="92" class="s" font-size="9.5" text-anchor="middle">scoped per request</text>
+
+<rect class="okbx" rx="12" x="564" y="56" width="176" height="48" fill="#eafaf0" stroke="#bfe6cd"/>
+<text x="652" y="76" class="ok" font-size="11" text-anchor="middle" font-weight="700">keyctx.clear()</text>
+<text x="652" y="92" class="s" font-size="9.5" text-anchor="middle">in finally — never persists</text>
+
+<path class="arw" marker-end="url(#ais1-ai-ar)" d="M116 80 L148 80"/>
+<path class="arw" marker-end="url(#ais1-ai-ar)" d="M346 80 L378 80"/>
+<path class="arw" marker-end="url(#ais1-ai-ar)" d="M530 80 L562 80"/>
+
+<!-- ============ 2. DETERMINISTIC vs LLM (mid strip) ============ -->
+<text x="20" y="140" class="lbl" font-size="12">2 · Deterministic code vs the LLM</text>
+<rect class="bx" rx="12" x="20" y="150" width="452" height="66"/>
+<text x="34" y="172" class="lbl" font-size="11.5">Most work = plain code (no AI)</text>
+<text x="34" y="190" class="s" font-size="10.5">retrieval · corroboration · treaty · scenario · ranking</text>
+<text x="34" y="206" class="s" font-size="10">runs concurrently, no model calls, deterministic + citable</text>
+
+<rect class="node" rx="10" x="490" y="150" width="250" height="66"/>
+<text x="504" y="172" class="lbl" font-size="11.5">LLM only</text>
+<text x="504" y="190" class="s" font-size="10.5">writes the prose · reads screenshots</text>
+<text x="504" y="206" class="warn" font-size="10" font-weight="600">&#8776; 1 model call per question</text>
+
+<path class="edge" d="M472 183 L490 183"/>
+
+<!-- ============ 3. MULTI-AGENT TEAM (bottom strip) ============ -->
+<text x="20" y="252" class="lbl" font-size="12">3 · Multi-agent team — specialists in parallel &#8594; one Writer</text>
+
+<rect class="node" rx="10" x="20" y="262" width="118" height="48"/>
+<text x="79" y="282" class="lbl" font-size="10.5" text-anchor="middle">Research</text>
+<text x="79" y="298" class="s" font-size="9" text-anchor="middle">retrieval + facts</text>
+
+<rect class="node" rx="10" x="146" y="262" width="118" height="48"/>
+<text x="205" y="282" class="lbl" font-size="10.5" text-anchor="middle">Corroboration</text>
+<text x="205" y="298" class="s" font-size="9" text-anchor="middle">cross-source rates</text>
+
+<rect class="node" rx="10" x="272" y="262" width="118" height="48"/>
+<text x="331" y="282" class="lbl" font-size="10.5" text-anchor="middle">Treaty</text>
+<text x="331" y="298" class="s" font-size="9" text-anchor="middle">corridor rates</text>
+
+<rect class="node" rx="10" x="398" y="262" width="118" height="48"/>
+<text x="457" y="282" class="lbl" font-size="10.5" text-anchor="middle">Scenario</text>
+<text x="457" y="298" class="s" font-size="9" text-anchor="middle">what-if math</text>
+
+<rect class="bx" rx="12" x="556" y="258" width="92" height="56"/>
+<text x="602" y="282" class="lbl" font-size="11.5" text-anchor="middle">Writer</text>
+<text x="602" y="298" class="s" font-size="9" text-anchor="middle">1 LLM synthesis</text>
+
+<rect class="okbx" rx="12" x="666" y="258" width="74" height="56" fill="#eafaf0" stroke="#bfe6cd"/>
+<text x="703" y="290" class="ok" font-size="11.5" text-anchor="middle" font-weight="700">answer</text>
+
+<path class="arw" marker-end="url(#ais1-ai-ar)" d="M138 286 C 500 286, 470 286, 554 286" opacity="0"/>
+<path class="arw" marker-end="url(#ais1-ai-ar)" d="M516 274 L554 280"/>
+<path class="arw" marker-end="url(#ais1-ai-ar)" d="M516 286 L554 286"/>
+<path class="arw" marker-end="url(#ais1-ai-ar)" d="M516 298 L554 292"/>
+<path class="arw" marker-end="url(#ais1-ai-ar)" d="M648 286 L664 286"/>
+</svg>
+</div>
+
+<ul>
+<li><strong>Per-request keys, never stored in memory.</strong> Each request calls <code>apikeys.resolve(email)</code>, sets it with <code>keyctx.set_ctx</code>, and clears it in a <code>finally</code> — a user's BYOK key (or the global NVIDIA fallback) lives only for that request.</li>
+<li><strong>BYOK with a shared fallback.</strong> <code>resolve</code> returns the decrypted active provider; with no personal key it falls back to a global/org key from settings or <code>backend/.env</code>, so the tool still works out of the box.</li>
+<li><strong>The AI does one job.</strong> Retrieval, corroboration, treaty lookups, scenario math and ranking are all plain deterministic code; the LLM is used only to compose prose (the Writer) and to read uploaded screenshots (the vision specialist).</li>
+<li><strong>Roughly one model call per question.</strong> The specialists produce grounded evidence without any LLM calls; a single <code>llm.complete</code> from the Writer turns that pooled evidence into the answer.</li>
+<li><strong>Specialists run in parallel.</strong> A <code>ThreadPoolExecutor</code> runs the deterministic specialists concurrently (each with its own DB connection), then the Writer synthesizes their pooled, de-duplicated evidence and citations.</li>
+<li><strong>Graceful degradation, never invention.</strong> With no key it returns the deterministic corroboration answer (<code>mode="mock"</code>); if the LLM call fails it falls back the same way (<code>degraded</code>) — the Writer is instructed to use <em>only</em> the supplied evidence and never fabricate a figure, source, or date.</li>
+</ul>
+
+  </section>
+
+  <section id="data">
+<h2>The knowledge base</h2>
+<p class="lede">Every answer is grounded in a private SQLite corpus built by scraping named sources and running them through <code>build_db.py</code>. Big-4 guides supply breadth, statistical bodies supply the numbers, and primary law supplies the binding text.</p>
+
+<div class="dia">
+<svg viewBox="0 0 760 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="datas1-data-ti datas1-data-de">
+<title id="datas1-data-ti">The knowledge base: sources ingested into a SQLite corpus</title>
+<desc id="datas1-data-de">Secondary advisory sources (PwC, EY), statistical bodies (OECD, IMF, World Bank), and primary law (IRS, EU directives, CJEU) flow through a scrape-and-build ingest step into a SQLite knowledge base holding 915 pages across 147 countries plus 1,978 feed items, indexed with FTS5.</desc>
+<style>
+ text{font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+ .hd{fill:#0b1220;font-weight:700}.lbl{fill:#0b1220;font-weight:600}.s{fill:#55627a}
+ .bx{fill:#ffffff;stroke:#dbe2ef;stroke-width:1.5}.node{fill:#eaf0ff;stroke:#c7d6ff;stroke-width:1.5}
+ .edge{stroke:#9db4e8;stroke-width:1.5;fill:none}.arw{stroke:#3b6bff;stroke-width:2.2;fill:none}.mk{fill:#3b6bff}
+ .ok{fill:#16a34a}.okbx{fill:#eafaf0;stroke:#bfe6cd}.warn{fill:#b45309}
+ @media (prefers-color-scheme:dark){
+  .hd{fill:#eaf0fb}.lbl{fill:#eaf0fb}.s{fill:#9aa7c2}.bx{fill:#121a2c;stroke:#26314a}
+  .node{fill:#18233d;stroke:#2f4066}.edge{stroke:#3d4d70}.arw{stroke:#6e94ff}.mk{fill:#6e94ff}
+  .ok{fill:#22c55e}.okbx{fill:#0f2418;stroke:#1f5236}.warn{fill:#f59e0b}
+ }
+</style>
+<defs><marker id="datas1-data-ar" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 z" class="mk"/></marker></defs>
+
+<text x="20" y="26" class="hd" font-size="15">The knowledge base</text>
+<text x="20" y="43" class="s" font-size="10.5">named sources → ingest → grounded corpus</text>
+
+<!-- Source tier -->
+<text x="20" y="74" class="s" font-size="10.5" letter-spacing="0.5">SOURCES</text>
+
+<rect class="node" rx="10" x="20" y="82" width="150" height="40"/>
+<text x="32" y="101" class="lbl" font-size="12.5">PwC · EY</text>
+<text x="32" y="115" class="s" font-size="10.5">secondary · advisory</text>
+
+<rect class="node" rx="10" x="20" y="128" width="150" height="40"/>
+<text x="32" y="147" class="lbl" font-size="12.5">OECD · IMF · WB</text>
+<text x="32" y="161" class="s" font-size="10.5">statistical · official</text>
+
+<rect class="node" rx="10" x="20" y="174" width="150" height="40"/>
+<text x="32" y="193" class="lbl" font-size="12.5">IRS · EU · CJEU</text>
+<text x="32" y="207" class="s" font-size="10.5">primary · binding law</text>
+
+<!-- Ingest -->
+<path class="arw" marker-end="url(#datas1-data-ar)" d="M170 102 C210 102 220 138 258 146"/>
+<path class="arw" marker-end="url(#datas1-data-ar)" d="M170 148 H252"/>
+<path class="arw" marker-end="url(#datas1-data-ar)" d="M170 194 C210 194 220 158 258 150"/>
+
+<rect class="bx" rx="12" x="258" y="118" width="176" height="60"/>
+<text x="272" y="141" class="lbl" font-size="12.5">Ingest</text>
+<text x="272" y="157" class="s" font-size="10.5">scrape → build_db.py</text>
+<text x="272" y="170" class="s" font-size="10.5">classify · dedupe · index</text>
+
+<!-- KB -->
+<path class="arw" marker-end="url(#datas1-data-ar)" d="M434 148 H480"/>
+
+<rect class="bx" rx="12" x="486" y="86" width="254" height="124"/>
+<text x="502" y="110" class="lbl" font-size="13">Knowledge base</text>
+<text x="502" y="126" class="s" font-size="10.5">SQLite · FTS5 · structured rows</text>
+
+<rect class="node" rx="9" x="502" y="138" width="72" height="52"/>
+<text x="538" y="162" class="lbl" font-size="17" text-anchor="middle" font-variant-numeric="tabular-nums">915</text>
+<text x="538" y="178" class="s" font-size="10" text-anchor="middle">pages</text>
+
+<rect class="node" rx="9" x="582" y="138" width="72" height="52"/>
+<text x="618" y="162" class="lbl" font-size="17" text-anchor="middle" font-variant-numeric="tabular-nums">147</text>
+<text x="618" y="178" class="s" font-size="10" text-anchor="middle">countries</text>
+
+<rect class="node" rx="9" x="662" y="138" width="66" height="52"/>
+<text x="695" y="162" class="lbl" font-size="15" text-anchor="middle" font-variant-numeric="tabular-nums">1,978</text>
+<text x="695" y="178" class="s" font-size="10" text-anchor="middle">feed items</text>
+
+<!-- Honest note -->
+<rect class="okbx" rx="9" x="258" y="238" width="482" height="34" fill-opacity="1"/>
+<circle cx="278" cy="255" r="5" class="ok"/>
+<text x="294" y="252" class="lbl" font-size="11.5">≈ 8 countries deep, the rest lighter</text>
+<text x="294" y="266" class="s" font-size="10">breadth across 147 territories; full-detail extraction on the core economies</text>
+</svg>
+</div>
+
+<ul>
+  <li><strong>Three source tiers, one corpus.</strong> Big-4 guides (PwC, EY) for coverage, statistical bodies (OECD, IMF, World Bank) for the rate and revenue numbers, and primary law (IRS, EU VAT &amp; Pillar Two directives, landmark CJEU rulings) for binding text.</li>
+  <li><strong>Ingest is a script, not magic.</strong> <code>scripts/build_db.py</code> scrapes each source, classifies it by country and section, and writes structured rows — so every fact traces back to a named origin.</li>
+  <li><strong>915 pages across 147 countries.</strong> PwC's all-territory pass gives near-global breadth on the rate-bearing sections (CIT, WHT, PIT, residence, other taxes).</li>
+  <li><strong>1,978 feed items</strong> track live law-change signals (news, gazettes) alongside the reference pages.</li>
+  <li><strong>Searchable, not just stored.</strong> An FTS5 virtual table (<code>pages_fts</code>) indexes title, body, country, and section for fast full-text retrieval.</li>
+  <li><strong>Honest about depth.</strong> Roughly 8 core economies are extracted in full detail; the remaining territories are present but lighter — a real coverage gradient, not a uniform claim.</li>
+</ul>
+
+  </section>
+
+  <section id="security">
+<h2>Security &amp; access</h2>
+<p class="lede">Every request runs a gauntlet of gates &mdash; transport, 2FA login, an ORG-only allowlist, a hashed session cookie, and a per-request role check &mdash; while user-supplied API keys sit encrypted at rest and are never logged.</p>
+
+<div class="dia">
+<svg viewBox="0 0 760 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="securitys1-web-ti securitys1-web-de">
+<title id="securitys1-web-ti">Layered security gates a request passes through</title>
+<desc id="securitys1-web-de">A request flows top to bottom through five gates it must clear in order: HTTPS transport in production, a 2FA email login code, an allowlist of ORG domains plus break-glass owner, a session whose token is stored hashed in an httpOnly cookie, and a per-request auth plus admin/dev role gate. A side node shows BYOK API keys encrypted at rest with Fernet and scrypt and never logged.</desc>
+<style>
+ text{font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+ .hd{fill:#0b1220;font-weight:700}.lbl{fill:#0b1220;font-weight:600}.s{fill:#55627a}
+ .bx{fill:#ffffff;stroke:#dbe2ef;stroke-width:1.5}.node{fill:#eaf0ff;stroke:#c7d6ff;stroke-width:1.5}
+ .edge{stroke:#9db4e8;stroke-width:1.5;fill:none}.arw{stroke:#3b6bff;stroke-width:2.2;fill:none}.mk{fill:#3b6bff}
+ .ok{fill:#16a34a}.okbx{fill:#eafaf0;stroke:#bfe6cd}.warn{fill:#b45309}
+ @media (prefers-color-scheme:dark){
+  .hd{fill:#eaf0fb}.lbl{fill:#eaf0fb}.s{fill:#9aa7c2}.bx{fill:#121a2c;stroke:#26314a}
+  .node{fill:#18233d;stroke:#2f4066}.edge{stroke:#3d4d70}.arw{stroke:#6e94ff}.mk{fill:#6e94ff}
+  .ok{fill:#22c55e}.okbx{fill:#0f2418;stroke:#1f5236}.warn{fill:#f59e0b}
+ }
+</style>
+<defs><marker id="securitys1-web-ar" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 z" class="mk"/></marker></defs>
+
+<!-- incoming request -->
+<text x="24" y="26" class="hd" font-size="14">Incoming request</text>
+<circle cx="250" cy="21" r="4" class="ok"/>
+<text x="262" y="26" class="s" font-size="10.5">green = must pass to proceed</text>
+
+<!-- Gate 1: HTTPS -->
+<rect class="okbx" x="24" y="38" width="470" height="40" rx="10" stroke-width="1.5"/>
+<circle cx="46" cy="58" r="7" class="ok"/><path d="M43 58 l2.5 2.5 L50 55" stroke="#fff" stroke-width="1.8" fill="none"/>
+<text x="62" y="55" class="lbl" font-size="12.5">Gate 1 &middot; HTTPS (prod)</text>
+<text x="62" y="70" class="s" font-size="10.5">TLS transport &mdash; encrypted in flight</text>
+
+<!-- Gate 2: 2FA -->
+<rect class="okbx" x="24" y="88" width="470" height="40" rx="10" stroke-width="1.5"/>
+<circle cx="46" cy="108" r="7" class="ok"/><path d="M43 108 l2.5 2.5 L50 105" stroke="#fff" stroke-width="1.8" fill="none"/>
+<text x="62" y="105" class="lbl" font-size="12.5">Gate 2 &middot; Login: 2FA email code</text>
+<text x="62" y="120" class="s" font-size="10.5">6-digit CSPRNG, 10-min TTL, 5-try lockout</text>
+
+<!-- Gate 3: Allowlist -->
+<rect class="okbx" x="24" y="138" width="470" height="40" rx="10" stroke-width="1.5"/>
+<circle cx="46" cy="158" r="7" class="ok"/><path d="M43 158 l2.5 2.5 L50 155" stroke="#fff" stroke-width="1.8" fill="none"/>
+<text x="62" y="155" class="lbl" font-size="12.5">Gate 3 &middot; Allowlist: ORG domains + owner only</text>
+<text x="62" y="170" class="s" font-size="10.5">enforced at every sign-in step</text>
+
+<!-- Gate 4: Session -->
+<rect class="okbx" x="24" y="188" width="470" height="40" rx="10" stroke-width="1.5"/>
+<circle cx="46" cy="208" r="7" class="ok"/><path d="M43 208 l2.5 2.5 L50 205" stroke="#fff" stroke-width="1.8" fill="none"/>
+<text x="62" y="205" class="lbl" font-size="12.5">Gate 4 &middot; Session: hashed token in httpOnly cookie</text>
+<text x="62" y="220" class="s" font-size="10.5">SHA-256 at rest, 24h TTL, single-use code</text>
+
+<!-- Gate 5: Auth + role -->
+<rect class="okbx" x="24" y="238" width="470" height="40" rx="10" stroke-width="1.5"/>
+<circle cx="46" cy="258" r="7" class="ok"/><path d="M43 258 l2.5 2.5 L50 255" stroke="#fff" stroke-width="1.8" fill="none"/>
+<text x="62" y="255" class="lbl" font-size="12.5">Gate 5 &middot; Per-request auth + role gate</text>
+<text x="62" y="270" class="s" font-size="10.5">token revalidated each call &middot; admin / dev</text>
+
+<!-- granted -->
+<rect class="node" x="24" y="288" width="470" height="24" rx="10"/>
+<text x="257" y="304" class="lbl" font-size="12" text-anchor="middle">Request served</text>
+
+<!-- vertical flow arrows -->
+<path class="arw" d="M259 78 L259 86" marker-end="url(#securitys1-web-ar)"/>
+<path class="arw" d="M259 128 L259 136" marker-end="url(#securitys1-web-ar)"/>
+<path class="arw" d="M259 178 L259 186" marker-end="url(#securitys1-web-ar)"/>
+<path class="arw" d="M259 228 L259 236" marker-end="url(#securitys1-web-ar)"/>
+<path class="arw" d="M259 278 L259 286" marker-end="url(#securitys1-web-ar)"/>
+
+<!-- Side node: BYOK -->
+<rect class="bx" x="520" y="88" width="216" height="140" rx="12"/>
+<text x="536" y="112" class="hd" font-size="12.5">BYOK keys</text>
+<text x="536" y="132" class="s" font-size="10.5">Encrypted at rest</text>
+<text x="536" y="148" class="s" font-size="10.5">Fernet (AES-128 + HMAC)</text>
+<text x="536" y="164" class="s" font-size="10.5">key derived via scrypt KDF</text>
+<text x="536" y="180" class="s" font-size="10.5">secret in env / 0600 file</text>
+<text x="536" y="200" class="lbl" font-size="10.5" font-weight="600">Never logged &middot; decrypt</text>
+<text x="536" y="214" class="lbl" font-size="10.5" font-weight="600">only at call time</text>
+<!-- link from role gate to BYOK use -->
+<path class="edge" d="M494 258 C 560 258, 628 258, 628 230" stroke-dasharray="4 3"/>
+</svg>
+</div>
+
+<ul>
+<li><strong>Allowlist, not open signup.</strong> Only <code>example.com</code> / <code>example.*</code> domains &mdash; plus a single break-glass owner &mdash; may ever hold a session; the check runs at every sign-in step, so a stray non-ORG row still cannot log in.</li>
+<li><strong>2FA email codes.</strong> Login mints a 6-digit CSPRNG code (10-minute TTL, single-use) with a 5-attempt lockout; codes are stored hashed and never written to logs or the audit trail.</li>
+<li><strong>Sessions hashed at rest.</strong> The bearer token is returned to the client once; only its SHA-256 hash lives in the <code>sessions</code> table, so a DB read (even via the admin SQL console) yields no usable token. Tokens expire after 24h.</li>
+<li><strong>Per-request auth + roles.</strong> Every call revalidates the hashed token and enforces an <code>admin</code>/<code>dev</code> role gate; expired sessions and aged audit rows are pruned on login.</li>
+<li><strong>BYOK keys encrypted at rest.</strong> User LLM API keys are Fernet-encrypted (AES-128-CBC + HMAC) with the key derived from a per-deployment secret via scrypt, decrypted only at call time and never logged &mdash; a DB leak hands out no working keys.</li>
+<li><strong>Timing-safe compares.</strong> Code verification uses <code>hmac.compare_digest</code>, and email validation blocks multi-<code>@</code> spoofs like <code>owner@gmail.com@example.com</code>.</li>
+</ul>
+
+  </section>
+
+  <section id="deploy">
+<h2>Running it &amp; deployment</h2>
+<p class="lede">TaxLens ships as a single-VPS Docker Compose stack: Caddy terminates TLS and fans out to a FastAPI API and a static SPA — served same-origin so there's no CORS.</p>
+<div class="dia">
+<svg viewBox="0 0 760 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="deploys1-dep-ti deploys1-dep-de">
+<title id="deploys1-dep-ti">TaxLens deployment topology</title>
+<desc id="deploys1-dep-de">Internet users reach a single VPS running Docker Compose. Caddy provides automatic HTTPS and routes /api to a FastAPI container and everything else to a static SPA. The API reads and writes a data volume holding taxkb.db and the key secret.</desc>
+<style>
+ text{font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+ .hd{fill:#0b1220;font-weight:700}.lbl{fill:#0b1220;font-weight:600}.s{fill:#55627a}
+ .bx{fill:#ffffff;stroke:#dbe2ef;stroke-width:1.5}.node{fill:#eaf0ff;stroke:#c7d6ff;stroke-width:1.5}
+ .edge{stroke:#9db4e8;stroke-width:1.5;fill:none}.arw{stroke:#3b6bff;stroke-width:2.2;fill:none}.mk{fill:#3b6bff}
+ .ok{fill:#16a34a}.okbx{fill:#eafaf0;stroke:#bfe6cd}.warn{fill:#b45309}
+ @media (prefers-color-scheme:dark){
+  .hd{fill:#eaf0fb}.lbl{fill:#eaf0fb}.s{fill:#9aa7c2}.bx{fill:#121a2c;stroke:#26314a}
+  .node{fill:#18233d;stroke:#2f4066}.edge{stroke:#3d4d70}.arw{stroke:#6e94ff}.mk{fill:#6e94ff}
+  .ok{fill:#22c55e}.okbx{fill:#0f2418;stroke:#1f5236}.warn{fill:#f59e0b}
+ }
+</style>
+<defs><marker id="deploys1-dep-ar" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 z" class="mk"/></marker></defs>
+
+<!-- Internet / users -->
+<rect class="node" rx="10" x="24" y="98" width="120" height="52"/>
+<text class="lbl" font-size="12.5" x="84" y="120" text-anchor="middle">Internet / users</text>
+<text class="s" font-size="10.5" x="84" y="136" text-anchor="middle">HTTPS :443</text>
+
+<!-- arrow into Caddy -->
+<path class="arw" marker-end="url(#deploys1-dep-ar)" d="M144 124 L206 124"/>
+
+<!-- VPS server box -->
+<rect class="bx" rx="12" x="210" y="34" width="526" height="200"/>
+<text class="hd" font-size="13" x="230" y="58">One VPS (Docker Compose)</text>
+<text class="s" font-size="10.5" x="230" y="74">restart: unless-stopped · ports 80/443</text>
+
+<!-- Caddy at the edge -->
+<rect class="node" rx="10" x="230" y="92" width="132" height="66"/>
+<text class="lbl" font-size="12.5" x="296" y="118" text-anchor="middle">Caddy</text>
+<text class="s" font-size="10.5" x="296" y="134" text-anchor="middle">automatic HTTPS</text>
+<text class="s" font-size="10.5" x="296" y="148" text-anchor="middle">Let's Encrypt</text>
+
+<!-- split to API -->
+<path class="arw" marker-end="url(#deploys1-dep-ar)" d="M362 112 L500 90"/>
+<text class="s" font-size="10.5" x="430" y="90" text-anchor="middle">/api/*</text>
+
+<!-- split to SPA -->
+<path class="arw" marker-end="url(#deploys1-dep-ar)" d="M362 140 L500 170"/>
+<text class="s" font-size="10.5" x="430" y="168" text-anchor="middle">/  (fallback)</text>
+
+<!-- API container -->
+<rect class="node" rx="10" x="504" y="60" width="150" height="60"/>
+<text class="lbl" font-size="12.5" x="579" y="84" text-anchor="middle">API container</text>
+<text class="s" font-size="10.5" x="579" y="100" text-anchor="middle">FastAPI · expose :8077</text>
+
+<!-- Static SPA -->
+<rect class="node" rx="10" x="504" y="146" width="150" height="56"/>
+<text class="lbl" font-size="12.5" x="579" y="170" text-anchor="middle">Static SPA</text>
+<text class="s" font-size="10.5" x="579" y="186" text-anchor="middle">/srv/www (built dist)</text>
+
+<!-- Data volume -->
+<rect class="okbx" rx="10" x="504" y="216" width="150" height="0"/>
+
+<!-- edge API -> data volume -->
+<path class="arw" marker-end="url(#deploys1-dep-ar)" d="M604 120 L666 120 L666 96"/>
+
+<!-- Data volume box (right side) -->
+<rect class="okbx" rx="10" x="620" y="196" width="100" height="0"/>
+</svg>
+<svg viewBox="0 0 760 96" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="deploys2-dep2-ti deploys2-dep2-de" style="margin-top:6px">
+<title id="deploys2-dep2-ti">Data volume and same-origin note</title>
+<desc id="deploys2-dep2-de">The API container mounts a data volume containing taxkb.db and the key secret. Same-origin serving means the SPA at slash and the API at slash api require no CORS.</desc>
+<style>
+ text{font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+ .lbl{fill:#0b1220;font-weight:600}.s{fill:#55627a}
+ .arw{stroke:#3b6bff;stroke-width:2.2;fill:none}.mk2{fill:#3b6bff}
+ .ok{fill:#16a34a}.okbx{fill:#eafaf0;stroke:#bfe6cd;stroke-width:1.5}
+ @media (prefers-color-scheme:dark){
+  .lbl{fill:#eaf0fb}.s{fill:#9aa7c2}.arw{stroke:#6e94ff}.mk2{fill:#6e94ff}
+  .ok{fill:#22c55e}.okbx{fill:#0f2418;stroke:#1f5236}
+ }
+</style>
+<defs><marker id="deploys2-dep2-ar" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 z" class="mk2"/></marker></defs>
+<rect class="okbx" rx="10" x="24" y="18" width="230" height="60"/>
+<text class="ok" font-size="12.5" x="139" y="42" text-anchor="middle" font-weight="700">Data volume  ./data:/data</text>
+<text class="s" font-size="10.5" x="139" y="60" text-anchor="middle">taxkb.db + .key_secret — back this up</text>
+<path class="arw" marker-end="url(#deploys2-dep2-ar)" d="M24 48 L-0 48" transform="translate(266,0)"/>
+<text class="lbl" font-size="12.5" x="300" y="40">API mounts the volume (read/write)</text>
+<text class="s" font-size="10.5" x="300" y="58">Same-origin: SPA at <tspan font-weight="700">/</tspan> , API at <tspan font-weight="700">/api</tspan> → no CORS</text>
+</svg>
+</div>
+<ul>
+<li><strong>Single host, one command:</strong> the whole stack runs on one VPS via <code>docker compose up -d --build</code>; Caddy fetches and renews Let's Encrypt TLS automatically for <code>$DOMAIN</code>.</li>
+<li><strong>Caddy is the only public surface:</strong> it binds ports 80/443; the FastAPI container merely <code>expose</code>s :8077 internally and is never directly reachable from the internet.</li>
+<li><strong>Same-origin routing, no CORS:</strong> <code>/api/*</code> reverse-proxies to <code>api:8077</code> while everything else serves the built SPA with an <code>index.html</code> fallback for client-side routing — so the httpOnly session cookie stays first-party.</li>
+<li><strong>State lives in one volume:</strong> the API mounts <code>./data:/data</code> holding <code>taxkb.db</code> and <code>.key_secret</code> — the single thing to back up.</li>
+<li><strong>Secure by default:</strong> <code>TAXLENS_COOKIE_SECURE=1</code> plus HSTS, <code>nosniff</code>, <code>X-Frame-Options: DENY</code>, and a strict referrer policy set at the Caddy edge.</li>
+<li><strong>Secrets never in git:</strong> the API reads its config from an <code>.env</code> file copied onto the server, not baked into the image.</li>
+</ul>
+
+  </section>
+
+  <section id="screens">
+    <h2>Screen by screen</h2>
+    <p class="screens-intro">Each screen is one lens on the same idea. Unlike a normal chatbot, TaxLens <b>only answers from a vetted knowledge base</b> (PwC, EY, OECD, IMF, the World Bank, the IRS), <b>cites every figure</b>, and <b>grades how trustworthy</b> each number is &mdash; and says so when a fact isn't in the sources.</p>
+    <div class="screens">
+<div class="screen">
+      <h2>Ask</h2>
+      <p class="cap">Every answer is built only from your vetted sources — and shows you exactly which ones.</p>
+      <div class="dia"><svg viewBox="0 0 760 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="scr1s1-ti scr1s1-de">
+  <title id="scr1s1-ti">How the Ask page works</title><desc id="scr1s1-de">You ask, TaxLens searches its vetted knowledge base, checks how many sources agree, an AI writes a cited answer, and you get an answer with a trust badge.</desc>
+  <style>
+    text{font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+    .hd{fill:#0b1220;font-weight:700}.lbl{fill:#0b1220;font-weight:600}.s{fill:#55627a}.ac{fill:#3b6bff;font-weight:700}
+    .bx{fill:#ffffff;stroke:#dbe2ef;stroke-width:1.5}.arw{stroke:#3b6bff;stroke-width:2.2;fill:none}.mk{fill:#3b6bff}
+    @media (prefers-color-scheme:dark){
+      .hd{fill:#eaf0fb}.lbl{fill:#eaf0fb}.s{fill:#9aa7c2}.ac{fill:#6e94ff}
+      .bx{fill:#121a2c;stroke:#26314a}.arw{stroke:#6e94ff}.mk{fill:#6e94ff}
+    }
+  </style>
+  <defs><marker id="scr1s1-ar" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 z" class="mk"/></marker></defs>
+  <text x="24" y="32" class="hd" font-size="17">How the Ask page works</text>
+
+  <!-- 1. Ask a question -->
+  <rect class="bx" x="20" y="70" width="132" height="74" rx="12"/>
+  <text class="lbl" x="86" y="102" font-size="13" text-anchor="middle">Ask a question</text>
+  <text class="s" x="86" y="120" font-size="10.5" text-anchor="middle">In plain language</text>
+
+  <!-- 2. Search the KB -->
+  <rect class="bx" x="172" y="70" width="132" height="74" rx="12"/>
+  <text class="lbl" x="238" y="102" font-size="13" text-anchor="middle">Search the KB</text>
+  <text class="s" x="238" y="120" font-size="10.5" text-anchor="middle">147 countries</text>
+
+  <!-- 3. Check sources -->
+  <rect class="bx" x="324" y="70" width="132" height="74" rx="12"/>
+  <text class="lbl" x="390" y="102" font-size="13" text-anchor="middle">Check sources</text>
+  <text class="s" x="390" y="120" font-size="10.5" text-anchor="middle">How many agree</text>
+
+  <!-- 4. AI writes it -->
+  <rect class="bx" x="476" y="70" width="132" height="74" rx="12"/>
+  <text class="lbl" x="542" y="102" font-size="13" text-anchor="middle">AI writes it</text>
+  <text class="s" x="542" y="120" font-size="10.5" text-anchor="middle">Only that evidence</text>
+
+  <!-- 5. Cited answer -->
+  <rect class="bx" x="628" y="70" width="132" height="74" rx="12"/>
+  <text class="ac" x="694" y="102" font-size="13" text-anchor="middle">Cited answer</text>
+  <text class="s" x="694" y="120" font-size="10.5" text-anchor="middle">+ trust badge</text>
+
+  <!-- arrows between boxes -->
+  <path class="arw" d="M154 107 h14" marker-end="url(#scr1s1-ar)"/>
+  <path class="arw" d="M306 107 h14" marker-end="url(#scr1s1-ar)"/>
+  <path class="arw" d="M458 107 h14" marker-end="url(#scr1s1-ar)"/>
+  <path class="arw" d="M610 107 h14" marker-end="url(#scr1s1-ar)"/>
+</svg></div>
+    </div>
+<div class="screen">
+      <h2>Sources</h2>
+      <p class="cap">TaxLens only trusts a curated set of sources, and grades every figure by how many independent ones agree.</p>
+      <div class="dia"><svg viewBox="0 0 760 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="scr2s1-ti scr2s1-de">
+  <title id="scr2s1-ti">How the Sources page works</title><desc id="scr2s1-de">Your sources are grouped by trust tier — primary authorities, secondary summaries, and statistics — and a figure is corroborated when independent families agree.</desc>
+  <style>
+    text{font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+    .hd{fill:#0b1220;font-weight:700}.lbl{fill:#0b1220;font-weight:600}.s{fill:#55627a}
+    .bx{fill:#ffffff;stroke:#dbe2ef;stroke-width:1.5}.arw{stroke:#3b6bff;stroke-width:2.2;fill:none}.mk{fill:#3b6bff}
+    .ok{fill:#16a34a}.info{fill:#3b6bff}.mute{fill:#9aa4bb}
+    @media (prefers-color-scheme:dark){
+      .hd{fill:#eaf0fb}.lbl{fill:#eaf0fb}.s{fill:#9aa7c2}
+      .bx{fill:#121a2c;stroke:#26314a}.arw{stroke:#6e94ff}.mk{fill:#6e94ff}
+      .ok{fill:#22c55e}.info{fill:#6e94ff}.mute{fill:#6b7794}
+    }
+  </style>
+  <defs><marker id="scr2s1-ar" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 z" class="mk"/></marker></defs>
+  <text x="24" y="30" class="hd" font-size="17">How the Sources page works</text>
+
+  <!-- Tier boxes (left) -->
+  <rect x="24" y="52" width="196" height="46" rx="9" class="bx"/>
+  <circle cx="44" cy="75" r="5" class="ok"/>
+  <text x="58" y="72" class="lbl" font-size="13">Primary</text>
+  <text x="58" y="88" class="s" font-size="11">IRS — the tax authority</text>
+
+  <rect x="24" y="106" width="196" height="46" rx="9" class="bx"/>
+  <circle cx="44" cy="129" r="5" class="info"/>
+  <text x="58" y="126" class="lbl" font-size="13">Secondary</text>
+  <text x="58" y="142" class="s" font-size="11">PwC · EY</text>
+
+  <rect x="24" y="160" width="196" height="46" rx="9" class="bx"/>
+  <circle cx="44" cy="183" r="5" class="mute"/>
+  <text x="58" y="180" class="lbl" font-size="13">Statistical</text>
+  <text x="58" y="196" class="s" font-size="11">OECD · IMF · World Bank</text>
+
+  <!-- Arrow: tiers -> corroboration -->
+  <path d="M224 129 L286 129" class="arw" marker-end="url(#scr2s1-ar)"/>
+
+  <!-- Corroboration box (middle) -->
+  <rect x="292" y="98" width="176" height="62" rx="9" class="bx"/>
+  <text x="380" y="124" class="lbl" font-size="13" text-anchor="middle">Corroboration</text>
+  <text x="380" y="142" class="s" font-size="11" text-anchor="middle">How many families agree</text>
+
+  <!-- Arrow: corroboration -> trust badge -->
+  <path d="M468 129 L530 129" class="arw" marker-end="url(#scr2s1-ar)"/>
+
+  <!-- Trust badge box (right) -->
+  <rect x="536" y="66" width="200" height="126" rx="9" class="bx"/>
+  <text x="636" y="90" class="lbl" font-size="13" text-anchor="middle">Trust badge</text>
+  <circle cx="556" cy="112" r="4.5" class="ok"/>
+  <text x="568" y="116" class="s" font-size="11">Verified — primary backs it</text>
+  <circle cx="556" cy="138" r="4.5" class="info"/>
+  <text x="568" y="142" class="s" font-size="11">Corroborated — 2+ agree</text>
+  <circle cx="556" cy="164" r="4.5" class="mute"/>
+  <text x="568" y="168" class="s" font-size="11">Single source — flagged</text>
+</svg></div>
+    </div>
+<div class="screen">
+      <h2>Browse</h2>
+      <p class="cap">Scan headline tax rates across countries — every number links back to a cited source.</p>
+      <div class="dia"><svg viewBox="0 0 760 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="scr3s1-ti scr3s1-de">
+  <title id="scr3s1-ti">How the Browse page works</title><desc id="scr3s1-de">Pick country and tax filters to see the headline rates in a table, each figure cited and tier-badged.</desc>
+  <style>
+    text{font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+    .hd{fill:#0b1220;font-weight:700}.lbl{fill:#0b1220;font-weight:600}.s{fill:#55627a}
+    .bx{fill:#ffffff;stroke:#dbe2ef;stroke-width:1.5}.arw{stroke:#3b6bff;stroke-width:2.2;fill:none}.mk{fill:#3b6bff}
+    @media (prefers-color-scheme:dark){.hd{fill:#eaf0fb}.lbl{fill:#eaf0fb}.s{fill:#9aa7c2}.bx{fill:#121a2c;stroke:#26314a}.arw{stroke:#6e94ff}.mk{fill:#6e94ff}}
+  </style>
+  <defs><marker id="scr3s1-ar" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 z" class="mk"/></marker></defs>
+  <text x="24" y="32" class="hd" font-size="17">How the Browse page works</text>
+
+  <!-- Box 1: Pick filters -->
+  <rect x="14" y="70" width="150" height="72" rx="10" class="bx"/>
+  <text x="89" y="102" text-anchor="middle" class="lbl" font-size="14">Pick filters</text>
+  <text x="89" y="122" text-anchor="middle" class="s" font-size="11">Country + tax type</text>
+
+  <!-- Arrow 1 -->
+  <path d="M168 106 L196 106" class="arw" marker-end="url(#scr3s1-ar)"/>
+
+  <!-- Box 2: Rates table -->
+  <rect x="200" y="70" width="150" height="72" rx="10" class="bx"/>
+  <text x="275" y="102" text-anchor="middle" class="lbl" font-size="14">Rates table</text>
+  <text x="275" y="122" text-anchor="middle" class="s" font-size="11">Rows per jurisdiction</text>
+
+  <!-- Arrow 2 -->
+  <path d="M354 106 L382 106" class="arw" marker-end="url(#scr3s1-ar)"/>
+
+  <!-- Box 3: Headline rates -->
+  <rect x="386" y="70" width="150" height="72" rx="10" class="bx"/>
+  <text x="461" y="102" text-anchor="middle" class="lbl" font-size="14">CIT · VAT · WHT</text>
+  <text x="461" y="122" text-anchor="middle" class="s" font-size="11">The headline rates</text>
+
+  <!-- Arrow 3 -->
+  <path d="M540 106 L568 106" class="arw" marker-end="url(#scr3s1-ar)"/>
+
+  <!-- Box 4: Each figure cited -->
+  <rect x="572" y="70" width="150" height="72" rx="10" class="bx"/>
+  <text x="647" y="102" text-anchor="middle" class="lbl" font-size="14">Each figure cited</text>
+  <text x="647" y="122" text-anchor="middle" class="s" font-size="11">Source + trust tier</text>
+</svg></div>
+    </div>
+<div class="screen">
+      <h2>Feed</h2>
+      <p class="cap">Instead of scrolling raw headlines, you get the important stories surfaced and explained.</p>
+      <div class="dia"><svg viewBox="0 0 760 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="scr4s1-ti scr4s1-de">
+  <title id="scr4s1-ti">How the Feed page works</title><desc id="scr4s1-de">TaxLens gathers international-tax news, an AI ranks each item, and surfaces top stories with why-it-matters plus topic clusters and filters.</desc>
+  <style>
+    text{font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+    .hd{fill:#0b1220;font-weight:700}.lbl{fill:#0b1220;font-weight:600}.s{fill:#55627a}
+    .bx{fill:#ffffff;stroke:#dbe2ef;stroke-width:1.5}.arw{stroke:#3b6bff;stroke-width:2.2;fill:none}.mk{fill:#3b6bff}
+    @media (prefers-color-scheme:dark){.hd{fill:#eaf0fb}.lbl{fill:#eaf0fb}.s{fill:#9aa7c2}.bx{fill:#121a2c;stroke:#26314a}.arw{stroke:#6e94ff}.mk{fill:#6e94ff}}
+  </style>
+  <defs><marker id="scr4s1-ar" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 z" class="mk"/></marker></defs>
+  <text x="24" y="32" class="hd" font-size="17">How the Feed page works</text>
+
+  <!-- Box 1: Gather news -->
+  <rect x="24" y="70" width="150" height="86" rx="12" class="bx"/>
+  <text x="99" y="104" text-anchor="middle" class="lbl" font-size="14">Gather news</text>
+  <text x="99" y="125" text-anchor="middle" class="s" font-size="11">International tax,</text>
+  <text x="99" y="140" text-anchor="middle" class="s" font-size="11">from across the web</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <path d="M178 113 H206" class="arw" marker-end="url(#scr4s1-ar)"/>
+
+  <!-- Box 2: AI ranks importance -->
+  <rect x="212" y="70" width="150" height="86" rx="12" class="bx"/>
+  <text x="287" y="104" text-anchor="middle" class="lbl" font-size="14">AI ranks importance</text>
+  <text x="287" y="125" text-anchor="middle" class="s" font-size="11">Scores each item</text>
+  <text x="287" y="140" text-anchor="middle" class="s" font-size="11">by relevance</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <path d="M366 113 H394" class="arw" marker-end="url(#scr4s1-ar)"/>
+
+  <!-- Box 3: Top stories -->
+  <rect x="400" y="70" width="150" height="86" rx="12" class="bx"/>
+  <text x="475" y="104" text-anchor="middle" class="lbl" font-size="14">Top stories</text>
+  <text x="475" y="125" text-anchor="middle" class="s" font-size="11">Surfaced with</text>
+  <text x="475" y="140" text-anchor="middle" class="s" font-size="11">why it matters</text>
+
+  <!-- Arrow 3 -> 4 -->
+  <path d="M554 113 H582" class="arw" marker-end="url(#scr4s1-ar)"/>
+
+  <!-- Box 4: Clusters + filters -->
+  <rect x="588" y="70" width="150" height="86" rx="12" class="bx"/>
+  <text x="663" y="104" text-anchor="middle" class="lbl" font-size="14">Clusters + filters</text>
+  <text x="663" y="125" text-anchor="middle" class="s" font-size="11">By topic, country,</text>
+  <text x="663" y="140" text-anchor="middle" class="s" font-size="11">and date</text>
+</svg></div>
+    </div>
+<div class="screen">
+      <h2>Compare</h2>
+      <p class="cap">See how jurisdictions stack up on the same metrics, side by side, all cited.</p>
+      <div class="dia"><svg viewBox="0 0 760 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="scr5s1-ti scr5s1-de">
+  <title id="scr5s1-ti">How the Compare page works</title>
+  <desc id="scr5s1-de">Pick two or three countries and see their key tax metrics side by side, each figure corroborated across sources.</desc>
+  <style>
+    text{font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+    .hd{fill:#0b1220;font-weight:700}.lbl{fill:#0b1220;font-weight:600}.s{fill:#55627a}
+    .bx{fill:#ffffff;stroke:#dbe2ef;stroke-width:1.5}.arw{stroke:#3b6bff;stroke-width:2.2;fill:none}.mk{fill:#3b6bff}
+    @media (prefers-color-scheme:dark){.hd{fill:#eaf0fb}.lbl{fill:#eaf0fb}.s{fill:#9aa7c2}.bx{fill:#121a2c;stroke:#26314a}.arw{stroke:#6e94ff}.mk{fill:#6e94ff}}
+  </style>
+  <defs><marker id="scr5s1-ar" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 z" class="mk"/></marker></defs>
+  <text x="24" y="32" class="hd" font-size="17">How the Compare page works</text>
+
+  <!-- Box 1: Pick 2–3 countries -->
+  <rect x="24" y="70" width="180" height="86" rx="12" class="bx"/>
+  <text x="114" y="106" class="lbl" font-size="14" text-anchor="middle">Pick 2–3 countries</text>
+  <text x="114" y="128" class="s" font-size="11" text-anchor="middle">Choose the jurisdictions</text>
+  <text x="114" y="143" class="s" font-size="11" text-anchor="middle">to line up</text>
+
+  <!-- Arrow 1 -->
+  <path d="M208 113 L286 113" class="arw" marker-end="url(#scr5s1-ar)"/>
+
+  <!-- Box 2: Side-by-side metrics -->
+  <rect x="290" y="70" width="180" height="86" rx="12" class="bx"/>
+  <text x="380" y="106" class="lbl" font-size="14" text-anchor="middle">Side-by-side metrics</text>
+  <text x="380" y="128" class="s" font-size="11" text-anchor="middle">CIT, VAT, WHT</text>
+  <text x="380" y="143" class="s" font-size="11" text-anchor="middle">per country</text>
+
+  <!-- Arrow 2 -->
+  <path d="M474 113 L552 113" class="arw" marker-end="url(#scr5s1-ar)"/>
+
+  <!-- Box 3: Each corroborated -->
+  <rect x="556" y="70" width="180" height="86" rx="12" class="bx"/>
+  <text x="646" y="106" class="lbl" font-size="14" text-anchor="middle">Each corroborated</text>
+  <text x="646" y="128" class="s" font-size="11" text-anchor="middle">Figures checked across</text>
+  <text x="646" y="143" class="s" font-size="11" text-anchor="middle">your sources</text>
+</svg></div>
+    </div>
+<div class="screen">
+      <h2>Treaty</h2>
+      <p class="cap">Withholding rates depend on which way the money flows — this page makes the direction explicit.</p>
+      <div class="dia"><svg viewBox="0 0 760 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="scr6s1-ti scr6s1-de">
+  <title id="scr6s1-ti">How the Treaty page works</title><desc id="scr6s1-de">Choose a from-country, a to-country and an income type to see the statutory rate versus the treaty rate; direction matters, and IRS-backed corridors are verified.</desc>
+  <style>
+    text{font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+    .hd{fill:#0b1220;font-weight:700}.lbl{fill:#0b1220;font-weight:600}.s{fill:#55627a}.ok{fill:#16a34a;font-weight:600}
+    .bx{fill:#ffffff;stroke:#dbe2ef;stroke-width:1.5}.arw{stroke:#3b6bff;stroke-width:2.2;fill:none}.mk{fill:#3b6bff}
+    .okbx{fill:#ffffff;stroke:#86efac;stroke-width:1.5}
+    @media (prefers-color-scheme:dark){.hd{fill:#eaf0fb}.lbl{fill:#eaf0fb}.s{fill:#9aa7c2}.ok{fill:#22c55e}.bx{fill:#121a2c;stroke:#26314a}.arw{stroke:#6e94ff}.mk{fill:#6e94ff}.okbx{fill:#121a2c;stroke:#2f6b45}}
+  </style>
+  <defs><marker id="scr6s1-ar" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 z" class="mk"/></marker></defs>
+  <text x="24" y="30" class="hd" font-size="17">How the Treaty page works</text>
+
+  <!-- Box 1: From country -->
+  <rect x="24" y="52" width="150" height="72" rx="10" class="bx"/>
+  <text x="99" y="82" class="lbl" font-size="13" text-anchor="middle">From country</text>
+  <text x="99" y="102" class="s" font-size="11" text-anchor="middle">Where income arises</text>
+
+  <!-- Box 2: To country + type -->
+  <rect x="205" y="52" width="150" height="72" rx="10" class="bx"/>
+  <text x="280" y="80" class="lbl" font-size="13" text-anchor="middle">To country + type</text>
+  <text x="280" y="99" class="s" font-size="11" text-anchor="middle">Dividends / interest /</text>
+  <text x="280" y="113" class="s" font-size="11" text-anchor="middle">royalties</text>
+
+  <!-- Box 3: Statutory vs treaty -->
+  <rect x="386" y="52" width="150" height="72" rx="10" class="bx"/>
+  <text x="461" y="80" class="lbl" font-size="13" text-anchor="middle">Statutory vs</text>
+  <text x="461" y="97" class="lbl" font-size="13" text-anchor="middle">treaty rate</text>
+  <text x="461" y="115" class="s" font-size="11" text-anchor="middle">Compare the two</text>
+
+  <!-- Box 4: Primary (IRS) if available -->
+  <rect x="567" y="52" width="169" height="72" rx="10" class="okbx"/>
+  <text x="651" y="80" class="lbl" font-size="13" text-anchor="middle">Primary (IRS)</text>
+  <text x="651" y="97" class="ok" font-size="12" text-anchor="middle">✓ Verified</text>
+  <text x="651" y="115" class="s" font-size="11" text-anchor="middle">if available</text>
+
+  <!-- Arrows between boxes -->
+  <path d="M176 88 L203 88" class="arw" marker-end="url(#scr6s1-ar)"/>
+  <path d="M357 88 L384 88" class="arw" marker-end="url(#scr6s1-ar)"/>
+  <path d="M538 88 L565 88" class="arw" marker-end="url(#scr6s1-ar)"/>
+
+  <!-- Caption: direction matters -->
+  <text x="24" y="162" class="lbl" font-size="12">Direction matters — From→To is not the same as To→From.</text>
+  <text x="24" y="182" class="s" font-size="11">Withholding rates depend on which way the money flows between the two countries.</text>
+</svg></div>
+    </div>
+<div class="screen">
+      <h2>Scenario</h2>
+      <p class="cap">Sketch a cross-border structure and see the tax path — plus where it might trip anti-avoidance rules.</p>
+      <div class="dia"><svg viewBox="0 0 760 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="scr7s1-ti scr7s1-de">
+  <title id="scr7s1-ti">How the Scenario page works</title><desc id="scr7s1-de">Describe a structure and TaxLens models the tax path across the corridors and flags anti-avoidance risks like conduit or treaty-shopping.</desc>
+  <style>
+    text{font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+    .hd{fill:#0b1220;font-weight:700}.lbl{fill:#0b1220;font-weight:600}.s{fill:#55627a}.warn{fill:#b45309;font-weight:600}
+    .bx{fill:#ffffff;stroke:#dbe2ef;stroke-width:1.5}.wbx{fill:#fffbeb;stroke:#fcd34d;stroke-width:1.5}.arw{stroke:#3b6bff;stroke-width:2.2;fill:none}.mk{fill:#3b6bff}
+    @media (prefers-color-scheme:dark){.hd{fill:#eaf0fb}.lbl{fill:#eaf0fb}.s{fill:#9aa7c2}.warn{fill:#f59e0b}.bx{fill:#121a2c;stroke:#26314a}.wbx{fill:#2a2411;stroke:#7c5e12}.arw{stroke:#6e94ff}.mk{fill:#6e94ff}}
+  </style>
+  <defs><marker id="scr7s1-ar" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 z" class="mk"/></marker></defs>
+  <text x="24" y="32" class="hd" font-size="17">How the Scenario page works</text>
+
+  <!-- Box 1: Describe a structure -->
+  <rect x="24" y="70" width="210" height="88" rx="12" class="bx"/>
+  <text x="46" y="106" class="lbl" font-size="15">Describe a structure</text>
+  <text x="46" y="128" class="s" font-size="12">Holding company routing</text>
+  <text x="46" y="144" class="s" font-size="12">dividends across borders</text>
+
+  <!-- Arrow 1 -->
+  <path d="M240 114 L282 114" class="arw" marker-end="url(#scr7s1-ar)"/>
+
+  <!-- Box 2: Model the tax path -->
+  <rect x="288" y="70" width="210" height="88" rx="12" class="bx"/>
+  <text x="310" y="106" class="lbl" font-size="15">Model the tax path</text>
+  <text x="310" y="128" class="s" font-size="12">Resolve each leg across</text>
+  <text x="310" y="144" class="s" font-size="12">the treaty corridors</text>
+
+  <!-- Arrow 2 -->
+  <path d="M504 114 L546 114" class="arw" marker-end="url(#scr7s1-ar)"/>
+
+  <!-- Box 3: Flag risks (amber warn accent) -->
+  <rect x="552" y="70" width="184" height="88" rx="12" class="wbx"/>
+  <text x="574" y="106" class="warn" font-size="15">Flag risks</text>
+  <text x="574" y="128" class="s" font-size="12">Conduit, treaty-shopping,</text>
+  <text x="574" y="144" class="s" font-size="12">anti-avoidance rules</text>
+</svg></div>
+    </div>
+<div class="screen">
+      <h2>Admin</h2>
+      <p class="cap">Your control room — who can log in, what's being used, and the app's settings.</p>
+      <div class="dia"><svg viewBox="0 0 760 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="scr8s1-ti scr8s1-de">
+  <title id="scr8s1-ti">How the Admin page works</title>
+  <desc id="scr8s1-de">The admin control panel: manage users on the ORG allowlist, view analytics, review the audit log, and configure settings and API keys.</desc>
+  <style>
+    text{font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+    .hd{fill:#0b1220;font-weight:700}.lbl{fill:#0b1220;font-weight:600}.s{fill:#55627a}
+    .bx{fill:#ffffff;stroke:#dbe2ef;stroke-width:1.5}
+    .brk{fill:none;stroke:#dbe2ef;stroke-width:1.5}
+    .pill{fill:#eef2fb;stroke:#dbe2ef;stroke-width:1}
+    @media (prefers-color-scheme:dark){.hd{fill:#eaf0fb}.lbl{fill:#eaf0fb}.s{fill:#9aa7c2}.bx{fill:#121a2c;stroke:#26314a}.brk{stroke:#26314a}.pill{fill:#1b2438;stroke:#26314a}}
+  </style>
+
+  <text x="24" y="30" class="hd" font-size="17">How the Admin page works</text>
+
+  <!-- "admin only" pill, top-right -->
+  <g>
+    <rect x="640" y="16" width="96" height="20" rx="10" class="pill"/>
+    <text x="688" y="30" class="s" font-size="11" text-anchor="middle">Admin only</text>
+  </g>
+
+  <!-- Subtle bracket tying the four sections into one control panel -->
+  <path class="brk" d="M28 54 v-6 h704 v6"/>
+
+  <!-- Four sections of one control panel (~168 wide, y=64, h=96) -->
+  <!-- 1 · Users -->
+  <g>
+    <rect x="24" y="64" width="168" height="96" rx="12" class="bx"/>
+    <circle cx="48" cy="90" r="7" fill="none" class="brk"/>
+    <path class="brk" d="M40 104 a8 8 0 0 1 16 0"/>
+    <text x="66" y="94" class="lbl" font-size="14">Users</text>
+    <text x="40" y="130" class="s" font-size="11.5">ORG allowlist</text>
+    <text x="40" y="147" class="s" font-size="11.5">&amp; roles</text>
+  </g>
+
+  <!-- 2 · Analytics -->
+  <g>
+    <rect x="204" y="64" width="168" height="96" rx="12" class="bx"/>
+    <rect x="222" y="96" width="7" height="12" rx="1.5" fill="none" class="brk"/>
+    <rect x="232" y="88" width="7" height="20" rx="1.5" fill="none" class="brk"/>
+    <rect x="242" y="82" width="7" height="26" rx="1.5" fill="none" class="brk"/>
+    <text x="258" y="94" class="lbl" font-size="14">Analytics</text>
+    <text x="220" y="130" class="s" font-size="11.5">Usage &amp;</text>
+    <text x="220" y="147" class="s" font-size="11.5">activity</text>
+  </g>
+
+  <!-- 3 · Audit log -->
+  <g>
+    <rect x="384" y="64" width="168" height="96" rx="12" class="bx"/>
+    <line x1="402" y1="86" x2="424" y2="86" class="brk"/>
+    <line x1="402" y1="94" x2="424" y2="94" class="brk"/>
+    <line x1="402" y1="102" x2="418" y2="102" class="brk"/>
+    <text x="434" y="94" class="lbl" font-size="14">Audit log</text>
+    <text x="400" y="130" class="s" font-size="11.5">Who did</text>
+    <text x="400" y="147" class="s" font-size="11.5">what</text>
+  </g>
+
+  <!-- 4 · Settings -->
+  <g>
+    <rect x="564" y="64" width="168" height="96" rx="12" class="bx"/>
+    <circle cx="590" cy="94" r="8" fill="none" class="brk"/>
+    <circle cx="590" cy="94" r="2.5" class="brk"/>
+    <text x="606" y="98" class="lbl" font-size="14">Settings</text>
+    <text x="580" y="130" class="s" font-size="11.5">API keys</text>
+    <text x="580" y="147" class="s" font-size="11.5">&amp; config</text>
+  </g>
+</svg></div>
+    </div>
+<div class="screen">
+      <h2>Dev</h2>
+      <p class="cap">Look under the hood — health, a read-only SQL console, and what the AI actually retrieved.</p>
+      <div class="dia"><svg viewBox="0 0 760 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="scr9s1-ti scr9s1-de">
+  <title id="scr9s1-ti">How the Dev page works</title>
+  <desc id="scr9s1-de">The engine room: check system health, run read-only SQL, and inspect exactly what evidence the retrieval step pulled for a query.</desc>
+  <style>
+    text{font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+    .hd{fill:#0b1220;font-weight:700}.lbl{fill:#0b1220;font-weight:600}.s{fill:#55627a}
+    .bx{fill:#ffffff;stroke:#dbe2ef;stroke-width:1.5}
+    .chip{fill:#eef2fb;stroke:#dbe2ef;stroke-width:1}
+    .accent{fill:#3b6bff}
+    @media (prefers-color-scheme:dark){.hd{fill:#eaf0fb}.lbl{fill:#eaf0fb}.s{fill:#9aa7c2}.bx{fill:#121a2c;stroke:#26314a}.chip{fill:#1b2540;stroke:#26314a}.accent{fill:#6d9bff}}
+  </style>
+
+  <text x="24" y="30" class="hd" font-size="17">How the Dev page works</text>
+  <text x="588" y="30" class="s" font-size="11" text-anchor="end">Admin only</text>
+  <rect x="596" y="20" width="140" height="14" rx="7" class="chip"/>
+  <text x="666" y="30" class="s" font-size="10" text-anchor="middle">the machinery, exposed</text>
+
+  <!-- Panel 1: Health -->
+  <rect x="24" y="64" width="228" height="96" rx="12" class="bx"/>
+  <circle cx="46" cy="90" r="4" class="accent"/>
+  <text x="60" y="94" class="lbl" font-size="14">Health</text>
+  <text x="44" y="118" class="s" font-size="11">Table counts, live / mock mode.</text>
+  <rect x="44" y="130" width="70" height="16" rx="4" class="chip"/>
+  <text x="79" y="141" class="s" font-size="9.5" text-anchor="middle">rows: 12,304</text>
+  <rect x="122" y="130" width="52" height="16" rx="4" class="chip"/>
+  <text x="148" y="141" class="s" font-size="9.5" text-anchor="middle">live</text>
+
+  <!-- Panel 2: SQL console -->
+  <rect x="266" y="64" width="228" height="96" rx="12" class="bx"/>
+  <circle cx="288" cy="90" r="4" class="accent"/>
+  <text x="302" y="94" class="lbl" font-size="14">SQL console</text>
+  <text x="286" y="118" class="s" font-size="11">Read-only queries over the KB.</text>
+  <rect x="286" y="130" width="188" height="16" rx="4" class="chip"/>
+  <text x="294" y="141" class="s" font-size="9.5" font-family="ui-monospace,monospace">SELECT * FROM facts LIMIT 200</text>
+
+  <!-- Panel 3: Retrieval inspector -->
+  <rect x="508" y="64" width="228" height="96" rx="12" class="bx"/>
+  <circle cx="530" cy="90" r="4" class="accent"/>
+  <text x="544" y="94" class="lbl" font-size="14">Retrieval inspector</text>
+  <text x="528" y="118" class="s" font-size="11">See what evidence the AI pulled.</text>
+  <rect x="528" y="130" width="94" height="16" rx="4" class="chip"/>
+  <text x="575" y="141" class="s" font-size="9.5" text-anchor="middle">jurisdiction</text>
+  <rect x="630" y="130" width="86" height="16" rx="4" class="chip"/>
+  <text x="673" y="141" class="s" font-size="9.5" text-anchor="middle">facts + hits</text>
+</svg></div>
+    </div>
+    </div>
+  </section>
+
+  <footer>TaxLens &middot; ORG internal &middot; visual guide</footer>
+
+</div>
+</body>
+</html>

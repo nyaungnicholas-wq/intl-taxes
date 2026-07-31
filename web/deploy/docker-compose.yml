@@ -1,0 +1,55 @@
+# TaxLens production stack — API + static frontend + Caddy (automatic HTTPS).
+#
+# One-time setup on the server:
+#   1. Copy this deploy/ folder + the repo to the server (or git clone).
+#   2. Copy your taxkb.db into ./data/taxkb.db  (chmod 600).
+#   3. cp .env.production.example .env  and fill it in (secrets NEVER in git).
+#   4. Point your domain's DNS A record at this server.
+#   5. docker compose up -d --build
+#
+# Caddy fetches + renews TLS certificates automatically (Let's Encrypt) for $DOMAIN.
+services:
+  api:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.backend
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      - TAXKB_DB=/data/taxkb.db
+      - TAXLENS_COOKIE_SECURE=1        # HTTPS-only session cookie (Caddy terminates TLS)
+    volumes:
+      - ./data:/data                    # taxkb.db + .key_secret live here (back this up!)
+    expose:
+      - "8077"
+
+  frontend-build:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.frontend
+      target: build
+    command: sh -c "cp -r /app/dist/* /out/"
+    volumes:
+      - frontend-dist:/out
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      - api
+      - frontend-build
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      - DOMAIN=${DOMAIN:?set DOMAIN in .env}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - frontend-dist:/srv/www:ro
+      - caddy-data:/data
+      - caddy-config:/config
+
+volumes:
+  frontend-dist:
+  caddy-data:
+  caddy-config:

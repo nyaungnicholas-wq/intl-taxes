@@ -1,0 +1,11 @@
+# TaxLens frontend — build the static bundle (served by Caddy)
+FROM node:20-slim AS build
+WORKDIR /app
+COPY frontend/package.json frontend/package-lock.json ./
+RUN npm ci
+COPY frontend/ .
+RUN npm run build
+
+# Export stage: just the dist/ output, copied into the caddy volume by compose.
+FROM scratch AS dist
+COPY --from=build /app/dist /dist

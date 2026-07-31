@@ -1,0 +1,6 @@
+{
+  "version": 2,
+  "rewrites": [
+    { "source": "/(.*)", "destination": "https://n1ch0las-taxlens.hf.space/$1" }
+  ]
+}

@@ -1,0 +1,98 @@
+country,iso,tax_type,bracket_or_note,rate_pct,tax_year,source_slug,fetched
+United States,US,CIT,"21% federal flat + state CIT 1–12% (deductible); CAMT 15% on AFSI>$1bn",21,2025,pwc-tax-summaries,2026-06-28
+United States,US,PIT_top,"top federal marginal; brackets 10/12/22/24/32/35/37%",37,2025,pwc-tax-summaries,2026-06-28
+United States,US,VAT_GST,"no federal VAT/GST; state & local sales/use tax (often >10% combined)",NA,2025,pwc-tax-summaries,2026-06-28
+United States,US,WHT_dividends,"non-treaty to non-residents; treaty 5–15%",30,2025,pwc-tax-summaries,2026-06-28
+United States,US,WHT_interest,"non-treaty; portfolio-interest & other exemptions; treaty 0–10%",30,2025,pwc-tax-summaries,2026-06-28
+United States,US,WHT_royalties,"non-treaty; treaty 0–10%",30,2025,pwc-tax-summaries,2026-06-28
+United Kingdom,GB,CIT,"main rate (profits >£250k); 19% small-profits rate; marginal relief between",25,2026,pwc-tax-summaries,2026-06-28
+United Kingdom,GB,PIT_top,"additional rate Eng/Wales/NI; Scotland top 48%",45,2026/27,pwc-tax-summaries,2026-06-28
+United Kingdom,GB,VAT_GST,"standard VAT",20,2026,pwc-tax-summaries,2026-06-28
+United Kingdom,GB,WHT_dividends,"0% ordinary dividends; 20% REIT/PAIF PIDs (→22% from 6 Apr 2027)",0,2026,pwc-tax-summaries,2026-06-28
+United Kingdom,GB,WHT_interest,"UK-source annual interest (→22% from 6 Apr 2027); many exemptions",20,2026,pwc-tax-summaries,2026-06-28
+United Kingdom,GB,WHT_royalties,"patent/copyright/design/trademark royalties; film & equipment exempt",20,2026,pwc-tax-summaries,2026-06-28
+Germany,DE,CIT,"combined: 15% fed CT +5.5% soli (=15.825%) + municipal trade tax ~8.75–20.3%; falling to 14% by 2028",30,2025,pwc-tax-summaries,2026-06-28
+Germany,DE,PIT_top,"top rate above €277,826 single; +5.5% soli (high earners) + 8/9% church tax",45,2025,pwc-tax-summaries,2026-06-28
+Germany,DE,VAT_GST,"standard VAT; 7% reduced",19,2025,pwc-tax-summaries,2026-06-28
+Germany,DE,WHT_dividends,"non-treaty (~26.375% with soli); 0% EU Parent-Subsidiary Directive ≥10%",25,2025,pwc-tax-summaries,2026-06-28
+Germany,DE,WHT_interest,"0% generally to non-residents; 25% on convertible/profit-sharing bonds",0,2025,pwc-tax-summaries,2026-06-28
+Germany,DE,WHT_royalties,"non-treaty; 0% EU Interest & Royalties Directive",15,2025,pwc-tax-summaries,2026-06-28
+France,FR,CIT,"standard; 15% on first €42,500 SMEs; +3.3% social contrib & exceptional surtax for large cos",25,2025,pwc-tax-summaries,2026-06-28
+France,FR,PIT_top,"top progressive rate; +3/4% CEHR surtax; 2025 CDHR 20% min effective",45,2025,pwc-tax-summaries,2026-06-28
+France,FR,VAT_GST,"standard; reduced 10/5.5/2.1; exports zero-rated",20,2025,pwc-tax-summaries,2026-06-28
+France,FR,WHT_dividends,"non-treaty companies (0% EU PSD); 12.8% individuals; 75% non-cooperative states",25,2025,pwc-tax-summaries,2026-06-28
+France,FR,WHT_interest,"generally 0% (since 1 Mar 2010); 75% to non-cooperative states",0,2025,pwc-tax-summaries,2026-06-28
+France,FR,WHT_royalties,"non-treaty (0% EU I&R Directive); 75% non-cooperative states",25,2025,pwc-tax-summaries,2026-06-28
+Ireland,IE,CIT,"12.5% trading income / 25% non-trading (passive); no local income tax",12.5,2026,pwc-tax-summaries,2026-06-28
+Ireland,IE,PIT_top,"top rate",40,2026,pwc-tax-summaries,2026-06-28
+Ireland,IE,VAT_GST,"standard; reduced 0/4.8/5.1/9/13.5",23,2026,pwc-tax-summaries,2026-06-28
+Ireland,IE,WHT_dividends,"domestic; broad EU/treaty & Parent-Subsidiary exemptions",25,2026,pwc-tax-summaries,2026-06-28
+Ireland,IE,WHT_interest,"certain yearly interest; DIRT 33% on deposits; many exemptions",20,2026,pwc-tax-summaries,2026-06-28
+Ireland,IE,WHT_royalties,"patent royalties; non-patent generally exempt",20,2026,pwc-tax-summaries,2026-06-28
+Netherlands,NL,CIT,"standard; 19% on first €200k; innovation box effective 9%",25.8,2026,pwc-tax-summaries,2026-06-28
+Netherlands,NL,PIT_top,"top Box 1; Box 2 24.5/31%; Box 3 deemed-return 36%",49.5,2026,pwc-tax-summaries,2026-06-28
+Netherlands,NL,VAT_GST,"standard VAT (BTW); 9% reduced",21,2026,pwc-tax-summaries,2026-06-28
+Netherlands,NL,WHT_dividends,"standard dividend WHT; participation exemption; conditional 25.8% anti-abuse to low-tax",15,2026,pwc-tax-summaries,2026-06-28
+Netherlands,NL,WHT_interest,"0% general; conditional 25.8% anti-abuse to low-tax/non-cooperative",0,2026,pwc-tax-summaries,2026-06-28
+Netherlands,NL,WHT_royalties,"0% general; conditional 25.8% anti-abuse to low-tax/non-cooperative",0,2026,pwc-tax-summaries,2026-06-28
+Singapore,SG,CIT,"flat one-tier; partial & start-up exemptions; 50% CIT rebate (cap S$40k) YA2026",17,YA2026,pwc-tax-summaries,2026-06-28
+Singapore,SG,PIT_top,"top marginal (residents, income >S$1m); non-residents flat 24%",24,YA2026,pwc-tax-summaries,2026-06-28
+Singapore,SG,VAT_GST,"GST standard",9,YA2026,pwc-tax-summaries,2026-06-28
+Singapore,SG,WHT_dividends,"one-tier system; no dividend WHT",0,YA2026,pwc-tax-summaries,2026-06-28
+Singapore,SG,WHT_interest,"non-treaty final tax; lower under treaties (0–12%)",15,YA2026,pwc-tax-summaries,2026-06-28
+Singapore,SG,WHT_royalties,"non-treaty final tax; lower under treaties (0–10%)",10,YA2026,pwc-tax-summaries,2026-06-28
+United Arab Emirates,AE,CIT,"9% federal (0% up to AED375k; QFZP qualifying income 0%); +15% Pillar Two DMTT for €750m+ MNEs from 2025",9,2025,pwc-tax-summaries,2026-06-28
+United Arab Emirates,AE,PIT_top,"no personal income tax",NA,2025,pwc-tax-summaries,2026-06-28
+United Arab Emirates,AE,VAT_GST,"standard VAT (since 1 Jan 2018)",5,2025,pwc-tax-summaries,2026-06-28
+United Arab Emirates,AE,WHT_dividends,"current rate; non-treaty",0,2025,pwc-tax-summaries,2026-06-28
+United Arab Emirates,AE,WHT_interest,"current rate; non-treaty",0,2025,pwc-tax-summaries,2026-06-28
+United Arab Emirates,AE,WHT_royalties,"current rate; non-treaty",0,2025,pwc-tax-summaries,2026-06-28
+United States,US,SSC,"Combined FICA: employer 7.65% + employee 7.65% (Social Security 6.2% up to USD 176,100 + Medicare 1.45% uncapped)",15.3,2025,pwc-tax-summaries,2026-06-30
+United Kingdom,GB,SSC,"National Insurance Class 1: employer 15% (above GBP 5,000) + employee 8% (GBP 12,571-50,270; 2% above)",23,2025,pwc-tax-summaries,2026-06-30
+Germany,DE,SSC,Pension 18.6% + unemployment 2.6% + health 14.6% (each split ~50/50 employer/employee); long-term care insurance additional (~40% all-in),35.8,2025,pwc-tax-summaries,2026-06-30
+France,FR,SSC,Approx. combined: employer ~45% of gross + employee ~22-25% (PwC averages),67,2026,pwc-tax-summaries,2026-06-30
+Ireland,IE,SSC,PRSI Class A1: employer 11.25% + employee 4.20% (to 30 Sep 2026; rising to 11.40%/4.35%),15.45,2026,pwc-tax-summaries,2026-06-30
+Singapore,SG,SSC,"CPF: employer 17% + employee 20% of ordinary wages (cap SGD 8,000/month); citizens & PRs only",37,2025,pwc-tax-summaries,2026-06-30
+United Arab Emirates,AE,SSC,GPSSA: 20% of gross for UAE/GCC nationals (employer 12.5% + employee 5% + govt 2.5%); expatriates exempt,20,2025,pwc-tax-summaries,2026-06-30
+Austria,AT,SSC,"Employer 20.98% + employee 18.07% (PwC table total); capped at EUR 6,930/month",39.05,2025,pwc-tax-summaries,2026-06-30
+Belgium,BE,SSC,Employer ~27% + employee 13.07% of gross; employee side no cap,40.07,2025,pwc-tax-summaries,2026-06-30
+China,CN,SSC,"Employer ~24-28% + employee 10.5%; varies by city, base capped at 300% local avg wage",36.5,2025,pwc-tax-summaries,2026-06-30
+Czechia,CZ,SSC,Employer 33.8% (24.8% social + 9% health) + employee 11.6% (7.1% + 4.5%),45.4,2025,pwc-tax-summaries,2026-06-30
+Egypt,EG,SSC,Employer 18.75% + employee 11% of social-insurance salary,29.75,2025,pwc-tax-summaries,2026-06-30
+Spain,ES,SSC,Employer 30.65% + employee 6.5%; extra solidarity levy above the cap,37.15,2025,pwc-tax-summaries,2026-06-30
+Finland,FI,SSC,Approx: employer ~20% (avg pension 17.1% + others) + employee ~9.3% (7.3% pension + 1.98% sickness),29.4,2025,pwc-tax-summaries,2026-06-30
+Greece,GR,SSC,Employer 21.79% + employee 13.37% (PwC-stated total 35.16%),35.16,2025,pwc-tax-summaries,2026-06-30
+Hungary,HU,SSC,Employer 13% social tax + employee 18.5%,31.5,2025,pwc-tax-summaries,2026-06-30
+India,IN,SSC,"EPF: employer 12% + employee 12%; salary capped at INR 15,000/month",24,2025,pwc-tax-summaries,2026-06-30
+Italy,IT,SSC,Approx ~40%: employer ~30% + employee ~10%; varies by sector,40,2025,pwc-tax-summaries,2026-06-30
+Malta,MT,SSC,Employer 10% + employee 10% of wages,20,2025,pwc-tax-summaries,2026-06-30
+Malaysia,MY,SSC,EPF: employer 12-13% + employee 11%; plus minor SOCSO/EIS,23,2025,pwc-tax-summaries,2026-06-30
+Poland,PL,SSC,"Approx: employer ~19-22% + employee ~13.7%; capped (PLN 260,190 in 2025)",34,2025,pwc-tax-summaries,2026-06-30
+Portugal,PT,SSC,Employer 23.75% + employee 11% of gross remuneration,34.75,2025,pwc-tax-summaries,2026-06-30
+Sweden,SE,SSC,"Employer 31.42% (no cap) + employee 7% pension fee (capped, usually tax-credited)",38.42,2025,pwc-tax-summaries,2026-06-30
+Thailand,TH,SSC,Employer 5% + employee 5%; capped at THB 750/month each,10,2025,pwc-tax-summaries,2026-06-30
+Vietnam,VN,SSC,Employer 17.5% + employee 8% (social insurance),25.5,2025,pwc-tax-summaries,2026-06-30
+Argentina,AR,SSC,Employer 24-26.4% (uncapped) + employee 17% (11% pension+3% health+3% social); employee capped,42,2025,pwc-tax-summaries,2026-06-30
+Norway,NO,SSC,Employer 14.1% (standard/zone 1; 0-14.1% by region) + employee 7.6% (2026),21.7,2025,pwc-tax-summaries,2026-06-30
+Hong Kong,HK,SSC,"MPF: employer 5% + employee 5% of income; capped at HKD 1,500/month each side",10,2025,pwc-tax-summaries,2026-06-30
+Switzerland,CH,SSC,"State social insurance: OASI/DI/EO 10.6% + unemployment 2.2% (split ~equally); occupational pension (BVG), family & accident funds additional",12.8,2025,pwc-tax-summaries,2026-06-30
+Netherlands,NL,SSC,Combined employer + employee social-security rate (Trading Economics),51.24,2026,trading-economics,2026-06-30
+Luxembourg,LU,SSC,Combined employer + employee social-security rate (Trading Economics),28.05,2026,trading-economics,2026-06-30
+Denmark,DK,SSC,Combined employer + employee social-security rate (Trading Economics),0.0,2026,trading-economics,2026-06-30
+Canada,CA,SSC,"Combined employer + employee social-security rate (Trading Economics, cites Canada Revenue Agency)",15.81,2026,trading-economics,2026-06-30
+Mexico,MX,SSC,Combined employer + employee social-security rate (Trading Economics),9.25,2026,trading-economics,2026-06-30
+Brazil,BR,SSC,"Combined employer + employee social-security rate (Trading Economics, cites Ministério da Previdência Social)",42.8,2026,trading-economics,2026-06-30
+Australia,AU,SSC,Combined employer + employee social-security rate (Trading Economics),14.0,2026,trading-economics,2026-06-30
+New Zealand,NZ,SSC,Combined employer + employee social-security rate (Trading Economics),13.5,2026,trading-economics,2026-06-30
+Japan,JP,SSC,"Combined employer + employee social-security rate (Trading Economics, cites National Tax Agency)",31.92,2026,trading-economics,2026-06-30
+South Korea,KR,SSC,"Combined employer + employee social-security rate (Trading Economics, cites Korean Worker's Compensation & Welfare Service)",19.75,2026,trading-economics,2026-06-30
+Indonesia,ID,SSC,"Combined employer + employee social-security rate (Trading Economics, cites Direktorat Jenderal Pajak)",15.74,2026,trading-economics,2026-06-30
+Philippines,PH,SSC,Combined employer + employee social-security rate (Trading Economics),15.0,2026,trading-economics,2026-06-30
+Saudi Arabia,SA,SSC,"Combined employer + employee social-security rate (Trading Economics, cites General Authority of Zakat and Tax (GAZT))",21.5,2026,trading-economics,2026-06-30
+Qatar,QA,SSC,Combined employer + employee social-security rate (Trading Economics),0.0,2026,trading-economics,2026-06-30
+Israel,IL,SSC,Combined employer + employee social-security rate (Trading Economics),19.77,2026,trading-economics,2026-06-30
+Turkey,TR,SSC,"Combined employer + employee social-security rate (Trading Economics, cites Ministry of Labor and Social Security)",34.75,2026,trading-economics,2026-06-30
+South Africa,ZA,SSC,Combined employer + employee social-security rate (Trading Economics),2.0,2026,trading-economics,2026-06-30
+Cyprus,CY,SSC,Combined employer + employee social-security rate (Trading Economics),17.6,2026,trading-economics,2026-06-30
+Estonia,EE,SSC,Combined employer + employee social-security rate (Trading Economics),37.4,2026,trading-economics,2026-06-30
+Romania,RO,SSC,"Combined employer + employee social-security rate (Trading Economics, cites Ministry of Labor, Family, and Social Protection)",37.25,2026,trading-economics,2026-06-30

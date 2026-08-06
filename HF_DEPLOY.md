@@ -45,6 +45,28 @@ variables) so the keys stay hidden.
 
 ---
 
+## 3b. Restore the knowledge base (fresh clone)
+
+`db/taxkb.db` (~112 MB) is **not in git** — `.gitignore` excludes `db/*.db`, and
+`build_db.py` cannot fully regenerate it (its `sources/` and `research/` inputs
+aren't committed). So a fresh clone has no KB and `docker build` / `fly deploy`
+will fail at the `COPY db/taxkb.db` step until you restore it.
+
+Download the backed-up DB from the repo's GitHub release (private — needs the
+`gh` CLI authenticated as the owner):
+
+```bash
+gh release download kb-2026-08-06 -R nyaungnicholas-wq/intl-taxes -p taxkb.db -D db/
+# integrity check (optional):
+sha256sum -c db/taxkb.db.sha256   # expects 4a9469d1…1ce60
+```
+
+Newer backups may exist — `gh release list -R nyaungnicholas-wq/intl-taxes`
+shows the most recent `kb-*` tag. Re-run this backup after rebuilding the KB:
+`gh release create kb-<date> "db/taxkb.db#taxkb.db" -R nyaungnicholas-wq/intl-taxes`.
+
+---
+
 ## 4. Push the code
 
 The KB database `db/taxkb.db` is ~108 MB, so **git-lfs is required** — HF rejects

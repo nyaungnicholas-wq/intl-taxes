@@ -24,6 +24,7 @@ The seed DB MUST be a self-contained rollback-journal file (journal_mode=DELETE,
 never WAL) — verified below before upload.
 """
 import json
+import os
 import sys
 import time
 import urllib.request
@@ -31,7 +32,10 @@ import urllib.request
 from huggingface_hub import HfApi, CommitOperationAdd
 
 REPO = "N1CH0LAS/taxlens"
-ROOT = "/Users/natalienyaung/claude code/intl-taxes"
+# Derived, not hardcoded. This was "/Users/natalienyaung/claude code/intl-taxes"
+# — a path that does not exist on the machine the repo now lives on, so every
+# upload would have failed on a missing file before a single byte was sent.
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 HEALTH = "https://n1ch0las-taxlens.hf.space/api/health"
 
 FILES = [
@@ -41,6 +45,10 @@ FILES = [
     "web/backend/app/corroborate.py",
     "web/backend/app/treaties.py",
     "web/backend/app/llm.py",
+    # digest.py pins its own model id and was NOT in this list. Without it the
+    # 2026-09-20 model fix ships half-applied: answers recover, the daily digest
+    # keeps calling a model NVIDIA retired on 2026-08-26.
+    "web/backend/app/digest.py",
     "web/backend/eval/gold.py",
     "web/backend/eval/run_eval.py",
     "web/backend/tests/test_trust.py",
@@ -95,8 +103,9 @@ def main():
     ops = [CommitOperationAdd(path_in_repo=p, path_or_fileobj=f"{ROOT}/{p}") for p in FILES]
     info = api.create_commit(
         repo_id=REPO, repo_type="space", operations=ops,
-        commit_message=("Run 36+37: conceptual+aggregate ask paths, model upgrade, "
-                        "OECD treaty-WHT ingest (verified non-US corridors)"),
+        commit_message=("Replace retired NVIDIA models: nemotron-3-super-120b-a12b "
+                        "for answers/probe/digest, 11b for vision "
+                        "(every previously pinned text model was EOL)"),
     )
     print(f"pushed: {info.commit_url}")
 
@@ -113,9 +122,18 @@ def main():
                 h = json.loads(r.read())
             print(f"  /api/health: {h}")
             if h.get("ok"):
-                print("LIVE ✓  — now spot-check in the browser: ask "
-                      "'How does Pillar Two work?' and 'Which countries have CIT below 15%?'")
-                return 0
+                # ok:true only means the container is serving. It was TRUE for the
+                # entire 1-2 months the app answered in "degraded" mode off retired
+                # models — so asserting it alone is a deploy that reports success
+                # for the exact failure it was sent to fix. `mode` is the field
+                # that actually says whether answers are AI or deterministic.
+                mode = h.get("mode")
+                if mode == "live":
+                    print("LIVE ✓  AI answers confirmed (mode=live) — now spot-check "
+                          "in the browser: 'How does Pillar Two work?' and "
+                          "'Which countries have CIT below 15%?'")
+                    return 0
+                print(f"  up, but mode={mode!r} — not AI yet; still waiting")
         except Exception as e:
             print(f"  not up yet ({type(e).__name__})")
     print("Timed out waiting for the Space — check the Logs tab on huggingface.co")

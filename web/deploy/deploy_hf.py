@@ -14,7 +14,8 @@ What it does (idempotent):
      ~600 non-US treaty corridors to "verified (2 families)"), in ONE commit → the
      Space rebuilds once. The DB is LFS-handled; its new sha256 changes KB_VERSION,
      so the self-healing entrypoint re-seeds /data on boot.
-  2. Sets Space secrets: NVIDIA_MODEL=qwen/qwen3.5-122b-a10b (benchmarked 2026-07-16:
+  2. Sets Space secrets: NVIDIA_MODEL=nvidia/nemotron-3-super-120b-a12b (re-benchmarked
+     2026-09-20 after every previously-pinned text model was retired by NVIDIA;
      ~1.5-2.7s, clean JSON; the old 8B stays for probe/digest in code) and
      TAXLENS_CORS_ORIGINS (hf.space + taxlens.nicholasnyaung.com).
   3. Waits for the rebuild and verifies GET /api/health → 200 {"ok":true}.
@@ -52,7 +53,7 @@ FILES = [
 ]
 
 SECRETS = {
-    "NVIDIA_MODEL": "qwen/qwen3.5-122b-a10b",
+    "NVIDIA_MODEL": "nvidia/nemotron-3-super-120b-a12b",
     "TAXLENS_CORS_ORIGINS": ("https://n1ch0las-taxlens.hf.space,"
                              "https://taxlens.nicholasnyaung.com"),
 }

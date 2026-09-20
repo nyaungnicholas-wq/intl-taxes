@@ -275,7 +275,9 @@ def _parse_numbered(text, n):
 # latency-sensitive. Route it through a FAST model, not the answer model: an NVIDIA
 # 70B call is ~30s, so ~5 sequential digest calls took ~3 MINUTES; the 8B model
 # answers in ~1-2s, bringing a fresh live digest down to seconds.
-_DIGEST_MODEL = "meta/llama-3.1-8b-instruct"
+# Retired by NVIDIA 2026-08-26 (HTTP 410). See llm.SUGGESTED_MODELS for the
+# 2026-09-20 re-benchmark; scripts/check_models.py guards against the next EOL.
+_DIGEST_MODEL = "nvidia/nemotron-3-super-120b-a12b"
 
 
 def _fast_ctx(ctx):

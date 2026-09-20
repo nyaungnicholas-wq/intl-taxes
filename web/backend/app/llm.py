@@ -36,19 +36,42 @@ SUGGESTED_MODELS = {
     "gemini": ["gemini-2.5-flash", "gemini-2.5-pro", "gemini-2.0-flash"],
     "openai": ["gpt-4o-mini", "gpt-4o", "gpt-4.1-mini"],
     "anthropic": ["claude-3-5-haiku-latest", "claude-3-5-sonnet-latest", "claude-sonnet-4-5"],
-    # Benchmarked 2026-07-16 on the live integrate.api.nvidia.com queue:
-    # qwen3.5-122b-a10b ~1.5-2.7s + clean JSON (answer default); gpt-oss-120b ~2-6s
-    # (reasoning tokens can truncate JSON); llama-3.1-8b <1s (probe/digest);
-    # llama-3.1-70b has a 28s+ tail and llama-3.3-70b timed out consistently.
-    "nvidia": ["qwen/qwen3.5-122b-a10b", "openai/gpt-oss-120b",
-               "meta/llama-3.1-8b-instruct", "meta/llama-3.1-70b-instruct",
-               "meta/llama-3.2-90b-vision-instruct", "meta/llama-3.2-11b-vision-instruct"],
+    # Re-benchmarked 2026-09-20 on the live integrate.api.nvidia.com queue, after
+    # EVERY text model pinned here was retired by NVIDIA (HTTP 410 Gone):
+    # qwen3.5-122b-a10b EOL 2026-07-20, llama-3.1-8b EOL 2026-08-26, and
+    # llama-3.1-70b / gpt-oss-120b delisted. The app had been serving deterministic
+    # "degraded" answers since then -- see scripts/check_models.py, which is the
+    # guard against finding that out by accident again.
+    #
+    # Measured, same grounded US->UK royalty prompt, 3 runs each:
+    #   nemotron-3-super-120b-a12b  1.06-4.62s, correct + cites Art.12(1) every run  <- default
+    #   nemotron-3.5-lightning-30b  5.7-6.3s, emits RAW CHAIN-OF-THOUGHT ("Here's a
+    #                               thinking process:") into the answer -- rejected,
+    #                               same failure gpt-oss-120b had in the 2026-07 round
+    #   mistral-nemotron            33.4s  | glm-5.3-flash 24.2s | deepseek-v4-flash 20.3s
+    #   llama-3.1-nemotron-70b, nemotron-nano-3-30b: LISTED by /v1/models but 404 on
+    #                               call -- listed is not callable, always probe.
+    # mistralai/mistral-nemotron is deliberately NOT here: 57s for a one-token
+    # ping, 33s for a real answer. It works, which is why it survives a naive
+    # "is it callable" check, and it is useless at that latency.
+    "nvidia": ["nvidia/nemotron-3-super-120b-a12b",   # default; 1.1-1.9s, cites cleanly
+               "nvidia/nemotron-3-ultra-550b-a55b",   # 0.7s ping; NOT yet run on a real
+                                                      # grounded prompt -- benchmark before
+                                                      # making it the default
+               "z-ai/glm-5.3-flash",                  # 14-24s; a fallback, not a choice
+               "meta/llama-3.2-11b-vision-instruct"],  # vision; the 90b times out (see below)
 }
 
 # Multimodal (vision) default model per provider. NVIDIA hosts Llama vision models
 # on the same OpenAI-compatible endpoint; openai/anthropic use their flagships.
+# MEASURED 2026-09-20: the 90b vision model is still LISTED and still accepts a
+# request, but never answers -- two separate 90s pings both hit the read timeout,
+# and _VISION_TIMEOUT is itself 90s, so every decode through it fails. Not
+# retired (no 410), just unusable, which is the harder case to notice: /v1/models
+# lists it and the failure looks like a slow network. The 11b answers in ~1s.
+# Revisit if NVIDIA restores 90b capacity -- 11b is the weaker reader.
 VISION_MODEL = {
-    "nvidia": "meta/llama-3.2-90b-vision-instruct",
+    "nvidia": "meta/llama-3.2-11b-vision-instruct",
     "openai": "gpt-4o",
     "anthropic": "claude-3-5-sonnet-latest",
 }
@@ -364,8 +387,10 @@ def explain(ctx, query, evidence, history=None):
 # Cheap, fast model per provider for STATUS PROBES ONLY (never the user's chosen
 # answer model — e.g. the NVIDIA 70B queue can hang while the 8B answers in <1s,
 # and a status probe must never hang the health endpoint).
+# Fallback probe model, used only when the ctx carries no model of its own.
+# probe_status prefers the ctx's OWN model -- see the note there for why.
 _PROBE_MODEL = {
-    "nvidia": "meta/llama-3.1-8b-instruct",
+    "nvidia": "nvidia/nemotron-3-super-120b-a12b",
     "openai": "gpt-4o-mini",
     "anthropic": "claude-3-5-haiku-latest",
     "gemini": "gemini-2.5-flash",
@@ -385,7 +410,13 @@ def probe_status(ctx):
     hit = _probe_cache.get(provider)
     if hit and hit[0] > now:
         return hit[1]
-    ok, info = test_key(provider, ctx.get("key"), _PROBE_MODEL.get(provider))
+    # Probe the model this ctx will ACTUALLY answer with, not a fixed stand-in.
+    # The old behaviour probed llama-3.1-8b regardless, so /api/health reported
+    # "live" off a model the app never used -- and when the configured answer
+    # model was retired the health endpoint could not see it. The two died in the
+    # same month here, which is the only reason the mismatch surfaced at all.
+    ok, info = test_key(provider, ctx.get("key"),
+                        ctx.get("model") or _PROBE_MODEL.get(provider))
     status = "live" if ok else "degraded"
     _probe_cache[provider] = (now + _PROBE_TTL, status)
     return status

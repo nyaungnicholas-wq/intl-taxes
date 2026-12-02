@@ -8,42 +8,102 @@ app_port: 8080
 pinned: false
 ---
 
-# International Taxes — Reference Knowledge Base
+# TaxLens
 
-A structured, searchable reference built from authoritative web sources on
-international / cross-border taxation. Raw pages get scraped in, synthesized into
-clean topic + country notes, and distilled into structured data (rates, treaties,
-deadlines).
+Cross-border tax answers that come only from a vetted knowledge base. Every figure is cited to its source and page, and a fact is marked **Verified** only when two or more independent publishers agree. If the sources don't cover a question, TaxLens says so instead of guessing.
 
-**Status:** scaffold ready · awaiting source URLs
-**Created:** 2026-06-28
+The knowledge base covers 147 countries, built from OECD tax statistics, IRS treaty withholding tables and other primary sources. Not tax advice.
 
----
+**[Live demo](https://n1ch0las-taxlens.hf.space)** (private beta: sign-in is invite-only) · built by [Nicholas Nyaung](https://nicholasnyaung.com)
 
-## How this is organized
+## What it does
 
-| Folder / file | What lives here |
+- **Grounded answers.** Retrieves rate facts and passages from SQLite, checks them across independent source families, and answers from that evidence only.
+- **Citations you can open.** Each claim shows its source, page and corroboration status: Verified, single-source, or not covered.
+- **Treaty lookups and comparisons.** Withholding rates between treaty partners, and side-by-side country comparisons.
+- **Works without an LLM key.** Demo mode builds deterministic answers from the corroboration engine. Add a key and the model writes the prose, still limited to the retrieved evidence.
+- **Access control.** Two-step email sign-in, an allow-list with admin and dev roles, rate limiting, and encrypted storage for API keys.
+
+## Quick start
+
+You need Python 3.9+ and Node 18+.
+
+**1. Get the code and the knowledge base.** The database is about 115 MB, so it isn't in git. Download it from the public Space:
+
+```bash
+git clone https://github.com/nyaungnicholas-wq/intl-taxes.git
+cd intl-taxes
+pip install huggingface_hub
+hf download N1CH0LAS/taxlens db/taxkb.db --repo-type space --local-dir .
+```
+
+**2. Start the backend** (port 8077):
+
+```bash
+cd web/backend
+python -m venv .venv
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+export TAXLENS_LOCAL=1 TAXLENS_DEV_AUTH=1   # Windows: set TAXLENS_LOCAL=1 & set TAXLENS_DEV_AUTH=1
+uvicorn app.main:app --port 8077
+```
+
+`TAXLENS_LOCAL` and `TAXLENS_DEV_AUTH` turn on a local sign-in bypass. They are for your own machine only: the server refuses to start with them outside a local setup.
+
+**3. Start the frontend** in a second terminal (port 5173, proxies the API to 8077):
+
+```bash
+cd web/frontend
+npm install
+npm run dev
+```
+
+Open http://localhost:5173. On macOS or Linux, `web/run.sh` starts both servers in one go.
+
+**4. Optional: turn on the LLM.** Get a free key from [build.nvidia.com](https://build.nvidia.com) and set `NVIDIA_API_KEY` before starting the backend. Without it, TaxLens stays in demo mode.
+
+## Configuration
+
+| Variable | What it does |
 |---|---|
-| [`SOURCES.md`](SOURCES.md) | Master manifest of every website ingested — URL, what it covers, scrape status, date. **The single source of truth for provenance.** |
-| `sources/` | Raw scraped content, one markdown file per page/site (verbatim, lightly cleaned). Never edited for meaning — this is the archive. |
-| `research/` | Synthesized **topic** notes (e.g. permanent establishment, treaty tie-breakers, Pillar Two). Cross-country, concept-first. |
-| `countries/` | Synthesized **per-country** reference pages (residency rules, rates, filing, treaties). One file per country. |
-| `data/` | Structured datasets — CSV/JSON of tax rates, treaties, deadlines. Machine-readable, citation-tagged. |
-| `templates/` | Capture + page templates so every note has the same shape. |
-| [`GLOSSARY.md`](GLOSSARY.md) | International-tax terminology (PE, DTA, WHT, CFC, BEPS, Pillar Two…). |
-| [`AGENT_VISION_ADDENDUM.md`](AGENT_VISION_ADDENDUM.md) | Gap additions from the 2026-07-01 external agent-research report — KG ontology, vector retrieval, missing domain modules, new sources (#9–#17), MVP criteria, compliance layer, open-questions register. Companion to `web/BEYOND_SEARCH_ROADMAP.md`. |
+| `NVIDIA_API_KEY` | LLM key for written answers. Optional; demo mode without it. |
+| `NVIDIA_MODEL` | Model id to use with that key. |
+| `TAXLENS_KEY_SECRET` | 32+ random bytes (`openssl rand -base64 32`). Encrypts stored API keys. Set it in production. |
+| `TAXLENS_OWNER_EMAILS` | Comma-separated owner accounts that can always sign in and manage users. |
+| `TAXLENS_ORG_DOMAINS` | Comma-separated company email domains that admins may add. Empty means owners only. |
+| `TAXLENS_CORS_ORIGINS` | Allowed browser origins in production. |
+| `SMTP_USER`, `SMTP_APP_PASSWORD` | Mailbox that sends the two-step sign-in codes. |
+| `TAXLENS_DEMO_PASSWORD` | Password sign-in for owner accounts when no SMTP is set up. |
+| `TAXLENS_LOCAL`, `TAXLENS_DEV_AUTH` | Local development sign-in bypass. Never set these in production. |
+| `TAXKB_DB` | Path to the knowledge base, if it isn't at `db/taxkb.db`. |
 
-## Workflow (per website you give me)
+## Deploy
 
-1. **Log it** in `SOURCES.md` (URL, topic, status `queued`).
-2. **Scrape** it (Firecrawl or Chrome) → save verbatim to `sources/<slug>.md` with a header block (URL, fetched date, authority).
-3. **Synthesize** the relevant facts into the right `research/` topic note and/or `countries/` page — every claim tagged with its source slug.
-4. **Extract** any hard numbers (rates, thresholds, dates) into `data/`.
-5. **Mark** the source `done` in `SOURCES.md`.
+- **Your own server:** copy `web/deploy/.env.production.example` to `web/deploy/.env`, fill it in, put `taxkb.db` in `web/deploy/data/`, then run `docker compose up -d --build` from `web/deploy/`. Caddy handles HTTPS. See `web/DEPLOY.md`.
+- **Hugging Face Space:** create a Docker Space from this repo. The front matter at the top of this file and the root `Dockerfile` are all the Space needs. Set the variables above as Space secrets. `web/deploy/deploy_sync.py` keeps a Space in step with git.
 
-## Ground rules
+## Tests
 
-- **Provenance always.** Every fact in `research/` and `countries/` carries a `[source: <slug>]` tag pointing back to `sources/`.
-- **Verbatim archive is sacred.** `sources/` files are never rewritten — if a page changes, re-scrape to a new dated file.
-- **Dates matter in tax.** Every rate/threshold note records the tax year it applies to and the fetch date (rules change yearly).
-- **Not tax advice.** This is a research reference, not professional advice — flagged on synthesized pages.
+From `web/backend`, with the virtual environment active:
+
+```bash
+python tests/test_trust.py    # trust and grounding rules, plain asserts
+python eval/run_eval.py       # answers against the gold question set
+```
+
+## Project layout
+
+```
+db/            SQLite knowledge base (downloaded, not in git)
+bin/taxkb      CLI: stats, settings, allow-list users
+scripts/       ingestion scripts for the source datasets
+web/backend/   FastAPI app: retrieval, corroboration, answers, auth
+web/frontend/  React + TypeScript + Tailwind UI
+web/deploy/    Docker, Caddy and Space deployment files
+```
+
+Sources and their provenance are listed in `SOURCES.md`; terminology is in `GLOSSARY.md`; the security review is in `web/SECURITY.md`.
+
+## License
+
+MIT, see [LICENSE](LICENSE). If TaxLens helps you, a star on GitHub helps other people find it.

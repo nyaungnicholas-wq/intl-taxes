@@ -23,7 +23,12 @@ ORG_DOMAINS = frozenset(
 # Break-glass owner accounts: the only non-company emails permitted to sign in. This
 # exists so the original owner isn't locked out by the invite-only gate; it is NOT a
 # general escape hatch — admins still cannot add non-company users (see add_user).
-OWNER_EMAILS = {"nyaungnicholas@gmail.com"}
+# Override with TAXLENS_OWNER_EMAILS (comma-separated) when running your own copy.
+OWNER_EMAILS = frozenset(
+    e.strip().lower()
+    for e in os.environ.get("TAXLENS_OWNER_EMAILS", "nyaungnicholas@gmail.com").split(",")
+    if e.strip()
+)
 
 SESSION_TTL = timedelta(hours=24)   # tokens expire after 24h (CRITICAL-2 fix)
 AUDIT_RETENTION_DAYS = 90

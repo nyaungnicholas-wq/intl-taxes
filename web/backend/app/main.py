@@ -240,15 +240,29 @@ def _bearer(authorization: Optional[str], cookie: Optional[str]) -> Optional[str
 
 def _client_ip(request: Request) -> str:
     """The real client IP for rate-limiting. Behind a reverse proxy (HF Spaces, Caddy)
-    request.client.host is the PROXY's IP — so all callers would share one bucket (or a
-    rotating internal hop defeats the limit). Prefer the FIRST hop in X-Forwarded-For,
-    which the proxy sets to the originating client."""
+    request.client.host is the PROXY's IP, so read X-Forwarded-For instead. Proxies APPEND
+    to whatever the client sent, so the left-most entries are attacker-controlled: take the
+    entry TAXLENS_TRUSTED_PROXIES hops from the right (default 1 = the address our own
+    proxy saw)."""
     xff = request.headers.get("x-forwarded-for")
     if xff:
-        first = xff.split(",")[0].strip()
-        if first:
-            return first
+        parts = [p.strip() for p in xff.split(",") if p.strip()]
+        try:
+            hops = max(1, int(os.environ.get("TAXLENS_TRUSTED_PROXIES", "1")))
+        except ValueError:
+            hops = 1
+        if parts:
+            return parts[-hops] if len(parts) >= hops else parts[0]
     return request.client.host if request.client else "unknown"
+
+
+GUEST_LLM_PER_HOUR = 200   # shared by ALL guests; past it guests get grounded answers only
+
+
+def deny_guest(user):
+    """Block guest sessions from endpoints that store data or spend money on the owner's behalf."""
+    if user.get("role") == "guest":
+        raise HTTPException(403, "Sign in to use this feature.")
 
 
 def current_user(authorization: Optional[str] = Header(None),
@@ -279,7 +293,10 @@ def _user_llm(user):
     (so the shared Gemini pipeline picks it up via config), and return provider-
     appropriate callables: (ctx, generate, explain, memo). All None when the user
     has no key → grounded/mock mode. Caller MUST `keyctx.clear()` in a finally."""
-    ctx = apikeys.resolve(user["email"])
+    if user.get("role") == "guest" and not ratelimit.allow("guest-llm-global", GUEST_LLM_PER_HOUR, 3600):
+        ctx = None   # guest LLM budget spent: grounded answers only, no spend on the owner's key
+    else:
+        ctx = apikeys.resolve(user["email"])
     keyctx.set_ctx(ctx)
     if not ctx:
         return None, None, None, None
@@ -386,6 +403,26 @@ def auth_demo(body: DemoBody, request: Request, response: Response):
     return {"email": res["email"], "role": res["role"]}
 
 
+@app.post("/api/auth/guest")
+def auth_guest(request: Request, response: Response):
+    """ENV-GATED guest access (TAXLENS_GUEST=1): an anonymous, ask-only session with
+    role 'guest'. Admin and dev routes reject it via require_role. Disabled → 404.
+    Rate-limited per IP so one visitor can't mint sessions to dodge the per-user limits."""
+    if not auth.guest_enabled():
+        raise HTTPException(404, "Not found.")
+    ip = _client_ip(request)
+    if not ratelimit.allow(f"guest-ip:{ip}", 5, 3600):   # 5 guest sessions / hour / ip
+        raise HTTPException(429, "Too many guest sessions from this network. Try again later.")
+    if not ratelimit.allow("guest-global", 200, 3600):   # hard ceiling even if IPs are spoofed
+        raise HTTPException(429, "Guest access is busy right now. Try again later.")
+    res = auth.guest_login()
+    auth.audit(res["email"], "login", "guest")
+    response.set_cookie(_SESSION_COOKIE, res["token"], max_age=int(auth.GUEST_TTL.total_seconds()),
+                        httponly=True, samesite="lax",
+                        secure=bool(os.environ.get("TAXLENS_COOKIE_SECURE")), path="/")
+    return {"email": res["email"], "role": res["role"]}
+
+
 @app.get("/api/auth/me")
 def auth_me(user=Depends(require_auth)):
     return user
@@ -415,7 +452,8 @@ def health():
         g = apikeys._global_ctx()
         if g:
             mode = llm.probe_status(g)
-    return {"ok": True, "mode": mode, "pages": n, "stat_rows": s, "demo": demo_enabled()}
+    return {"ok": True, "mode": mode, "pages": n, "stat_rows": s, "demo": demo_enabled(),
+            "guest": auth.guest_enabled()}
 
 
 @app.get("/api/countries")
@@ -810,6 +848,7 @@ def get_feed(source: Optional[str] = None, limit: int = 60, user=Depends(require
 
 @app.post("/api/feed/refresh")
 def refresh_feed(user=Depends(require_auth)):
+    deny_guest(user)
     if not ratelimit.allow(f"feed-refresh:{user['email']}", 4, 300):
         raise HTTPException(429, "Refreshing too often — wait a minute and try again.")
     added = feed.refresh()
@@ -835,6 +874,7 @@ def feed_digest(window: Optional[str] = None, country: Optional[str] = None,
 def feed_digest_refresh(user=Depends(require_auth)):
     """Legacy AI 'what's happening' summary of the current feed (force-regenerated).
     Kept for backward-compat; the new §5 digest is the GET above."""
+    deny_guest(user)
     if not ratelimit.allow(f"feed-digest:{user['email']}", 6, 300):
         raise HTTPException(429, "Regenerating the digest too often — wait a minute and try again.")
     keyctx.set_ctx(apikeys.resolve(user["email"]))   # BYOK: digest uses the caller's key
@@ -899,6 +939,7 @@ def get_keys(user=Depends(require_auth)):
 
 @app.post("/api/keys")
 def save_key(body: KeyBody, user=Depends(require_auth)):
+    deny_guest(user)
     if not ratelimit.allow(f"keys:{user['email']}", 10, 300):
         raise HTTPException(429, "Too many key updates — wait a minute and try again.")
     prov = (body.provider or "").strip().lower()
@@ -914,6 +955,7 @@ def save_key(body: KeyBody, user=Depends(require_auth)):
 
 @app.delete("/api/keys/{provider}")
 def remove_key(provider: str, user=Depends(require_auth)):
+    deny_guest(user)
     prov = (provider or "").strip().lower()
     if prov not in llm.PROVIDERS:
         raise HTTPException(400, "Unknown provider.")
@@ -924,6 +966,7 @@ def remove_key(provider: str, user=Depends(require_auth)):
 
 @app.post("/api/keys/active")
 def activate_provider(body: ActiveBody, user=Depends(require_auth)):
+    deny_guest(user)
     prov = (body.provider or "").strip().lower()
     try:
         return apikeys.set_active(user["email"], prov)

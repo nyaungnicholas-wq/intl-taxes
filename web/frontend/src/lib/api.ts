@@ -315,6 +315,8 @@ export interface Health {
   /** True when TAXLENS_DEMO_PASSWORD is set on the backend → the /auth/demo
    *  password login is available. Absent/false → demo sign-in is disabled. */
   demo?: boolean;
+  /** True when TAXLENS_GUEST is set: anyone can start an ask-only guest session. */
+  guest?: boolean;
 }
 
 /**
@@ -424,7 +426,7 @@ export interface PageDoc {
 // Auth types
 // -----------------------------------------------------------------------------
 
-export type UserRole = "admin" | "dev";
+export type UserRole = "admin" | "dev" | "guest";
 
 /** Authenticated user (from /api/auth/login and /api/auth/me). */
 export interface AuthUser {
@@ -1038,6 +1040,31 @@ export async function demoLogin(email: string, password: string): Promise<AuthUs
     const msg = err instanceof Error ? err.message : String(err);
     throw new Error(`Invalid JSON from /auth/demo: ${msg}`);
   }
+  return { email: data.email, role: data.role };
+}
+
+/**
+ * Start an anonymous guest session (only when the backend sets TAXLENS_GUEST).
+ * 404 → guest access is off; 429 → too many guest sessions from this network.
+ */
+export async function guestLogin(): Promise<AuthUser> {
+  let res: Response;
+  try {
+    res = await fetch(`${BASE}/auth/guest`, {
+      method: "POST",
+      credentials: "include",
+      headers: { Accept: "application/json" },
+    });
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : String(err);
+    throw new Error(`Network error contacting /auth/guest: ${msg}`);
+  }
+  if (res.status === 404) throw new AccessDeniedError("Guest access is not enabled on this server.");
+  if (res.status === 429) {
+    throw new RateLimitError(await readDetail(res, "Too many guest sessions. Try again later."));
+  }
+  if (!res.ok) throw new Error(`Guest sign-in failed (${res.status} ${res.statusText})`);
+  const data = (await res.json()) as AuthUser;
   return { email: data.email, role: data.role };
 }
 

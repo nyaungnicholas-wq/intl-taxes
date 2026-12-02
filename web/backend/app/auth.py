@@ -144,6 +144,53 @@ def login(email: str):
     return {"token": token, "email": email, "role": user["role"]}
 
 
+# ---- Guest access (public demo) ----
+# Off unless TAXLENS_GUEST is truthy. A guest gets a short, anonymous session with
+# role "guest": every require_role("admin"/"dev") route rejects it, and it never
+# touches the users table, so it cannot be promoted or listed by admins.
+GUEST_TTL = timedelta(hours=4)
+
+
+def guest_enabled() -> bool:
+    return (os.environ.get("TAXLENS_GUEST") or "").strip().lower() in ("1", "true", "yes", "on")
+
+
+def guest_login():
+    """Mint an anonymous guest session. Callers must check guest_enabled() first."""
+    email = f"guest-{secrets.token_hex(8)}@guest.invalid"
+    token = secrets.token_urlsafe(32)
+    expires = (datetime.now(timezone.utc) + GUEST_TTL).isoformat(timespec="seconds")
+    con = connect_rw()
+    try:
+        con.execute("INSERT INTO sessions(token,email,role,created_at,expires_at) VALUES(?,?,?,?,?)",
+                    (_hash_token(token), email, "guest", _now(), expires))
+        con.execute("DELETE FROM sessions WHERE expires_at IS NULL OR expires_at < ?", (_now(),))
+        _purge_expired_guest_data(con)
+        con.commit()
+    finally:
+        con.close()
+    return {"token": token, "email": email, "role": "guest"}
+
+
+def _guest_owned(col: str) -> str:
+    """SQL condition: `col` belongs to a guest who no longer has any session row."""
+    return f"{col} LIKE 'guest-%@guest.invalid' AND {col} NOT IN (SELECT email FROM sessions)"
+
+
+def _purge_expired_guest_data(con):
+    """Drop rows owned by guests whose sessions are gone (expired sessions are deleted first)."""
+    tables = {r[0] for r in con.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+    if "messages" in tables and "conversations" in tables:
+        con.execute(f"DELETE FROM messages WHERE conversation_id IN (SELECT id FROM conversations WHERE {_guest_owned('email')})")
+    for t in ("conversations", "user_profile", "user_memory", "user_api_keys", "user_llm_pref", "user_follows"):
+        if t not in tables:
+            continue
+        cols = {r[1] for r in con.execute(f'PRAGMA table_info("{t}")')}
+        col = "email" if "email" in cols else "user_email" if "user_email" in cols else None
+        if col:
+            con.execute(f'DELETE FROM "{t}" WHERE {_guest_owned(col)}')
+
+
 def session(token: str):
     if not token:
         return None

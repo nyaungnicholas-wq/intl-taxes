@@ -74,6 +74,8 @@ Open http://localhost:5173. On macOS or Linux, `web/run.sh` starts both servers 
 | `TAXLENS_CORS_ORIGINS` | Allowed browser origins in production. |
 | `SMTP_USER`, `SMTP_APP_PASSWORD` | Mailbox that sends the two-step sign-in codes. |
 | `TAXLENS_DEMO_PASSWORD` | Password sign-in for owner accounts when no SMTP is set up. |
+| `TAXLENS_GUEST` | Set to `1` to let anyone start a 4-hour guest session that can ask questions but has no admin or developer tools. Guests share an hourly LLM budget, then get grounded answers only. |
+| `TAXLENS_TRUSTED_PROXIES` | How many reverse proxies sit in front of the app (default `1`), so rate limits use the real client IP. |
 | `TAXLENS_LOCAL`, `TAXLENS_DEV_AUTH` | Local development sign-in bypass. Never set these in production. |
 | `TAXKB_DB` | Path to the knowledge base, if it isn't at `db/taxkb.db`. |
 
@@ -89,6 +91,7 @@ From `web/backend`, with the virtual environment active:
 ```bash
 python tests/test_trust.py    # trust and grounding rules, plain asserts
 python eval/run_eval.py       # answers against the gold question set
+python tests/test_guest.py    # guest mode: roles, rate limits, data cleanup
 ```
 
 ## Project layout

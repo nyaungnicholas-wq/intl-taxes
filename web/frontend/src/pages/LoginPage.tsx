@@ -44,7 +44,9 @@ function sanitizeCode(raw: string): string {
  * is testable without a real mailbox.
  */
 export default function LoginPage() {
-  const { requestCode, verifyCode, demoSignIn } = useAuth();
+  const { requestCode, verifyCode, demoSignIn, guestSignIn } = useAuth();
+  const [guestAvailable, setGuestAvailable] = useState(false);
+  const [guestBusy, setGuestBusy] = useState(false);
 
   // Landing-first: an unauthenticated visitor sees the marketing page until
   // they click "Sign in" — the 2FA flow below is untouched behind that click.
@@ -73,6 +75,7 @@ export default function LoginPage() {
     getHealth()
       .then((h) => {
         if (alive && h.demo) { setDemoAvailable(true); setShowDemo(true); }
+        if (alive && h.guest) setGuestAvailable(true);
       })
       .catch(() => {
         /* health unreachable → leave the fallback toggle path available */
@@ -81,6 +84,19 @@ export default function LoginPage() {
       alive = false;
     };
   }, []);
+
+  async function onGuestSignIn() {
+    if (guestBusy) return;
+    setGuestBusy(true);
+    setError(null);
+    try {
+      await guestSignIn();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Guest sign-in failed. Please try again.");
+    } finally {
+      setGuestBusy(false);
+    }
+  }
 
   async function onDemoSignIn(e: FormEvent) {
     e.preventDefault();
@@ -479,6 +495,19 @@ export default function LoginPage() {
                   {/* ENV-GATED demo sign-in — no email/SMTP needed. Shown when the
                       backend advertises demo mode, or as a subtle fallback toggle
                       (which only works when the server has it enabled). */}
+                  {guestAvailable && (
+                    <div className="mt-4">
+                      <button
+                        type="button"
+                        onClick={onGuestSignIn}
+                        disabled={guestBusy}
+                        className="w-full rounded-lg border border-primary/50 bg-primary/10 px-4 py-2.5 text-sm font-semibold text-primary-2 transition-colors duration-200 hover:bg-primary/20 disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[color:var(--surface)]"
+                      >
+                        {guestBusy ? "Starting guest session…" : "Try it as a guest"}
+                      </button>
+                      <p className="mt-1.5 text-center text-[11px] text-faint">No account needed. Ask questions for up to 4 hours.</p>
+                    </div>
+                  )}
                   <div className="mt-4">
                     {!demoAvailable && (
                     <button

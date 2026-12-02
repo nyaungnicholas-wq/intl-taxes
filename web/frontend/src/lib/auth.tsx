@@ -25,6 +25,7 @@ import {
   authLogout,
   authMe,
   demoLogin,
+  guestLogin,
   type AuthUser,
   type RequestCodeResponse,
 } from "./api";
@@ -51,6 +52,8 @@ interface AuthContextValue {
    * On success sets the user, like verifyCode.
    */
   demoSignIn: (email: string, password: string) => Promise<AuthUser>;
+  /** Anonymous ask-only session; works only when the backend enables guest access. */
+  guestSignIn: () => Promise<AuthUser>;
   /** End the session and return to the login screen. */
   logout: () => Promise<void>;
 }
@@ -102,14 +105,20 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return u;
   }, []);
 
+  const guestSignIn = useCallback(async () => {
+    const u = await guestLogin();
+    setUser(u);
+    return u;
+  }, []);
+
   const logout = useCallback(async () => {
     await authLogout();
     setUser(null);
   }, []);
 
   const value = useMemo<AuthContextValue>(
-    () => ({ user, loading, requestCode, verifyCode, demoSignIn, logout }),
-    [user, loading, requestCode, verifyCode, demoSignIn, logout],
+    () => ({ user, loading, requestCode, verifyCode, demoSignIn, guestSignIn, logout }),
+    [user, loading, requestCode, verifyCode, demoSignIn, guestSignIn, logout],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

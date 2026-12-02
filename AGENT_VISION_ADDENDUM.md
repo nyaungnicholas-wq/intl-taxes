@@ -276,7 +276,7 @@ Current de-facto answers are what the code implies, not decisions; revisit expli
 
 | Question | De-facto today | Open decision |
 |---|---|---|
-| Target users | ORG staff (hard-coded domain allowlist) | authorities? corporate tax? advisory firms? — changes workflows entirely |
+| Target users | company staff (hard-coded domain allowlist) | authorities? corporate tax? advisory firms? — changes workflows entirely |
 | Jurisdictions | 8 deep / 52 shallow / 148 PwC pending | vs the report's 150+ ambition; translation needs |
 | Deployment | localhost only | on-prem product vs cloud SaaS (activates §9) |
 | Integrations | none | ERP / tax software / document management? |

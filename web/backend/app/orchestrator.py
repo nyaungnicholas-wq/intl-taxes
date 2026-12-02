@@ -522,7 +522,7 @@ def _run_vision(ctx, goal, image, level, profile_ctx):
 # fallback = the corroboration specialist's answer.
 # ---------------------------------------------------------------------------
 _WRITER_SYSTEM = (
-    "You are the lead editor of a team of grounded international-tax specialists writing for an ORG tax "
+    "You are the lead editor of a team of grounded international-tax specialists writing for a tax "
     "professional. The EVIDENCE below is the pooled output of your specialists — corroborated rate claims, "
     "treaty-corridor rates, a scenario analysis, source passages, and any recent news. Synthesize ONE clear, "
     "grounded answer to the GOAL using ONLY that EVIDENCE — never outside knowledge, and NEVER invent a figure, "

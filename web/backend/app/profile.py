@@ -273,7 +273,7 @@ def greeting(email):
     return f"Welcome back, {name}. Ask me anything — every answer is grounded in your sources and cited."
 
 
-# Why an AI-skeptical ORG tax professional can trust TaxLens. Rendered read-only in the
+# Why an AI-skeptical tax professional can trust TaxLens. Rendered read-only in the
 # onboarding tour and the dock's "Why you can trust this" panel — grounded facts, not marketing.
 TRUST_POINTS = [
     {

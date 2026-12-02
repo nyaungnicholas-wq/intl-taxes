@@ -879,7 +879,7 @@ async function readDetail(res: Response, fallback: string): Promise<string> {
  * Step 1 of the two-step (2FA) sign-in: request a verification code by email.
  *
  * Always resolves with `{ sent: true }` for any well-formed request — even for
- * emails that aren't on the ORG access list — so the response can't be used to
+ * emails that aren't on the company access list — so the response can't be used to
  * enumerate valid accounts. In dev mode (no email provider configured) the
  * response also carries `dev_code` so the flow can be completed without a real
  * mailbox.

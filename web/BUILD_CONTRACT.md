@@ -2,7 +2,7 @@
 
 Every agent MUST read this file first and build EXACTLY to these names/signatures so
 the parallel work converges. Repo: `intl-taxes/web` (backend = FastAPI stdlib-only,
-frontend = Vite + React + TS + Tailwind + lucide-react). Owner = ORG tax professionals.
+frontend = Vite + React + TS + Tailwind + lucide-react). Owner = tax professionals.
 
 ## Prime directives
 - **Own only your assigned files.** Do NOT edit `App.tsx`, `lib/api.ts`, `main.py`,

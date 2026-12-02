@@ -3,7 +3,7 @@
 Everything on the code side is done. This is **your ~45–60 min of account work**. All the
 credential steps I *can't* do (they're your Google/NVIDIA/domain accounts).
 
-Recommended host: **Fly.io** — free allowance, a **persistent volume** (so ORG logins & data
+Recommended host: **Fly.io** — free allowance, a **persistent volume** (so company logins & data
 survive restarts), one custom domain, auto-HTTPS. One image serves the whole app.
 
 ---
@@ -52,10 +52,10 @@ fly certs add taxlens.yourdomain.com
 Fly prints an A/AAAA (or CNAME) record — add it at your registrar's DNS. Cert issues in a
 few minutes. Your live URL: **https://taxlens.yourdomain.com**
 
-## 5. Add your ORG users + smoke test (5 min)
+## 5. Add your company users + smoke test (5 min)
 ```bash
 fly ssh console -C "python -m app 2>/dev/null; true"   # (optional shell)
-# add teammates (ORG-domain emails only; you're already the owner):
+# add teammates (company-domain emails only; you're already the owner):
 fly ssh console -C "/app/.venv/bin/python - <<'PY'
 import app.auth as a
 a.add_user('colleague@example.com','dev')
@@ -83,7 +83,7 @@ make it durable, then it matches the Fly setup.
 
 ## Honest status at ship
 - ✅ Grounded answers, 147 countries (fresh 2026-07-04), 49 primary treaty corridors, live
-  news + law-change watch, ORG-only 2FA login, encrypted keys, rate-limited, eval 72/72.
+  news + law-change watch, invite-only 2FA login, encrypted keys, rate-limited, eval 72/72.
 - ⚠️ Deep coverage is strongest for the original 8 majors; the other ~139 are broad but
   lighter. Tell pilot users to treat non-major countries as "starting point, verify."
 - ⚠️ SQLite + 1 machine is right for a pilot; move to Postgres/Redis before heavy concurrent load.

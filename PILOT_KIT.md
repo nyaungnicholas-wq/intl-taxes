@@ -1,4 +1,4 @@
-# TaxLens — ORG Pilot Kit
+# TaxLens — Pilot Kit
 
 Goal: get **1–2 real practitioners using TaxLens weekly for 3–4 weeks**, and let what
 they actually ask decide what gets built next. Nothing else on the roadmap matters

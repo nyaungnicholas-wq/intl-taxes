@@ -39,7 +39,7 @@ const FEATURES = [
 
 /**
  * Public pre-login front door — the bold-v2 language (deep canvas, Fraunces
- * headline, ORG-blue accents) with an honest, provenance-first pitch. No
+ * headline, brand blue accents) with an honest, provenance-first pitch. No
  * router: the single "Sign in" action is delegated to the parent via onSignIn.
  */
 export default function LandingPage({ onSignIn }: LandingPageProps) {

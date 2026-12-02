@@ -3,7 +3,7 @@
 //
 // A friendly, SKIPPABLE, accessible, token-styled multi-step overlay that auto-
 // shows on a user's first run (`useProfile().profile?.onboarded === false`). Its
-// whole job is to earn the trust of an AI-skeptic ORG tax professional: greet them
+// whole job is to earn the trust of an AI-skeptic tax professional: greet them
 // by name/role, spell out WHY every answer is grounded + cited + in their control,
 // capture a lean profile so the whole app can personalise to them, and point them
 // at the two power features (grounded chat + screenshot decode).
@@ -97,7 +97,7 @@ export function useOnboarding(): { open: () => void; forcedOpen: boolean } {
 
 // -----------------------------------------------------------------------------
 // Common jurisdictions offered in the quick profile form (§3 step 2). ~12 of the
-// jurisdictions an ORG international-tax pro most often works across. Kept as a
+// jurisdictions a international-tax pro most often works across. Kept as a
 // small local list (the full catalog lives in api.JURISDICTIONS) so the tour has
 // zero extra data dependencies.
 // -----------------------------------------------------------------------------

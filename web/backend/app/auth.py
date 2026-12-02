@@ -1,21 +1,28 @@
-"""ORG-email-gated auth with admin/dev roles.
+"""company-email-gated auth with admin/dev roles.
 
 Login is allowlist-based: an email can sign in only if it's in the `users` table
-(which only ORG-domain emails may be added to). Passwordless internal login —
+(which only company-domain emails may be added to). Passwordless internal login —
 fine for a private internal tool; for production use magic-link or SSO.
 """
+import os
 import secrets
 import hashlib
 import hmac
 from datetime import datetime, timezone, timedelta
 from .db import connect, connect_rw
 
-# ORG company domains that may be added to the allowlist.
-ORG_DOMAINS = {"example.com", "example.org", "example.net", "example.co.uk", "example.com.au"}
+# Company email domains that may sign in and be added to the allowlist. Set
+# TAXLENS_ORG_DOMAINS (comma-separated) as a deployment secret so the real domains
+# never live in the public repo. Unset or empty means owner accounts only.
+ORG_DOMAINS = frozenset(
+    d.strip().lower().lstrip("@")
+    for d in os.environ.get("TAXLENS_ORG_DOMAINS", "").split(",")
+    if d.strip()
+)
 
-# Break-glass owner accounts: the only non-ORG emails permitted to sign in. This
-# exists so the original owner isn't locked out by the ORG-only gate; it is NOT a
-# general escape hatch — admins still cannot add non-ORG users (see add_user).
+# Break-glass owner accounts: the only non-company emails permitted to sign in. This
+# exists so the original owner isn't locked out by the invite-only gate; it is NOT a
+# general escape hatch — admins still cannot add non-company users (see add_user).
 OWNER_EMAILS = {"nyaungnicholas@gmail.com"}
 
 SESSION_TTL = timedelta(hours=24)   # tokens expire after 24h (CRITICAL-2 fix)
@@ -69,8 +76,8 @@ def _now():
 
 import re as _re
 # A single, well-formed mailbox. Guards the domain check below against multi-"@"
-# trickery like "owner@gmail.com@example.com" whose LAST label is an ORG domain but
-# which is NOT a genuine ORG address (rsplit on the last "@" would wrongly pass it).
+# trickery like "owner@gmail.com@example.com" whose LAST label is a company domain but
+# which is NOT a genuine company address (rsplit on the last "@" would wrongly pass it).
 _EMAIL_RE = _re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 
 
@@ -87,10 +94,10 @@ def is_org_email(email: str) -> bool:
 
 
 def is_allowed_email(email: str) -> bool:
-    """Who may hold a session at all: ORG domains, plus the break-glass owner(s).
+    """Who may hold a session at all: company domains, plus the break-glass owner(s).
 
     Defense-in-depth — enforced at every sign-in step, not just at add-user time,
-    so a stray non-ORG row (e.g. an owner-override insert) can never sign in.
+    so a stray non-company row (e.g. an owner-override insert) can never sign in.
     """
     email = (email or "").strip().lower()
     return is_org_email(email) or email in OWNER_EMAILS
@@ -109,7 +116,7 @@ def login(email: str):
     """Return a session dict if the email is allowlisted, else None."""
     email = (email or "").strip().lower()
     if not is_allowed_email(email):
-        return None   # non-ORG (and non-owner) can never sign in, even if listed
+        return None   # non-company (and non-owner) can never sign in, even if listed
     user = get_user(email)
     if not user:
         return None
@@ -172,7 +179,7 @@ def request_code(email: str):
     The code is returned to the CALLER only (to email or, in dev mode, surface) — never logged."""
     email = (email or "").strip().lower()
     if not is_allowed_email(email):
-        return {"allowed": False}   # ORG-only gate (owner break-glass aside)
+        return {"allowed": False}   # invite-only gate (owner break-glass aside)
     user = get_user(email)
     if not user:
         return {"allowed": False}
@@ -197,7 +204,7 @@ def verify_code(email: str, code: str):
     """Verify a code → on success delete it (single-use) and issue a session in the same txn."""
     email = (email or "").strip().lower()
     if not is_allowed_email(email):
-        return {"ok": False, "reason": "invalid_or_expired"}   # ORG-only gate
+        return {"ok": False, "reason": "invalid_or_expired"}   # invite-only gate
     con = connect_rw()
     try:
         r = con.execute("SELECT code_hash, expires_at, attempts FROM pending_codes WHERE email=?", (email,)).fetchone()
@@ -230,7 +237,7 @@ def verify_code(email: str, code: str):
 def add_user(email: str, role: str = "dev", added_by: str = "cli"):
     email = (email or "").strip().lower()
     if not is_org_email(email):
-        raise ValueError(f"{email!r} is not an ORG email (allowed domains: {', '.join(sorted(ORG_DOMAINS))})")
+        raise ValueError(f"{email!r} is not on an allowed company email domain")
     if role not in ("admin", "dev"):
         raise ValueError("role must be 'admin' or 'dev'")
     con = connect_rw()

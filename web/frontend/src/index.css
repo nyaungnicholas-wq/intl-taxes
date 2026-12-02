@@ -11,7 +11,7 @@
    not by rewrite. Only the VALUES move to the bold, near-OLED palette.
 --------------------------------------------------------------------------- */
 :root {
-  /* Light mode — ORG brand: navy #171C54 for ink/depth, ORG Light Blue #2871AD for accents */
+  /* Light mode — brand brand: navy #171C54 for ink/depth, brand Light Blue #2871AD for accents */
   --bg: #f4f7fb;
   --bg-2: #e9eff8;
   --surface: #ffffff;
@@ -23,7 +23,7 @@
   --hairline: #e8eef7;
 
   /* Accents (shared across modes) */
-  --primary: #2871ad;   /* ORG Light Blue — interactive brand */
+  --primary: #2871ad;   /* brand Light Blue — interactive brand */
   --primary-2: #4a90c8;
   --accent: #f59e0b;
   --verified: #16a34a; /* slightly deeper for AA on light surfaces */
@@ -39,7 +39,7 @@
 }
 
 .dark {
-  /* Dark mode — deep ORG navy (#171C54 family), near-OLED */
+  /* Dark mode — deep brand navy (#171C54 family), near-OLED */
   --bg: #060a16;
   --bg-2: #0a1020;
   --surface: #0e1628;
@@ -50,7 +50,7 @@
   --border: #1c2740;
   --hairline: #243049;
 
-  /* Accents — ORG Light Blue brightened for AA on the deep navy-black */
+  /* Accents — brand Light Blue brightened for AA on the deep navy-black */
   --primary: #4f9bd6;
   --primary-2: #7bb6e6;
   --accent: #f59e0b;

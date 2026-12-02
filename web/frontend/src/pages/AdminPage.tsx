@@ -200,16 +200,8 @@ const ROLE_OPTIONS: { value: UserRole; label: string }[] = [
   { value: "admin", label: "Admin" },
 ];
 
-// Only ORG company domains may be added (mirrors the server allow-list). Personal
-// domains like gmail.com are rejected here for instant feedback; the backend
-// enforces the same rule regardless.
-const ORG_DOMAINS = ["example.com", "example.org", "example.net", "example.co.uk", "example.com.au"];
-
-function isOrgEmail(email: string): boolean {
-  const e = email.trim().toLowerCase();
-  const at = e.lastIndexOf("@");
-  return at > 0 && ORG_DOMAINS.includes(e.slice(at + 1));
-}
+// Which company domains may be added is server config (TAXLENS_ORG_DOMAINS); the
+// backend rejects anything else and that error is shown under the form.
 
 function UsersSection() {
   const { user } = useAuth();
@@ -253,10 +245,6 @@ function UsersSection() {
       e.preventDefault();
       const email = newEmail.trim();
       if (!email || adding) return;
-      if (!isOrgEmail(email)) {
-        setAddError(`Only ORG company emails can be added (${ORG_DOMAINS.join(", ")}).`);
-        return;
-      }
       setAdding(true);
       setAddError(null);
       setAddOk(null);
@@ -268,7 +256,7 @@ function UsersSection() {
         setNewRole("dev");
         await load();
       } catch (err) {
-        // Server validation surfaces here (e.g. non-ORG email rejected).
+        // Server validation surfaces here (e.g. non-company email rejected).
         setAddError(errMsg(err));
       } finally {
         setAdding(false);
@@ -305,7 +293,7 @@ function UsersSection() {
         Icon={Users}
         eyebrow="Access control"
         title="Allow-listed users"
-        blurb="Everyone who can sign in to TaxLens. Add a colleague by their ORG email, set their role, or revoke access. You can't remove your own account."
+        blurb="Everyone who can sign in to TaxLens. Add a colleague by their company email, set their role, or revoke access. You can't remove your own account."
         right={
           rows !== null && !error ? (
             <span className="inline-flex items-center rounded-full border border-app bg-app/40 px-3 py-1 font-mono text-xs font-semibold text-muted tnum">
@@ -348,12 +336,10 @@ function UsersSection() {
             <p
               className={[
                 "mt-1.5 text-[11px] leading-relaxed",
-                newEmail.trim() && !isOrgEmail(newEmail) ? "text-danger" : "text-faint",
+                "text-faint",
               ].join(" ")}
             >
-              {newEmail.trim() && !isOrgEmail(newEmail)
-                ? "Not an ORG email — only ORG company domains can be added."
-                : `ORG company emails only · ${ORG_DOMAINS.join(", ")}`}
+              {"Company email addresses only."}
             </p>
           </div>
 
@@ -384,7 +370,7 @@ function UsersSection() {
 
           <button
             type="submit"
-            disabled={adding || !newEmail.trim() || !isOrgEmail(newEmail)}
+            disabled={adding || !newEmail.trim()}
             className={[
               "inline-flex h-[42px] cursor-pointer items-center justify-center gap-2 rounded-lg px-4 text-sm font-semibold",
               "border border-primary bg-primary text-white shadow-[0_0_24px_-8px_rgba(59,107,255,0.7)]",
@@ -1117,7 +1103,7 @@ function SettingsSection() {
 // live page summary so the Copilot dock is useful with zero backend calls.
 const SECTION_SUMMARY: Record<Section, string> = {
   users:
-    "The access allow-list: every colleague who can sign in, their role (admin or dev), and controls to add or revoke access by ORG email.",
+    "The access allow-list: every colleague who can sign in, their role (admin or dev), and controls to add or revoke access by company email.",
   analytics:
     "Usage analytics: total activity, the most-asked questions, and the busiest users.",
   audit:

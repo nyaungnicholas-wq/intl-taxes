@@ -1,6 +1,6 @@
 # TaxLens — Security Audit & Remediation (2026-06-29)
 
-Full audit performed on the ORG-gated auth, backend, and frontend. Threat model:
+Full audit performed on the allowlist-gated auth, backend, and frontend. Threat model:
 an internal, currently localhost-only tool (CORS locked to localhost, DB `chmod 600`).
 
 ## ✅ Fixed 2026-06-30 — secrets-at-rest in the DB
@@ -18,7 +18,7 @@ an internal, currently localhost-only tool (CORS locked to localhost, DB `chmod 
 Parameterized SQL throughout · no `eval`/`exec`/`subprocess` · no `dangerouslySetInnerHTML`
 (renderAnswer builds React nodes, `[Family]` tags are an allowlist) · `secrets.token_urlsafe(32)`
 tokens (256-bit) · CORS not wildcard · read-only connection for the read path · logout deletes
-the session server-side · ORG-domain enforced at allowlist time · role read from the DB, not the client.
+the session server-side · company-domain enforced at allowlist time · role read from the DB, not the client.
 
 ## ✅ Fixed in this pass
 | Sev | Finding | Fix |

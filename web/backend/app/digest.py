@@ -237,13 +237,13 @@ def _cluster_significance(slug, rows):
 # LLM enrichment (top items only, cost-bounded)
 # ---------------------------------------------------------------------------
 _WHY_SYSTEM = (
-    "You are a cross-border tax news editor briefing ORG tax professionals. For each numbered "
+    "You are a cross-border tax news editor briefing tax professionals. For each numbered "
     "headline, write ONE plain, concrete sentence on why it matters to a tax practitioner. "
     "Return ONLY lines of the form 'N: <one sentence>' — no markdown, no preamble. Do NOT invent "
     "facts, figures, or outcomes beyond what the headline states."
 )
 _BRIEF_SYSTEM = (
-    "You are a cross-border tax news editor briefing ORG tax professionals. Given the top recent "
+    "You are a cross-border tax news editor briefing tax professionals. Given the top recent "
     "international-tax headlines (each line: source · topic · title), write a tight 2-3 sentence "
     "executive brief of what is happening across them right now — the through-lines and most active "
     "themes. Plain English, no markdown, no bullets. Do NOT invent facts beyond the headlines."

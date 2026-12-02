@@ -1,7 +1,7 @@
 // -----------------------------------------------------------------------------
 // TaxLens profile context — personalization + "own brain".
 // Fetches the signed-in user's profile once on mount (getProfile) and exposes it
-// to the app so every surface can feel personalized to an AI-skeptical ORG tax
+// to the app so every surface can feel personalized to an AI-skeptical tax
 // pro by name/role and can seed AI prompts with a lean personalization context.
 //
 // Reading-level seeding: the profile carries `reading_default`. We apply it via

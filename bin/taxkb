@@ -84,12 +84,13 @@ def cmd_users(a):
     import datetime
     c = db()
     c.execute("CREATE TABLE IF NOT EXISTS users(email TEXT PRIMARY KEY, role TEXT NOT NULL DEFAULT 'dev', added_at TEXT, added_by TEXT)")
-    ORG = {"example.com","example.org","example.net","example.co.uk","example.com.au"}
+    # Allowed company domains come from TAXLENS_ORG_DOMAINS (comma-separated), same as the web app.
+    ORG = {d.strip().lower().lstrip("@") for d in os.environ.get("TAXLENS_ORG_DOMAINS", "").split(",") if d.strip()}
     if a.action == "add":
         email = (a.email or "").strip().lower()
         role = a.role or "dev"
         if "@" not in email or email.rsplit("@",1)[-1] not in ORG:
-            sys.exit(f"'{email}' is not an ORG email (allowed: {', '.join(sorted(ORG))})")
+            sys.exit(f"'{email}' is not on an allowed company domain (set TAXLENS_ORG_DOMAINS)")
         if role not in ("admin","dev"): sys.exit("role must be admin or dev")
         c.execute("INSERT INTO users(email,role,added_at,added_by) VALUES(?,?,?,'cli') "
                   "ON CONFLICT(email) DO UPDATE SET role=excluded.role",

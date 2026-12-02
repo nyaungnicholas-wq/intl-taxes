@@ -150,7 +150,7 @@
 <div class="wrap">
 
   <header>
-    <p class="eyebrow">TaxLens &middot; ORG internal</p>
+    <p class="eyebrow">TaxLens &middot; Private beta</p>
     <h1>How TaxLens Works &mdash; Visual Guide</h1>
     <p class="tagline">A diagram-led tour of the grounded international-tax research assistant: how a question becomes a cited, trust-graded answer &mdash; and every subsystem behind it.</p>
   </header>
@@ -257,7 +257,7 @@
 <!-- Auth node (top-left, gates everything) -->
 <rect class="okbx bx" x="88" y="40" width="150" height="42" rx="10"/>
 <text class="lbl" font-size="12" x="163" y="60" text-anchor="middle">Auth <tspan class="ok">&#10003;</tspan></text>
-<text class="s" font-size="9.5" x="163" y="74" text-anchor="middle">ORG allow-list + roles</text>
+<text class="s" font-size="9.5" x="163" y="74" text-anchor="middle">company allow-list + roles</text>
 <path class="edge" d="M238 66 C255 74 258 120 290 150"/>
 
 <!-- Data node: knowledge base (bottom-left) -->
@@ -280,7 +280,7 @@
 <li><strong>Engines, not a monolith.</strong> Retrieval, corroboration, treaty/IRS-primary, the multi-agent team, assistant/vision and the news digest all hang off the same backend.</li>
 <li><strong>Two shared data nodes.</strong> A private SQLite KB (147 countries of pages, facts, treaties) supplies the evidence; the LLM only writes prose and reads uploaded images.</li>
 <li><strong>Grounded by design.</strong> Evidence flows up from the KB first; the model gets one call at the end &mdash; and with no key it degrades to an honest mock instead of guessing.</li>
-<li><strong>Gated access.</strong> Auth (ORG allow-list + role checks) sits in front of every endpoint, with admin/dev tools hidden behind roles.</li>
+<li><strong>Gated access.</strong> Auth (company allow-list + role checks) sits in front of every endpoint, with admin/dev tools hidden behind roles.</li>
 </ul>
 
   </section>
@@ -649,12 +649,12 @@
 
   <section id="security">
 <h2>Security &amp; access</h2>
-<p class="lede">Every request runs a gauntlet of gates &mdash; transport, 2FA login, an ORG-only allowlist, a hashed session cookie, and a per-request role check &mdash; while user-supplied API keys sit encrypted at rest and are never logged.</p>
+<p class="lede">Every request runs a gauntlet of gates &mdash; transport, 2FA login, an invite-only allowlist, a hashed session cookie, and a per-request role check &mdash; while user-supplied API keys sit encrypted at rest and are never logged.</p>
 
 <div class="dia">
 <svg viewBox="0 0 760 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="securitys1-web-ti securitys1-web-de">
 <title id="securitys1-web-ti">Layered security gates a request passes through</title>
-<desc id="securitys1-web-de">A request flows top to bottom through five gates it must clear in order: HTTPS transport in production, a 2FA email login code, an allowlist of ORG domains plus break-glass owner, a session whose token is stored hashed in an httpOnly cookie, and a per-request auth plus admin/dev role gate. A side node shows BYOK API keys encrypted at rest with Fernet and scrypt and never logged.</desc>
+<desc id="securitys1-web-de">A request flows top to bottom through five gates it must clear in order: HTTPS transport in production, a 2FA email login code, an allowlist of company domains plus break-glass owner, a session whose token is stored hashed in an httpOnly cookie, and a per-request auth plus admin/dev role gate. A side node shows BYOK API keys encrypted at rest with Fernet and scrypt and never logged.</desc>
 <style>
  text{font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
  .hd{fill:#0b1220;font-weight:700}.lbl{fill:#0b1220;font-weight:600}.s{fill:#55627a}
@@ -689,7 +689,7 @@
 <!-- Gate 3: Allowlist -->
 <rect class="okbx" x="24" y="138" width="470" height="40" rx="10" stroke-width="1.5"/>
 <circle cx="46" cy="158" r="7" class="ok"/><path d="M43 158 l2.5 2.5 L50 155" stroke="#fff" stroke-width="1.8" fill="none"/>
-<text x="62" y="155" class="lbl" font-size="12.5">Gate 3 &middot; Allowlist: ORG domains + owner only</text>
+<text x="62" y="155" class="lbl" font-size="12.5">Gate 3 &middot; Allowlist: company domains + owner only</text>
 <text x="62" y="170" class="s" font-size="10.5">enforced at every sign-in step</text>
 
 <!-- Gate 4: Session -->
@@ -730,7 +730,7 @@
 </div>
 
 <ul>
-<li><strong>Allowlist, not open signup.</strong> Only <code>example.com</code> / <code>example.*</code> domains &mdash; plus a single break-glass owner &mdash; may ever hold a session; the check runs at every sign-in step, so a stray non-ORG row still cannot log in.</li>
+<li><strong>Allowlist, not open signup.</strong> Only allowed company domains (set privately via <code>TAXLENS_ORG_DOMAINS</code>) &mdash; plus a single break-glass owner &mdash; may ever hold a session; the check runs at every sign-in step, so a stray non-company row still cannot log in.</li>
 <li><strong>2FA email codes.</strong> Login mints a 6-digit CSPRNG code (10-minute TTL, single-use) with a 5-attempt lockout; codes are stored hashed and never written to logs or the audit trail.</li>
 <li><strong>Sessions hashed at rest.</strong> The bearer token is returned to the client once; only its SHA-256 hash lives in the <code>sessions</code> table, so a DB read (even via the admin SQL console) yields no usable token. Tokens expire after 24h.</li>
 <li><strong>Per-request auth + roles.</strong> Every call revalidates the hashed token and enforces an <code>admin</code>/<code>dev</code> role gate; expired sessions and aged audit rows are pruned on login.</li>
@@ -1174,7 +1174,7 @@
       <p class="cap">Your control room — who can log in, what's being used, and the app's settings.</p>
       <div class="dia"><svg viewBox="0 0 760 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="scr8s1-ti scr8s1-de">
   <title id="scr8s1-ti">How the Admin page works</title>
-  <desc id="scr8s1-de">The admin control panel: manage users on the ORG allowlist, view analytics, review the audit log, and configure settings and API keys.</desc>
+  <desc id="scr8s1-de">The admin control panel: manage users on the company allowlist, view analytics, review the audit log, and configure settings and API keys.</desc>
   <style>
     text{font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
     .hd{fill:#0b1220;font-weight:700}.lbl{fill:#0b1220;font-weight:600}.s{fill:#55627a}
@@ -1202,7 +1202,7 @@
     <circle cx="48" cy="90" r="7" fill="none" class="brk"/>
     <path class="brk" d="M40 104 a8 8 0 0 1 16 0"/>
     <text x="66" y="94" class="lbl" font-size="14">Users</text>
-    <text x="40" y="130" class="s" font-size="11.5">ORG allowlist</text>
+    <text x="40" y="130" class="s" font-size="11.5">company allowlist</text>
     <text x="40" y="147" class="s" font-size="11.5">&amp; roles</text>
   </g>
 
@@ -1291,7 +1291,7 @@
     </div>
   </section>
 
-  <footer>TaxLens &middot; ORG internal &middot; visual guide</footer>
+  <footer>TaxLens &middot; Private beta &middot; visual guide</footer>
 
 </div>
 </body>

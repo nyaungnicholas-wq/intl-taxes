@@ -1,6 +1,6 @@
 // -----------------------------------------------------------------------------
 // TaxLens auth context.
-// Provides the current ORG user and the two-step (2FA) sign-in actions:
+// Provides the current company user and the two-step (2FA) sign-in actions:
 //   requestCode(email) → emails a verification code (returns the request result,
 //                        incl. dev_code in demo mode, for the UI).
 //   verifyCode(email, code) → on success sets the user.
@@ -30,7 +30,7 @@ import {
 } from "./api";
 
 interface AuthContextValue {
-  /** The signed-in ORG user, or null when logged out. */
+  /** The signed-in company user, or null when logged out. */
   user: AuthUser | null;
   /** True while restoring an existing session on first mount. */
   loading: boolean;

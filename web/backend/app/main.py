@@ -365,7 +365,7 @@ def auth_demo(body: DemoBody, request: Request, response: Response):
     TAXLENS_DEMO_PASSWORD is set — otherwise 404, so it can never weaken the 2FA
     path in a real deploy. On success it issues the SAME httpOnly session cookie
     as /api/auth/verify. The password is compared in constant time
-    (hmac.compare_digest); the email must be on the ORG/owner allowlist."""
+    (hmac.compare_digest); the email must be on the company/owner allowlist."""
     secret = _demo_password()
     if not secret:
         raise HTTPException(404, "Not found.")   # disabled → indistinguishable from a missing route
@@ -695,7 +695,7 @@ def set_user_profile(body: ProfileBody, user=Depends(require_auth)):
 # =========================== Guided-trust onboarding (V2 §3) =========
 _ONBOARDING_STEPS = [
     {"id": "welcome", "title": "Welcome to TaxLens",
-     "body": "Grounded international-tax research built for ORG tax pros. Every answer is "
+     "body": "Grounded international-tax research built for tax pros. Every answer is "
              "pulled from your vetted sources — and shows its work."},
     {"id": "trust", "title": "Why you can trust it",
      "body": "TaxLens only answers from your sources, cites each claim with a clickable link, "

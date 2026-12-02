@@ -32,14 +32,14 @@ function sanitizeCode(raw: string): string {
 }
 
 /**
- * Full-screen, ORG-gated TWO-STEP (2FA) sign-in — the first impression of the
+ * Full-screen, allowlist-gated TWO-STEP (2FA) sign-in — the first impression of the
  * bold v2 language: a deep near-OLED canvas, a glowing verified mark, a big
  * Fraunces headline.
  *
  * Step 1 — enter an @example.com email and request a one-time code.
  * Step 2 — enter the 6-digit code to verify and sign in.
  *
- * Access is ORG-only, but to avoid account enumeration the request-code step
+ * Access is invite-only, but to avoid account enumeration the request-code step
  * always reports "sent". In demo mode the code is surfaced inline so the flow
  * is testable without a real mailbox.
  */
@@ -130,7 +130,7 @@ export default function LoginPage() {
 
     const value = email.trim();
     if (!value) {
-      setError("Enter your ORG email to continue.");
+      setError("Enter your work email to continue.");
       return;
     }
 
@@ -293,7 +293,7 @@ export default function LoginPage() {
           </span>
           <span className="ml-auto inline-flex items-center gap-1.5 rounded-full border border-app bg-surface/60 px-2.5 py-1 text-xs font-semibold tracking-wide text-muted">
             <Lock size={12} strokeWidth={2.5} aria-hidden="true" />
-            ORG internal
+            Private beta
           </span>
         </header>
 
@@ -313,7 +313,7 @@ export default function LoginPage() {
             <p className="mt-5 max-w-xl text-xl text-readable text-muted">
               Grounded international-tax intelligence
               <span className="mx-2 text-faint">·</span>
-              <span className="text-app">ORG internal</span>
+              <span className="text-app">Private beta</span>
             </p>
 
             <p className="mt-4 max-w-xl text-[17px] text-readable text-faint">
@@ -389,8 +389,8 @@ export default function LoginPage() {
                     </h2>
                     <p className="mt-1.5 text-[15px] text-readable text-muted">
                       {demoAvailable
-                        ? "Access is limited to the ORG team. Enter your email and password to sign in."
-                        : "Access is limited to the ORG team — enter your @example.com email and we'll send a one-time verification code."}
+                        ? "Access is by invitation. Enter your email and password to sign in."
+                        : "Access is by invitation. Enter your work email and we'll send a one-time verification code."}
                     </p>
                   </div>
 
@@ -400,7 +400,7 @@ export default function LoginPage() {
                       htmlFor="login-email"
                       className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.1em] text-muted"
                     >
-                      ORG email
+                      Work email
                     </label>
                     <input
                       id="login-email"
@@ -470,7 +470,7 @@ export default function LoginPage() {
                       className="mt-0.5 shrink-0"
                     />
                     <span>
-                      If your email isn&apos;t on the ORG access list, the code
+                      If your email isn&apos;t on the company access list, the code
                       won&apos;t work — ask an admin to add you.
                     </span>
                   </div>

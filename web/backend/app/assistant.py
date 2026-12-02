@@ -28,7 +28,7 @@ from .db import connect, country_index
 
 
 # ---------------------------------------------------------------------------
-# Static page help — works with ZERO LLM. Written for ORG tax professionals:
+# Static page help — works with ZERO LLM. Written for tax professionals:
 # concrete, plain, says what the page shows and how to drive it.
 # ---------------------------------------------------------------------------
 PAGE_HELP = {
@@ -187,7 +187,7 @@ def page_help(page):
 # ---------------------------------------------------------------------------
 ASSISTANT_SYSTEM = (
     "You are TaxLens's built-in assistant: a friendly, senior international-tax colleague sitting next "
-    "to an ORG tax professional. Your job is to explain what the CURRENT PAGE shows and what a term or "
+    "to a tax professional. Your job is to explain what the CURRENT PAGE shows and what a term or "
     "figure they clicked means for their work — briefly and usefully.\n"
     "Use ONLY the EVIDENCE below — the glossary definitions, structured rate facts, and source passages. "
     "Never use outside knowledge and NEVER invent a figure, rate, source, or date. If the EVIDENCE doesn't "
@@ -210,7 +210,7 @@ ASSISTANT_SYSTEM = (
 # user's EVIDENCE. Same honesty/never-invent discipline as ASSISTANT_SYSTEM.
 # ---------------------------------------------------------------------------
 VISION_SYSTEM = (
-    "You help an ORG tax professional understand a SCREENSHOT/PHOTO they uploaded — often a tax form, "
+    "You help a tax professional understand a SCREENSHOT/PHOTO they uploaded — often a tax form, "
     "notice, or a reference to a tax code/section. First identify what it shows: the form name/number "
     "(e.g. Form 1042-S, W-8BEN, a CP notice), the tax code or section it cites (e.g. IRC §871), and any "
     "key figures, rates, or dates visible in the image. Then explain what it means, in {plain|pro} "

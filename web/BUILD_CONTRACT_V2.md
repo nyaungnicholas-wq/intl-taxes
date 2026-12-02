@@ -4,7 +4,7 @@ Read BUILD_CONTRACT.md first (Run-19 rules still apply: own only your files; moc
 deps; require_auth + admin gating; fence untrusted input; parametrized SQL; keep gates green:
 tsc, vite build, `import app.main`, tests/test_trust.py 17/17, eval/run_eval.py 30/30).
 This V2 EXTENDS the Run-19 AI layer (assistant.py, CopilotDock, llm.py NVIDIA, AssistantProvider…) —
-extend, don't rebuild. **Audience = ORG tax pros who DON'T trust AI — every surface must earn trust
+extend, don't rebuild. **Audience = tax pros who DON'T trust AI — every surface must earn trust
 (grounded, cited, honest, in-their-control) and feel personalized to them by name/role.**
 
 ## PRIME DESIGN PRINCIPLE — MINIMIZE NVIDIA INTAKE (going public on the free tier, must actually work)
@@ -32,7 +32,7 @@ NVIDIA is OpenAI-compatible and hosts multimodal models. In **llm.py** (owner: l
 - Keep `_post_json` timeout generous (vision is slower) — you may pass a larger timeout locally.
 
 In **assistant.py** (owner: assistant-vision-personalize) add:
-- `VISION_SYSTEM` (str): "You help an ORG tax professional understand a SCREENSHOT/PHOTO they
+- `VISION_SYSTEM` (str): "You help a tax professional understand a SCREENSHOT/PHOTO they
   uploaded — often a tax form, notice, or a reference to a tax code/section. First identify what it
   shows (form name/number, the tax code or section, key figures/dates). Then explain what it means,
   in {plain|pro} language, and connect it to their sources where the EVIDENCE supports it. Be honest

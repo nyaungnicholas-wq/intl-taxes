@@ -8,7 +8,17 @@ app_port: 8080
 pinned: false
 ---
 
-# TaxLens
+# TaxLens: cited international tax research with treaty withholding rates
+
+[![CI](https://github.com/nyaungnicholas-wq/intl-taxes/actions/workflows/ci.yml/badge.svg)](https://github.com/nyaungnicholas-wq/intl-taxes/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-3776AB?logo=python&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-React-3178C6?logo=typescript&logoColor=white)
+[![Live demo](https://img.shields.io/badge/demo-Hugging%20Face%20Space-FFD21E?logo=huggingface&logoColor=black)](https://n1ch0las-taxlens.hf.space)
+
+Open-source RAG app for cross-border tax questions: corporate and personal tax rates, withholding tax under double tax treaties, and country comparisons, answered only from a cited knowledge base.
+
+![TaxLens landing page](docs/screenshot.png)
 
 Cross-border tax answers that come only from a vetted knowledge base. Every figure is cited to its source and page, and a fact is marked **Verified** only when two or more independent publishers agree. If the sources don't cover a question, TaxLens says so instead of guessing.
 
@@ -16,7 +26,7 @@ The knowledge base covers 147 countries, built from OECD tax statistics, IRS tre
 
 **[Live demo](https://n1ch0las-taxlens.hf.space)** (private beta: sign-in is invite-only) · built by [Nicholas Nyaung](https://nicholasnyaung.com)
 
-## What it does
+## Features
 
 - **Grounded answers.** Retrieves rate facts and passages from SQLite, checks them across independent source families, and answers from that evidence only.
 - **Citations you can open.** Each claim shows its source, page and corroboration status: Verified, single-source, or not covered.
@@ -35,7 +45,10 @@ git clone https://github.com/nyaungnicholas-wq/intl-taxes.git
 cd intl-taxes
 pip install huggingface_hub
 hf download N1CH0LAS/taxlens db/taxkb.db --repo-type space --local-dir .
+sha256sum db/taxkb.db && cat db/taxkb.db.sha256   # the two hashes should match
 ```
+
+Environment variables go in `web/backend/.env`; copy `web/backend/.env.example` to start. None are needed for a local demo-mode run.
 
 **2. Start the backend** (port 8077):
 
@@ -94,6 +107,15 @@ python eval/run_eval.py       # answers against the gold question set
 python tests/test_guest.py    # guest mode: roles, rate limits, data cleanup
 ```
 
+All three need `db/taxkb.db`. On Windows, set `PYTHONIOENCODING=utf-8` before `run_eval.py`, which prints Unicode check marks. The frontend builds with `npm run build` in `web/frontend`. CI runs the frontend build plus `test_trust.py` and `test_guest.py` on every push.
+
+## How it works
+
+1. **Ingest.** Scripts in `scripts/` pull OECD tax statistics, IRS treaty withholding tables, PwC territory summaries and primary-source pages, then `scripts/build_db.py` builds the SQLite knowledge base.
+2. **Retrieve.** For each question the backend pulls matching rate facts and source passages from SQLite.
+3. **Corroborate.** Each fact is grouped by independent source family; two or more agreeing publishers make it Verified, one makes it single-source.
+4. **Answer.** In demo mode the answer is assembled deterministically from that evidence. With an LLM key the model writes the prose, and anything it says that the evidence doesn't support is stripped.
+
 ## Project layout
 
 ```
@@ -106,6 +128,10 @@ web/deploy/    Docker, Caddy and Space deployment files
 ```
 
 Sources and their provenance are listed in `SOURCES.md`; terminology is in `GLOSSARY.md`; the security review is in `web/SECURITY.md`.
+
+## Contributing
+
+Issues and pull requests are welcome. Before opening a PR, run the tests above and `npm run build` in `web/frontend`. New tax facts need a source: see `SOURCES.md` and `templates/source-capture.md`.
 
 ## License
 

@@ -1,0 +1,40 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web/frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: web/frontend/package-lock.json
+      - run: npm ci
+      - run: npm run build
+
+  backend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Download knowledge base
+        run: |
+          pip install huggingface_hub
+          hf download N1CH0LAS/taxlens db/taxkb.db --repo-type space --local-dir .
+          sha256sum -c <(sed 's|$|  db/taxkb.db|' db/taxkb.db.sha256)
+      - name: Install and test
+        working-directory: web/backend
+        run: |
+          pip install -r requirements.txt
+          python tests/test_trust.py
+          python tests/test_guest.py

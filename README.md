@@ -14,7 +14,6 @@ pinned: false
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-3776AB?logo=python&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-React-3178C6?logo=typescript&logoColor=white)
-[![Live demo](https://img.shields.io/badge/demo-Hugging%20Face%20Space-FFD21E?logo=huggingface&logoColor=black)](https://n1ch0las-taxlens.hf.space)
 
 Open-source RAG app for cross-border tax questions: corporate and personal tax rates, withholding tax under double tax treaties, and country comparisons, answered only from a cited knowledge base.
 
@@ -24,7 +23,7 @@ Cross-border tax answers that come only from a vetted knowledge base. Every figu
 
 The knowledge base covers 147 countries, built from OECD tax statistics, IRS treaty withholding tables and other primary sources. Not tax advice.
 
-**[Live demo](https://n1ch0las-taxlens.hf.space)** (private beta: sign-in is invite-only) · built by [Nicholas Nyaung](https://nicholasnyaung.com)
+Built by [Nicholas Nyaung](https://nicholasnyaung.com).
 
 ## Features
 
@@ -38,14 +37,12 @@ The knowledge base covers 147 countries, built from OECD tax statistics, IRS tre
 
 You need Python 3.9+ and Node 18+.
 
-**1. Get the code and the knowledge base.** The database is about 115 MB, so it isn't in git. Download it from the public Space:
+**1. Get the code and build a knowledge base.** The full database isn't distributed with the repo. `scripts/build_db.py` creates the schema and a starter knowledge base (8 economies) from the files in the repo, which is enough to run the app. To grow it toward full coverage, run the `scripts/ingest_*.py` scripts, which fetch the free sources listed in `SOURCES.md`, then `python scripts/build_db.py staging`.
 
 ```bash
 git clone https://github.com/nyaungnicholas-wq/intl-taxes.git
 cd intl-taxes
-pip install huggingface_hub
-hf download N1CH0LAS/taxlens db/taxkb.db --repo-type space --local-dir .
-sha256sum db/taxkb.db && cat db/taxkb.db.sha256   # the two hashes should match
+python scripts/build_db.py
 ```
 
 Environment variables go in `web/backend/.env`; copy `web/backend/.env.example` to start. None are needed for a local demo-mode run.
@@ -119,7 +116,7 @@ All three need `db/taxkb.db`. On Windows, set `PYTHONIOENCODING=utf-8` before `r
 ## Project layout
 
 ```
-db/            SQLite knowledge base (downloaded, not in git)
+db/            SQLite knowledge base (built locally, not in git)
 bin/taxkb      CLI: stats, settings, allow-list users
 scripts/       ingestion scripts for the source datasets
 web/backend/   FastAPI app: retrieval, corroboration, answers, auth

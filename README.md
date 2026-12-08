@@ -37,13 +37,15 @@ Built by [Nicholas Nyaung](https://nicholasnyaung.com).
 
 You need Python 3.9+ and Node 18+.
 
-**1. Get the code and build a knowledge base.** The full database isn't distributed with the repo. `scripts/build_db.py` creates the schema and a starter knowledge base (8 economies) from the files in the repo, which is enough to run the app. To grow it toward full coverage, run the `scripts/ingest_*.py` scripts, which fetch the free sources listed in `SOURCES.md`, then `python scripts/build_db.py staging`.
+**1. Get the code and the knowledge base.** The full database (about 115 MB) is attached to the [latest release](https://github.com/nyaungnicholas-wq/intl-taxes/releases/latest) rather than committed to git:
 
 ```bash
 git clone https://github.com/nyaungnicholas-wq/intl-taxes.git
 cd intl-taxes
-python scripts/build_db.py
+gh release download kb-2026-12-07 -p taxkb.db -D db   # or download taxkb.db from the release page into db/
 ```
+
+To build your own instead, `python scripts/build_db.py` creates the schema and a starter knowledge base (8 economies) from the files in the repo. The `scripts/ingest_*.py` scripts fetch the free sources listed in `SOURCES.md`; add them with `python scripts/build_db.py staging`.
 
 Environment variables go in `web/backend/.env`; copy `web/backend/.env.example` to start. None are needed for a local demo-mode run.
 
@@ -116,7 +118,7 @@ All three need `db/taxkb.db`. On Windows, set `PYTHONIOENCODING=utf-8` before `r
 ## Project layout
 
 ```
-db/            SQLite knowledge base (built locally, not in git)
+db/            SQLite knowledge base (from the release, not in git)
 bin/taxkb      CLI: stats, settings, allow-list users
 scripts/       ingestion scripts for the source datasets
 web/backend/   FastAPI app: retrieval, corroboration, answers, auth
